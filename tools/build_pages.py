@@ -97,7 +97,7 @@ def head(title, desc, path, extra='', og_img='/shop.webp'):
 
 
 def header(active=''):
-    nav = [('/products/paints/', 'Paints', 'paints'), ('/products/sanitary/', 'Bath &amp; Plumbing', 'sanitary'), ('/products/hardware/', 'Hardware', 'hardware'),
+    nav = [('/products/paints/', 'Paints', 'paints'), ('/products/sanitary/', 'Bath &amp; Plumbing', 'sanitary'), ('/products/hardware/', 'Hardware', 'hardware'), ('/shalimar/', 'Shalimar', 'shalimar'),
            ('/colour/', 'Colour Studio', 'colour'), ('/#visit', 'Visit', 'visit')]
     links = ''.join(f'<a href="{h}"{" aria-current=page" if k == active else ""}>{t}</a>' for h, t, k in nav)
     return f'''<header class="hdr"><div class="wrap">
@@ -114,7 +114,7 @@ def footer():
 <div class="cols">
 <div><a class="brand" href="/">{CREST}<span><b>MANOJ HARDWARE</b><small>Ujjain</small></span></a>
 <p style="margin:22px 0 0;max-width:22em">Fine paints, bath fittings and hardware from India’s most trusted brands – with honest advice at the counter.</p></div>
-<div><h2 class="fh">Collections</h2><ul><li><a href="/products/paints/">The Paint Atelier</a></li><li><a href="/products/sanitary/">The Bath Collection</a></li><li><a href="/products/hardware/">The Builder’s Edit</a></li><li><a href="/colour/">Colour Studio</a></li></ul></div>
+<div><h2 class="fh">Collections</h2><ul><li><a href="/products/paints/">The Paint Atelier</a></li><li><a href="/products/sanitary/">The Bath Collection</a></li><li><a href="/products/hardware/">The Builder’s Edit</a></li><li><a href="/shalimar/">The Shalimar Collection</a></li><li><a href="/colour/">Colour Studio</a></li></ul></div>
 <div><h2 class="fh">Visit</h2><ul><li>{e(ADDR)}</li><li><a href="{MAPS}" target="_blank" rel="noopener">Get directions</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="tel:{TEL}">+91 92294 35381</a></li><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">Instagram @manojhardware1997</a></li></ul></div>
 </div>
@@ -239,6 +239,18 @@ HELPER = '''<section class="sec helper" id="help"><div class="wrap">
 '''
 
 
+def spot():
+    """Shalimar Collection spotlight banner (home page and Paints page)."""
+    try:
+        by = {x['id']: x for x in json.load(open(P('data/shalimar.json')))['items']}
+        im = ''.join(f'<img src="{by[i]["image"]}" alt="" width="{by[i]["w"]}" height="{by[i]["h"]}" loading="lazy">' for i in ('hero-insignia', 'hero-titan-x16', 'zero-damp-titan-x16'))
+    except (OSError, KeyError):
+        im = ''
+    return (f'<a class="spot rv" href="/shalimar/"><div class="sp-t"><span class="eyebrow">New · Interactive</span>'
+            f'<h2>The <span class="gold">Shalimar</span> Collection</h2><p>India’s oldest paint brand, since 1902. Find your paint in two taps, compare warranties up to 16 years '
+            f'and work out exactly how much you need.</p><span class="btn solid">Explore Shalimar</span></div><div class="sp-i" aria-hidden="true">{im}</div></a>')
+
+
 # ------------------------------------------------------------------ pages
 def page_category(c):
     C = CAT[c]
@@ -259,7 +271,8 @@ def page_category(c):
     t += f'<body data-page="cat" data-cat="{c}">\n' + header(c)
     t += (f'<main><section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span><a href="/products/">Collections</a><span>/</span>{e(C["name"])}</div>'
           f'<span class="eyebrow">Collection {C["numeral"]}</span><h1><span class="gold">{e(C["title"])}</span></h1><p class="lede">{e(C["lede"])}</p></div></section>'
-          f'<nav class="tabs" aria-label="Sections"><div class="wrap">{bar}</div></nav>{groups}</main>\n')
+          f'<nav class="tabs" aria-label="Sections"><div class="wrap">{bar}</div></nav>{groups}'
+          + (f'<section class="sec" style="padding-top:0"><div class="wrap">{spot()}</div></section>' if c == 'paints' else '') + '</main>\n')
     t += DIALOG + footer() + SCRIPT + '</body>\n</html>\n'
     write(f'products/{c}/index.html', t)
 
@@ -403,6 +416,7 @@ def page_home():
 <p class="lede">The finest interior finish from each of our three paint houses – tinted to the exact shade you love.</p></div>
 <div class="grid">{feat}</div>
 <div class="row-btns" style="justify-content:center;margin-top:44px"><a class="btn" href="/products/paints/">Enter the Paint Atelier</a><a class="btn" href="/colour/">Try colours on a wall</a></div>
+{spot()}
 </div></section>
 
 <section class="sec" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap story">
@@ -481,18 +495,143 @@ def page_404():
     write('404.html', t)
 
 
+SH_ICON = {
+    'shield': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg>',
+    'drop': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>',
+    'area': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 4h16v16H4zM4 9h16M9 4v16"/></svg>',
+}
+FINDER_WHERE = [('inside', 'Inside walls'), ('outside', 'Outside walls'), ('roof', 'Roof &amp; damp walls'), ('wood', 'Wood'), ('metal', 'Metal, doors &amp; gates')]
+FINDER_WANT = [('finish', 'The most beautiful finish'), ('protect', 'The longest protection'), ('value', 'Best value for money')]
+
+
+def page_shalimar():
+    D = json.load(open(P('data/shalimar.json')))
+    items, ranges = D['items'], D['ranges']
+    by = {x['id']: x for x in items}
+
+    def sc(x):
+        meta = []
+        if x['warranty']:
+            meta.append(f'<span>{SH_ICON["shield"]}{x["warranty"]}-yr warranty</span>')
+        if x['shades']:
+            meta.append(f'<span>{SH_ICON["drop"]}{e(x["shades"])} shades</span>')
+        if x['cov']:
+            c = x['cov']
+            meta.append(f'<span>{SH_ICON["area"]}{c["lo"] if c["lo"] == c["hi"] else str(c["lo"]) + "–" + str(c["hi"])} {e(c["area"])}/{"kg" if c["unit"] == "kg" else "L"}</span>')
+        rib = f'<span class="ribbon{" new" if x["badge"] == "New" else ""}">{e(x["badge"])}</span>' if x['badge'] else ''
+        tier = f'<span class="tierchip">{e(x["tierName"])}</span>' if x['tierName'] else ''
+        return (f'<article class="sc rv" style="--a:{x["accent"]}" id="p-{x["id"]}"><div class="stg">{rib}{tier}'
+                f'<img src="{x["image"]}" alt="Shalimar {e(x["name"])}" width="{x["w"]}" height="{x["h"]}" loading="lazy" decoding="async"></div>'
+                f'<div class="bd"><h3>{e(x["name"])}</h3><p class="tg">{e(x["tagline"])}</p>'
+                f'{"<div class=meta>" + "".join(meta) + "</div>" if meta else ""}'
+                f'<div class="ft"><button class="cmp" type="button" data-cmp="{x["id"]}" aria-pressed="false"><i></i>Compare</button>'
+                f'<button class="go" type="button" data-open="{x["id"]}" aria-label="Discover {e(x["name"])}">Discover →</button></div></div></article>')
+
+    rsecs = ''.join(
+        f'<section class="group" id="r-{k}"><div class="wrap"><div class="group-h rv"><h2>{e(n)}</h2><p>{e(l)}</p></div>'
+        f'<div class="grid sgrid">{"".join(sc(x) for x in items if x["range"] == k)}</div></div></section>' for k, n, l in ranges)
+    tabs = ''.join(f'<a href="#r-{k}">{e(n)}</a>' for k, n, _ in ranges)
+    wr = [(k, n) for k, n, _ in ranges if sum(1 for x in items if x['range'] == k and x['warranty']) >= 2]
+    chart_btns = ''.join(f'<button class="opt" type="button" data-chart="{k}" aria-pressed="{"true" if k == "exterior" else "false"}">{e(n)}</button>' for k, n in wr)
+    where = ''.join(f'<button class="opt" type="button" data-q="where" data-v="{k}" aria-pressed="false">{t}</button>' for k, t in FINDER_WHERE)
+    want = ''.join(f'<button class="opt" type="button" data-q="want" data-v="{k}" aria-pressed="false">{t}</button>' for k, t in FINDER_WANT)
+    trio = ''.join(f'<img class="{c}" src="{by[i]["image"]}" alt="Shalimar {e(by[i]["name"])}" width="{by[i]["w"]}" height="{by[i]["h"]}"{" fetchpriority=high" if c == "t2" else ""}>'
+                   for c, i in [('t1', 'hero-insignia'), ('t2', 'hero-titan-x16'), ('t3', 'zero-damp-titan-x16')])
+    maxw = max(x['warranty'] for x in items)
+    marks = ''.join(f'<span>{e(h)}</span>' for h in D['heritage'])
+    data = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    desc = ('The Shalimar Paints collection at Manoj Hardware, Ujjain: interior and exterior emulsions, waterproofing, primers, enamels and wood finishes. '
+            'Find the right paint, compare warranties and work out how much you need.')
+    ldj = ld({"@context": "https://schema.org", "@type": "ItemList", "name": "The Shalimar Collection at Manoj Hardware",
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Product", "name": x['name'], "brand": {"@type": "Brand", "name": "Shalimar Paints"},
+                                                                                  "image": SITE + x['image'], "description": x['tagline']}} for i, x in enumerate(items)]})
+    t = head('The Shalimar Collection – Shalimar Paints | Manoj Hardware, Ujjain', desc, '/shalimar/',
+             '<link rel="stylesheet" href="/assets/shalimar.css">\n' + crumbs_ld([('Home', '/'), ('Paints', '/products/paints/'), ('Shalimar', '/shalimar/')]) + ldj,
+             og_img=by['hero-titan-x16']['image'])
+    t += '<body data-page="shalimar">\n' + header('shalimar')
+    t += f'''<main>
+<section class="sh-hero"><div class="wrap">
+<div><div class="crumbs"><a href="/">Home</a><span>/</span><a href="/products/paints/">Paints</a><span>/</span>Shalimar</div>
+<span class="eyebrow" style="margin-top:26px">Authorised stockist · Ujjain</span>
+<h1><span class="gold">The Shalimar Collection</span><em>India’s oldest paint brand – painting the nation since 1902.</em></h1>
+<p class="lede">From the luxury sheen of Hero Insignia to the 16-year armour of Hero Titan X16 – every Shalimar finish, explained beautifully. Find yours in two taps.</p>
+<div class="row-btns"><a class="btn solid" href="#finder">Find my paint</a><a class="btn" href="#range">Explore the range</a></div></div>
+<div class="trio" aria-hidden="false">{trio}</div>
+</div></section>
+<div class="stats">
+<div><b class="gold" data-count="1902" data-from="1850">1902</b><span>Founded</span></div>
+<div><b class="gold" data-count="{2026 - 1902}" data-suffix="+">{2026 - 1902}+</b><span>Years of colour</span></div>
+<div><b class="gold" data-count="2500" data-suffix="+">2500+</b><span>Shades</span></div>
+<div><b class="gold" data-count="{maxw}" data-suffix=" yrs">{maxw} yrs</b><span>Longest warranty</span></div>
+<div><b class="gold" data-count="{len(items)}">{len(items)}</b><span>Products</span></div>
+</div>
+<section class="sec" style="padding-bottom:clamp(40px,6vw,70px)"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">A legacy in landmarks</span>
+<h2>Trusted on the <span class="gold">nation’s icons</span></h2><p class="lede">Shalimar has coloured some of India’s most famous structures. The same quality is now on our shelves in Ujjain.</p></div>
+<div class="landmarks rv">{marks}</div></div></section>
+
+<section class="sec" id="finder" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Paint finder</span><h2>Two questions. <span class="gold">Your perfect paint.</span></h2>
+<p class="lede">Tell us what you are painting and what matters most – we’ll pick the Shalimar product we would recommend at the counter.</p></div>
+<div class="finder rv"><div class="q"><h3>1 · What are you painting?</h3><div class="opts">{where}</div></div>
+<div class="q"><h3>2 · What matters most?</h3><div class="opts">{want}</div></div>
+<div class="fres" id="fres" aria-live="polite"></div></div>
+</div></section>
+
+<div id="range"></div>
+<nav class="tabs" aria-label="Ranges"><div class="wrap">{tabs}</div></nav>
+{rsecs}
+
+<section class="sec" id="warranty" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Warranty at a glance</span><h2>Protection, <span class="gold">measured in years</span></h2>
+<p class="lede">Every bar is a promise from Shalimar. Tap one to see the product.</p></div>
+<div class="wchart"><div class="opts">{chart_btns}</div><div class="bars" id="bars"></div>
+<p class="wnote">Warranty periods as published by Shalimar Paints; terms and conditions apply.</p></div>
+</div></section>
+
+<section class="sec" id="calculator"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Paint calculator</span><h2>How much will <span class="gold">you need?</span></h2>
+<p class="lede">Enter your room size and we’ll work it out from Shalimar’s published coverage – so you buy just enough.</p></div>
+<div class="calc rv"><div class="in">
+<label>Product<select id="cProd"></select></label>
+<div class="mode"><button class="opt" type="button" data-mode="room" aria-pressed="true">Room size</button><button class="opt" type="button" data-mode="area" aria-pressed="false">Wall area</button></div>
+<div id="roomIn"><div class="three"><label>Length (ft)<input id="cL" type="number" min="0" inputmode="decimal" value="12"></label><label>Width (ft)<input id="cW" type="number" min="0" inputmode="decimal" value="10"></label><label>Height (ft)<input id="cH" type="number" min="0" inputmode="decimal" value="10"></label></div>
+<label class="chk" style="margin-top:16px"><input type="checkbox" id="cCeil"> Include the ceiling</label></div>
+<div id="areaIn" hidden><label>Area to paint (sq ft)<input id="cA" type="number" min="0" inputmode="decimal" placeholder="e.g. 800"></label></div>
+</div>
+<div class="out" aria-live="polite"><span class="unit">You will need about</span><b class="big gold" id="cBig">—</b><span class="unit" id="cUnit"></span><p class="packs" id="cPacks"></p>
+<a class="btn solid" id="cWa" href="https://wa.me/{WA}" target="_blank" rel="noopener" style="margin-top:14px;align-self:flex-start">Reserve on WhatsApp</a>
+<small>An estimate from Shalimar’s published coverage. Doors and windows are not subtracted, so you will have a little extra. Rough or porous surfaces need more.</small></div>
+</div></div></section>
+
+<section class="sec" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap" style="text-align:center">
+<div class="sec-h rv"><span class="eyebrow">At our shop</span><h2>Any shade, <span class="gold">mixed while you wait</span></h2>
+<p class="lede">We tint Shalimar shades on our colour machine in Ujjain. Bring a photo, a fabric or an idea – we’ll match it.</p></div>
+<div class="row-btns rv" style="justify-content:center"><a class="btn solid" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, I want help choosing a Shalimar shade. Please share details.')}" target="_blank" rel="noopener">Ask for a shade</a>
+<a class="btn" href="/colour/">Open the Colour Studio</a><a class="btn" href="tel:{TEL}">Call the shop</a></div>
+<p class="wnote" style="max-width:52em;margin:40px auto 0">Product details, warranty periods and coverage are as published by Shalimar Paints in its Deco Handbook 2026. Warranty terms apply; actual coverage depends on the surface and application. Shalimar is a trademark of its owner.</p>
+</div></section>
+</main>
+<div class="tray" id="tray" aria-live="polite"><div class="thumbs"></div><span class="lbl">0 of 3 selected</span><button class="btn solid" type="button" id="cmpgo" disabled>Compare</button><button class="clr" type="button" aria-label="Clear comparison">×</button></div>
+<script type="application/json" id="shdata">{data}</script>
+'''
+    t += DIALOG + footer() + '<script type="module" src="/assets/shalimar.js"></script>\n</body>\n</html>\n'
+    for w in re.findall(r'token|coupon|loyalty|\bpoints?\b', t, re.I):
+        raise SystemExit(f'trade word "{w}" in shalimar page')
+    write('shalimar/index.html', t)
+
+
 def main():
     pd = P('products')
     if os.path.isdir(pd):
         shutil.rmtree(pd)   # remove pages of products that are no longer shown
-    page_home(); page_hub(); page_404()
+    page_home(); page_hub(); page_404(); page_shalimar()
     for c in CATS:
         page_category(c)
         for old, new in OLD_TABS[c].items():
             page_redirect(f'products/{c}/{old}/index.html', f'/products/{c}/' + (f'#{new}' if new else ''))
     for o in ITEMS:
         page_product(o)
-    urls = ['/', '/products/', '/colour/'] + [f'/products/{c}/' for c in CATS] + [f'/products/{o["id"]}/' for o in ITEMS]
+    urls = ['/', '/products/', '/shalimar/', '/colour/'] + [f'/products/{c}/' for c in CATS] + [f'/products/{o["id"]}/' for o in ITEMS]
     open(P('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                      ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     open(P('robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')

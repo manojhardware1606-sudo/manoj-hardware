@@ -213,3 +213,15 @@ body.lock{overflow:hidden}
 .pd h2.dh1{font:600 clamp(28px,4vw,48px)/1.15 var(--serif);letter-spacing:.04em;text-transform:none;color:var(--ink);margin:0;display:block}
 .pd h2.dh1::after{display:none}
 .card[hidden]{display:none}
+
+/* Shalimar spotlight banner */
+.spot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:24px;margin-top:70px;text-decoration:none;color:inherit;border:1px solid var(--line2);background:radial-gradient(60% 90% at 80% 60%,rgba(201,164,92,.2),transparent 70%),linear-gradient(135deg,#141416,#0d0d0e);padding:clamp(26px,4vw,52px);transition:border-color .4s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.spot:hover{border-color:var(--gold);transform:translateY(-4px)}
+.spot h2{font-size:clamp(28px,3.6vw,46px);margin:16px 0 14px}
+.spot p{color:var(--mute);margin:0 0 26px;max-width:32em}
+.sp-i{position:relative;height:clamp(200px,24vw,300px)}
+.sp-i img{position:absolute;bottom:0;height:auto;filter:drop-shadow(0 22px 22px rgba(0,0,0,.6))}
+.sp-i img:nth-child(1){left:4%;width:30%;bottom:6%}.sp-i img:nth-child(2){left:33%;width:36%;z-index:1}.sp-i img:nth-child(3){right:2%;width:30%;bottom:6%}
+@media(max-width:800px){.spot{grid-template-columns:1fr}.sp-i{height:min(62vw,260px)}}
+.hdr nav a{white-space:nowrap}
+@media(min-width:1001px) and (max-width:1440px){.hdr nav{gap:20px}.hdr nav a{letter-spacing:.13em;font-size:12.5px}}

@@ -56,3 +56,14 @@ The live site now shows a **small curated selection** (one flagship per category
 - Google Sheet: only the "Show" column is used now (Show = No hides a product); new rows are not added automatically.
 
 Update: `python3 tools/curate.py && python3 tools/build_pages.py`
+
+## The Shalimar Collection (`/shalimar/`)
+
+An interactive page built from Shalimar Paints' Deco Handbook 2026 (keep a copy at `data/sources/Shalimar_Deco_Handbook_2026.pdf`; PDFs there are not committed or deployed).
+
+- `python3 tools/shalimar.py` reads the handbook data typed into the script (51 products: features, warranty, coverage, packs, shade counts),
+  cuts each pack photo out of the PDF into `img/shalimar/<id>.webp` and writes `data/shalimar.json`.
+- `python3 tools/build_pages.py` then builds `shalimar/index.html` (plus the Shalimar banner on the home and Paints pages).
+- Page script: `assets/shalimar.js` (paint finder, warranty chart, paint calculator, compare up to 3, product pop-up with `#p=<id>` links). Styles: `assets/shalimar.css`.
+- Left out on purpose: prices, painter loyalty points/tokens/coupons, the painter programme and phone numbers from the handbook.
+- To change a product, edit its entry in `tools/shalimar.py` and run both scripts again.
