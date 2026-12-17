@@ -289,7 +289,7 @@ def main():
     blob = json.dumps(full, ensure_ascii=False)
     bad = re.findall(r'₹|\bMRP\b|M\.R\.P|\bDPL\b|net rate', blob, re.I)
     assert not bad, bad[:5]
-    json.dump(full, open(P('data/products.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(full, open(P('data/sources/full_catalogue.json'), 'w'), ensure_ascii=False, indent=1)
     # compact catalogue for the site
     types = {k: dict(i=v['icon'], w=v['what'], a=v['apps'], h=v['how'], f=v['feats']) for k, v in T.items()}
     tabs = {k: dict(n=v['name'], t=v['title'], tabs=[dict(k=a, n=b) for a, b in v['tabs']]) for k, v in CATS.items()}
@@ -300,14 +300,14 @@ def main():
         r += [flags, it['color'], it['official'], it['shape']]
         comp.append(r)
     json.dump(dict(v=1, types=types, cats=tabs, fields=['id', 'n', 'b', 'c', 't', 'g', 'k', 'v', 'i', 'tg', 'fl', 'col', 'off', 'sh'], items=comp),
-              open(P('data/catalog.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+              open(P('data/sources/full_catalog_compact.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     # report
     cnt = collections.Counter((it['category'], it['tab']) for it in items)
     rep = dict(total=len(items), perCategory={CATS[c]['name']: sum(n for (cc, _), n in cnt.items() if cc == c) for c in CATS},
                perTab={f"{CATS[c]['name']} › {dict(CATS[c]['tabs'])[t]}": n for (c, t), n in sorted(cnt.items())},
                perBrand=dict(collections.Counter(it['brand'] for it in items).most_common()),
                withPhoto=sum(1 for it in items if it['image']), needsReview=review)
-    json.dump(rep, open(P('data/report.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(rep, open(P('data/sources/full_report.json'), 'w'), ensure_ascii=False, indent=1)
     print(json.dumps({k: v for k, v in rep.items() if k != 'needsReview'}, indent=1, ensure_ascii=False))
     print('needs review:', len(review), collections.Counter(r['reason'][:40] for r in review))
 

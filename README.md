@@ -40,3 +40,19 @@ Both scripts stop with an error if any page or data file would contain price wor
 The showcase also reads a few columns of the Google Sheet "Manoj Hardware Website Catalogue" (tab "Website": ID, Show on Website, name, brand, category, sub-category, best for, problems, pack sizes, image) when it is shared as "Anyone with the link: Viewer": rows marked "No" are hidden and new rows are added. Pricing columns are never requested.
 
 Plain static site, no build step on the server. Deployed on Vercel from branch `main`.
+
+## Curated showcase (black & gold, Dec 2026)
+
+The live site now shows a **small curated selection** (one flagship per category) instead of the full catalogue.
+
+- `tools/curate.py` – picks the products shown on the site from the full catalogue and writes `data/products.json`
+  (paint picks, shade palettes, marketing copy and display names are at the top of the file).
+  When the owner sends the list of selected products, edit `PAINT_PICKS` / `SAN_KEEP` / `HW_KEEP` (or replace them with that list).
+- `tools/build_pages.py` – generates the home page, collections, product pages, `404.html`, sitemap and robots from `data/products.json`.
+- Full catalogue (2,909 products) is kept, not deployed: `data/sources/full_catalogue.json`, `data/sources/full_catalog_compact.json`,
+  and unused photos in `data/sources/img_archive/` (`tools/build_showcase.py` now writes there).
+- Design: `assets/lux.css` (black & gold, Cinzel / Cormorant Garamond / Jost). The 3D viewer was removed.
+- Shade palettes on paint products are indicative (generic colour names), not brand shade codes.
+- Google Sheet: only the "Show" column is used now (Show = No hides a product); new rows are not added automatically.
+
+Update: `python3 tools/curate.py && python3 tools/build_pages.py`
