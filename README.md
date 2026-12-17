@@ -41,29 +41,27 @@ The showcase also reads a few columns of the Google Sheet "Manoj Hardware Websit
 
 Plain static site, no build step on the server. Deployed on Vercel from branch `main`.
 
-## Curated showcase (black & gold, Dec 2026)
+## How the site is built (Oxford blue & gold, Dec 2026)
 
-The live site now shows a **small curated selection** (one flagship per category) instead of the full catalogue.
+Every product page uses one engine: `assets/brand.js` + `assets/brand.css` (product pop-up with photo gallery, paint finder,
+warranty chart, paint calculator, compare, `#p=<id>` links, Google Sheet "Show = No" switch). Design variables: `assets/lux.css`.
 
-- `tools/curate.py` – picks the products shown on the site from the full catalogue and writes `data/products.json`
-  (paint picks, shade palettes, marketing copy and display names are at the top of the file).
-  When the owner sends the list of selected products, edit `PAINT_PICKS` / `SAN_KEEP` / `HW_KEEP` (or replace them with that list).
-- `tools/build_pages.py` – generates the home page, collections, product pages, `404.html`, sitemap and robots from `data/products.json`.
-- Full catalogue (2,909 products) is kept, not deployed: `data/sources/full_catalogue.json`, `data/sources/full_catalog_compact.json`,
-  and unused photos in `data/sources/img_archive/` (`tools/build_showcase.py` now writes there).
-- Design: `assets/lux.css` (black & gold, Cinzel / Cormorant Garamond / Jost). The 3D viewer was removed.
-- Shade palettes on paint products are indicative (generic colour names), not brand shade codes.
-- Google Sheet: only the "Show" column is used now (Show = No hides a product); new rows are not added automatically.
+| Section | URL | Data script | Data file | Photos |
+|---|---|---|---|---|
+| Paints landing (finder across all three houses, calculator) | `/products/paints/` | – | – | – |
+| Asian Paints (21 products, from the shop's Asian Paints guide) | `/products/paints/asian-paints/` | `tools/paints.py` | `data/paints_asian.json` | `img/paints/asian-paints/` |
+| British Paints (53 products, from britishpaints.in) | `/products/paints/british-paints/` | `tools/paints.py` | `data/paints_british.json` | `img/paints/british-paints/` |
+| Shalimar (51 products, Deco Handbook 2026) | `/products/paints/shalimar/` | `tools/shalimar.py` | `data/shalimar.json` | `img/shalimar/` |
+| Bath & Plumbing: Arygold (selected pages only), Aexolla, Florex (pictures only) | `/products/sanitary/` | `tools/sanitary.py` | `data/sanitary.json` | `img/bath/` |
+| Hardware: Builder 2026 + everyday hardware | `/products/hardware/` | `tools/hardware.py` | `data/hardware.json` | `img/hw/` |
 
-Update: `python3 tools/curate.py && python3 tools/build_pages.py`
+Rebuild everything: `python3 tools/paints.py && python3 tools/sanitary.py && python3 tools/hardware.py && python3 tools/build_pages.py`
+(the data scripts need the source PDFs / photos in `data/sources/`, which are not committed because the repo is public;
+`tools/build_pages.py` alone only needs the committed JSON files).
 
-## The Shalimar Collection (`/shalimar/`)
-
-An interactive page built from Shalimar Paints' Deco Handbook 2026 (keep a copy at `data/sources/Shalimar_Deco_Handbook_2026.pdf`; PDFs there are not committed or deployed).
-
-- `python3 tools/shalimar.py` reads the handbook data typed into the script (51 products: features, warranty, coverage, packs, shade counts),
-  cuts each pack photo out of the PDF into `img/shalimar/<id>.webp` and writes `data/shalimar.json`.
-- `python3 tools/build_pages.py` then builds `shalimar/index.html` (plus the Shalimar banner on the home and Paints pages).
-- Page script: `assets/shalimar.js` (paint finder, warranty chart, paint calculator, compare up to 3, product pop-up with `#p=<id>` links). Styles: `assets/shalimar.css`.
-- Left out on purpose: prices, painter loyalty points/tokens/coupons, the painter programme and phone numbers from the handbook.
-- To change a product, edit its entry in `tools/shalimar.py` and run both scripts again.
+- `tools/build_pages.py` writes the home page, collections hub, all product pages, `data/index.json` (used by the "tell us your problem" helper),
+  redirects for old URLs (`/shalimar/`, the old `/products/<id>/` pages and old tab URLs), `404.html`, sitemap and robots.
+- The build stops if a price word appears in any page; the data scripts check their JSON too.
+- Left out on purpose: prices, MRP, rates, painter loyalty points/tokens/coupons, painter programmes, supplier contact details.
+- Google Sheet: product IDs are now the `data-id` values on the new pages (for example `royale-glitz`, `aex-ellen-range`, `b-flap-disc`); Show = No hides that card.
+- `data/products.json` (the round-2 list) is kept only to build redirects for its old URLs.

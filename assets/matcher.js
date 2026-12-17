@@ -3,8 +3,8 @@
 export const PROBLEMS = [
   { id: 'seepage', title: 'Seepage / dampness in walls (seelan)',
     words: ['seelan', 'silan', 'seepage', 'damp', 'neelan', 'nami', 'moist', 'geeli', 'gili', 'wet wall', 'deewar geeli', 'bubble', 'phool', 'paint phool', 'safed daag', 'efflorescence', 'namak', 'water coming', 'paani aa'],
-    advice: 'First find where the water is coming from (roof, bathroom or a leaking pipe) and fix it. Scrape off loose paint, let the wall dry, apply a damp-proof / waterproof coat, then putty and paint. For new plaster, mix integral waterproofing (like Dr. Fixit LW+) into the cement.',
-    find: ['damp', 'seepage', 'waterproof', 'lw+', 'smartcare', 'dampguard', 'damp proof'] },
+    advice: 'First find where the water is coming from (roof, bathroom or a leaking pipe) and fix it. Scrape off loose paint, let the wall dry, apply a damp-proof / waterproof coat, then putty and paint. For new plaster, mix integral waterproofing (like British Paints Britproof Advanced) into the cement.',
+    find: ['damp', 'seepage', 'waterproof', 'damp control', 'zero damp', 'britproof', 'damp proof', 'efflorescence'] },
   { id: 'roof', title: 'Roof / terrace leakage (chhat tapakna)',
     words: ['chhat', 'chat', 'roof', 'terrace', 'chhat tapak', 'tapak', 'barish', 'rain leak', 'ceiling leak', 'slab'],
     advice: 'Clean the terrace, open and fill cracks, then apply a terrace waterproof coating in 2 coats (with fibre mesh at joints and corners). Do it in dry weather before the monsoon.',

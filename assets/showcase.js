@@ -126,17 +126,11 @@ if (PAGE === 'cat') {
 // ------------------------------------------------------------------ helper ("tell us your problem")
 let ITEMS = null;
 async function items() {
-  if (!ITEMS) ITEMS = (await (await fetch('/data/products.json')).json()).map(o => ({ ...o, sub: o.kind || o.tab, description: [o.story, o.tagline, ...(o.applications || [])].join(' ') }));
+  if (!ITEMS) ITEMS = await (await fetch('/data/index.json')).json();
   return ITEMS;
 }
 function cardJS(o) {
-  let vis;
-  if (o.categoryKey === 'paints') {
-    const band = (o.shades.length ? o.shades : [{ hex: '#f4efe4' }]).slice(0, 5).map(s => `<span style="background:${s.hex}"></span>`).join('');
-    vis = `<div class="stage"><div class="tin" role="img" aria-label="${esc(o.brand)} ${esc(o.name)}"><div class="can"><span class="shine"></span><div class="lab"><small>${esc(o.brand.replace(' Paints', ''))}</small><strong>${esc(o.name)}</strong><div class="band">${band}</div></div></div><div class="lid"></div></div></div>`;
-  } else if (o.image) vis = `<div class="plate"><img src="/img/${esc(o.image)}" alt="${esc(o.brand)} ${esc(o.name)}" loading="lazy"></div>`;
-  else vis = `<div class="mono"><svg aria-hidden="true"><use href="/assets/icons.svg#i-${esc(o.icon)}"/></svg><strong>${esc(o.name)}</strong><b>${esc(o.brand)}</b></div>`;
-  return `<a class="card rv" href="/products/${esc(o.id)}/" data-id="${esc(o.id)}" data-brand="${esc(o.brand)}"><div class="vis">${vis}</div><div class="body"><span class="br">${esc(o.brand)}</span><h4 style="font:500 25px/1.15 var(--display);margin:0;color:#f3eee2">${esc(o.name)}</h4><span class="tg">${esc(o.tagline)}</span><span class="more">Discover <i aria-hidden="true">→</i></span></div></a>`;
+  return `<a class="sc rv" href="${esc(o.url)}" data-id="${esc(o.id)}" style="text-decoration:none"><div class="stg${o.category === 'Paints' ? '' : ' light'}"><img src="${esc(o.image)}" alt="" loading="lazy"></div><div class="bd"><span class="brandtag">${esc(o.brand === 'Hardware' ? o.category : o.brand)}</span><h3>${esc(o.name)}</h3><p class="tg">${esc(o.tagline)}</p></div></a>`;
 }
 function helper() {
   const box = $('#hq'); if (!box) return;
@@ -148,7 +142,7 @@ function helper() {
     const title = p ? p.title.replace(/\s*\(.*\)\s*$/, '') : 'Here is what matches your words';
     out.innerHTML = `<div class="adv"><h3>${esc(title)}</h3><p>${esc(p ? p.advice : 'Not sure? Send us a photo on WhatsApp and we will suggest the right product.')}</p>
       <div class="row-btns" style="margin-top:20px"><a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi Manoj Hardware, my problem: ' + q)}">Ask our expert on WhatsApp</a></div></div>`;
-    res.innerHTML = r.products.length ? `<div class="grid">${r.products.map(cardJS).join('')}</div>` : '';
+    res.innerHTML = r.products.length ? `<div class="sgrid">${r.products.map(cardJS).join('')}</div>` : '';
     reveal(res);
     out.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
   };
