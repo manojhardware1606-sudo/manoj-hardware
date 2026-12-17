@@ -1,0 +1,1198 @@
+{
+ "total": 2909,
+ "perCategory": {
+  "Hardware": 395,
+  "Sanitary & Plumbing": 1442,
+  "Paints": 1072
+ },
+ "perTab": {
+  "Hardware › Adhesives & Sealants": 47,
+  "Hardware › Waterproofing & Chemicals": 89,
+  "Hardware › Gate, Door & Iron Hardware": 33,
+  "Hardware › Fasteners, Tapes & Welding": 30,
+  "Hardware › Plastic Hardware, Ropes & Hoses": 26,
+  "Hardware › Power-tool Accessories & Abrasives": 45,
+  "Hardware › Safety, Cleaning & Site": 22,
+  "Hardware › Tile Adhesive, Grout & White Cement": 47,
+  "Hardware › Hand Tools": 56,
+  "Paints › Damp-proof / Waterproofing": 103,
+  "Paints › Enamels / Wood & Metal": 406,
+  "Paints › Exterior Paints": 93,
+  "Paints › Interior Paints": 81,
+  "Paints › Primers & Putty": 113,
+  "Paints › Textures, Tools & Specialty": 276,
+  "Sanitary & Plumbing › Bath Accessories": 195,
+  "Sanitary & Plumbing › CP Fittings & Taps": 448,
+  "Sanitary & Plumbing › Drainage & Allied": 241,
+  "Sanitary & Plumbing › Pipe Fittings": 119,
+  "Sanitary & Plumbing › Pipes & Tanks": 19,
+  "Sanitary & Plumbing › Sanitaryware": 168,
+  "Sanitary & Plumbing › Showers & Health Faucets": 252
+ },
+ "perBrand": {
+  "Asian Paints": 971,
+  "Arygold": 707,
+  "Aexolla": 386,
+  "Florex": 227,
+  "British Paints": 134,
+  "Assorted": 126,
+  "ACS": 105,
+  "Builder Abrasives": 85,
+  "Shalimar Paints": 53,
+  "K2 (Konkem)": 53,
+  "Essco": 12,
+  "Pidilite (Dr. Fixit)": 10,
+  "Pidilite (Fevicol)": 9,
+  "Astral": 7,
+  "Pidilite (Roff)": 6,
+  "Pidilite": 5,
+  "Birla White": 5,
+  "JK White (JK Cement)": 5,
+  "Victus": 2,
+  "UltraTech": 1
+ },
+ "withPhoto": 1782,
+ "needsReview": [
+  {
+   "id": "arygold-towel-rod-18-5839",
+   "name": "Towel Rod 18\"",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "No clear photo in the PDF for this code – shown with a branded placeholder."
+  },
+  {
+   "id": "arygold-towel-rod-24-5840",
+   "name": "Towel Rod 24\"",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "No clear photo in the PDF for this code – shown with a branded placeholder."
+  },
+  {
+   "id": "arygold-square-health-faucet-4542",
+   "name": "Square Health Faucet",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name in the Oct-2026 list is short (e.g. \"Square\", \"Plumber\"); type was inferred from the catalogue page – please confirm."
+  },
+  {
+   "id": "arygold-plumber-telephonic-shower-4303",
+   "name": "Plumber Telephonic Shower",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name in the Oct-2026 list is short (e.g. \"Square\", \"Plumber\"); type was inferred from the catalogue page – please confirm."
+  },
+  {
+   "id": "arygold-royal-telephonic-shower-4316",
+   "name": "Royal Telephonic Shower",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name in the Oct-2026 list is short (e.g. \"Square\", \"Plumber\"); type was inferred from the catalogue page – please confirm."
+  },
+  {
+   "id": "arygold-vitara-overhead-shower-4154",
+   "name": "Vitara Overhead Shower",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name in the Oct-2026 list is short (e.g. \"Square\", \"Plumber\"); type was inferred from the catalogue page – please confirm."
+  },
+  {
+   "id": "arygold-cherry-overhead-shower-4139",
+   "name": "Cherry Overhead Shower",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name in the Oct-2026 list is short (e.g. \"Square\", \"Plumber\"); type was inferred from the catalogue page – please confirm."
+  },
+  {
+   "id": "arygold-alive-4-x-6-overhead-shower-4220",
+   "name": "Alive 4\" x 6\" Overhead Shower",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name in the Oct-2026 list is short (e.g. \"Square\", \"Plumber\"); type was inferred from the catalogue page – please confirm."
+  },
+  {
+   "id": "arygold-spout-9802",
+   "name": "Spout 9802",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name in the Oct-2026 list is short (e.g. \"Square\", \"Plumber\"); type was inferred from the catalogue page – please confirm."
+  },
+  {
+   "id": "arygold-spout-9803",
+   "name": "Spout 9803",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name in the Oct-2026 list is short (e.g. \"Square\", \"Plumber\"); type was inferred from the catalogue page – please confirm."
+  },
+  {
+   "id": "arygold-spout-9811",
+   "name": "Spout 9811",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name in the Oct-2026 list is short (e.g. \"Square\", \"Plumber\"); type was inferred from the catalogue page – please confirm."
+  },
+  {
+   "id": "arygold-parko-flange-4901",
+   "name": "Parko Flange",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name in the Oct-2026 list is short (e.g. \"Square\", \"Plumber\"); type was inferred from the catalogue page – please confirm."
+  },
+  {
+   "id": "asian-paints-epoxy-2pk-primer",
+   "name": "Epoxy 2PK Primer",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-epoxy-2pk-primer-base",
+   "name": "Epoxy 2PK Primer Base",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-hardner-for-ap-epoxy-primer",
+   "name": "Hardner For AP Epoxy Primer",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-trucare-1-pack-epoxy-primer",
+   "name": "Trucare 1 Pack Epoxy Primer",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-apco-advanced",
+   "name": "Apco Advanced",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-aspa-filler-grey",
+   "name": "Aspa Filler Grey",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-rp-selena",
+   "name": "Rp Selena",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-epoxy-skps-primer",
+   "name": "Epoxy Skps Primer",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-plt-mtl-metallic-silver",
+   "name": "Plt Mtl Metallic Silver",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-plt-mtl-glossy-pe-gl1-1lt",
+   "name": "Plt Mtl Glossy Pe GL1 1LT",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-epfdpr-clear-5kg",
+   "name": "Epfdpr Clear 5KG",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-rp-visionblade",
+   "name": "Rp Visionblade",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-ironic",
+   "name": "Rp Ironic",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-teodorico",
+   "name": "Rp Teodorico",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-marmorino-ks",
+   "name": "Rp Marmorino Ks",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-tuscania-antica",
+   "name": "Rp Tuscania Antica",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-decofix",
+   "name": "Rp Decofix",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-archi-concret",
+   "name": "Rp Archi + Concret",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-archi-concret",
+   "name": "Archi Concret",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-rp-argilla",
+   "name": "Rp Argilla",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-image-transfer-paint",
+   "name": "Image Transfer Paint",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-rp-velour-1l",
+   "name": "Rp Velour 1L",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-opaco-matt-1l",
+   "name": "Rp Opaco Matt 1L",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-mineral-sealer-0-85-l",
+   "name": "Rp Mineral Sealer 0.85 L",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-mica",
+   "name": "Rp Mica",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-archi-tc",
+   "name": "Rp Archi + Tc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-antico-base-coat",
+   "name": "Rp Antico Base Coat",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-antico-top-coat",
+   "name": "Rp Antico Top Coat",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-infinitex",
+   "name": "Rp Infinitex",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-protective-coat",
+   "name": "Rp Protective Coat",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-midas",
+   "name": "Rp Midas",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-mineral",
+   "name": "Rp Mineral",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-marmofresco-for-exterior-25-kg",
+   "name": "Rp MarmoFresco for Exterior 25 kg",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-rp-koncretex",
+   "name": "Rp Koncretex",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-wall-2-floor-primer",
+   "name": "Wall 2 Floor Primer",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-dmprf-int",
+   "name": "Dmprf Int",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-wb-lustre-pw",
+   "name": "Wb Lustre Pw",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-suprema-5000",
+   "name": "Suprema 5000",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-premsup-mto-prprmin",
+   "name": "Premsup Mto Prprmin",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-propin-one-coat",
+   "name": "Propin One Coat",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-kids-world-magneeto",
+   "name": "Kids World Magneeto",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-masking",
+   "name": "Masking",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-tools",
+   "name": "Tools",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-power-tool-accessories",
+   "name": "Power Tool Accessories",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-allura-granizia-concordia",
+   "name": "Allura Granizia Concordia",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-allura-reserva",
+   "name": "Allura Reserva",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-hrdnr-slr-mt-clear-10-lt",
+   "name": "Hrdnr Slr Mt Clear 10 Lt",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-emp-orano-clr-slr-clear-20-lt",
+   "name": "Emp Orano Clr Slr Clear 20 Lt",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-emp-orano-clr-mt-clear-20-lt",
+   "name": "Emp Orano Clr Mt Clear 20 Lt",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-emp-orano-clr-gl-clear-20-lt",
+   "name": "Emp Orano Clr Gl Clear 20 Lt",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-hrdnr-orano-clr-gl-clear-10-lt",
+   "name": "Hrdnr Orano Clr Gl Clear 10 Lt",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-emp-orano-tripack-sealer-2l",
+   "name": "Emp Orano Tripack Sealer 2L",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-emp-orano-tripack-matt-2l",
+   "name": "Emp Orano Tripack Matt 2L",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-emp-orano-tripack-glossy-2l",
+   "name": "Emp Orano Tripack Glossy 2L",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-emp-ora-wht-sl-white-20kg",
+   "name": "Emp Ora Wht Sl White 20KG",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-emp-ora-sl-hard-white-10l",
+   "name": "Emp Ora Sl Hard White 10L",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-emp-ora-wht-mt-white-20kg",
+   "name": "Emp Ora Wht Mt White 20KG",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-emp-ora-mt-hard-white-10l",
+   "name": "Emp Ora Mt Hard White 10L",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-emp-ora-wht-gl-white-20kg",
+   "name": "Emp Ora Wht Gl White 20KG",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-em-ora-tri-pack-slr-kt-white-2-kg",
+   "name": "Em Ora Tri Pack Slr Kt White 2 Kg",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-em-ora-tri-pack-mt-kt-white-2-kg",
+   "name": "Em Ora Tri Pack Mt Kt White 2 Kg",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-em-ora-tri-pack-gl-kt-white-2-kg",
+   "name": "Em Ora Tri Pack Gl Kt White 2 Kg",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-catalyst",
+   "name": "Catalyst",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-accelerator",
+   "name": "Accelerator",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-polyester",
+   "name": "Polyester",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-marvello-super-500",
+   "name": "Marvello Super 500",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-smartcare-spplstzr-spc",
+   "name": "Smartcare Spplstzr Spc",
+   "brand": "Asian Paints",
+   "category": "Hardware",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-smartcare-spplstzr-spl",
+   "name": "Smartcare Spplstzr Spl",
+   "brand": "Asian Paints",
+   "category": "Hardware",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apcoflor-floorprimer-110",
+   "name": "Apcoflor Floorprimer 110",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-apcoflor-electrostatic-dissipative-primer",
+   "name": "Apcoflor Electrostatic Dissipative Primer",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-schydxtr-clear",
+   "name": "Schydxtr Clear",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-sc-crksl",
+   "name": "Sc Crksl",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-apcoflor-2k-epoxy-sb-primer",
+   "name": "Apcoflor 2K Epoxy Sb Primer",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-smartcare-pvc-b02",
+   "name": "Smartcare PVC B02",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-smartcare-pvc-b01-5648-color-thickness-2-0-mm",
+   "name": "Smartcare PVC B01 5648 Color : Thickness - 2.0 Mm",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-smartcare-p-u-magnum",
+   "name": "Smartcare P U Magnum",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-smartcare-p-u-magnum-us",
+   "name": "Smartcare P U Magnum Us",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-smartcare-p-u-aqua",
+   "name": "Smartcare P U Aqua",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-smartcare-epoxy-primer-resin",
+   "name": "Smartcare Epoxy Primer Resin",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-smartcare-epoxy-primer-hardner",
+   "name": "Smartcare Epoxy Primer Hardner",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-smrtcr-infinia-top-coat",
+   "name": "Smrtcr Infinia Top Coat",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-smrtcr-infinia-pro-top-coat",
+   "name": "Smrtcr Infinia Pro Top Coat",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-smrtcr-infinia-primer",
+   "name": "Smrtcr Infinia Primer",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-ezy-home-solutions-kit",
+   "name": "Ezy Home Solutions Kit",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-apnovaa",
+   "name": "Apnovaa",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-aphydronaa",
+   "name": "Aphydronaa",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-appwrgrpmt-18x15-1pc",
+   "name": "Appwrgrpmt 18X15 1PC",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-nlfinishpaper-fn2000-1pc",
+   "name": "Nlfinishpaper FN2000 1PC",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-clear",
+   "name": "Clear",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "asian-paints-apr-jl10m379-ss",
+   "name": "Apr JL10M379 Ss",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-fo90m006-pu",
+   "name": "Apr FO90M006 Pu",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-uo10m126-tc",
+   "name": "Apr UO10M126 Tc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-gml730-pat",
+   "name": "Apr GML730 Pat",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-jo20l073-tc",
+   "name": "Apr JO20L073 Tc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-aym421-peel-off-coat",
+   "name": "Apr AYM421 Peel-Off Coat",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-aprvfm-flm025-bc",
+   "name": "Aprvfm FLM025 Bc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-aprvfm-fo20m025",
+   "name": "Aprvfm FO20M025",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-aprvfm-fcr829-hd",
+   "name": "Aprvfm FCR829 Hd",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-aprvfm-flr900-bc",
+   "name": "Aprvfm FLR900 Bc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-aprvfm-fo10c062",
+   "name": "Aprvfm FO10C062",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-aprvfm-fck015-hd",
+   "name": "Aprvfm FCK015 Hd",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-aprvfm-fbc900-tc",
+   "name": "Aprvfm FBC900 Tc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-aprvfm-fbc062-tc",
+   "name": "Aprvfm FBC062 Tc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-aprvfm-rcm041-hd",
+   "name": "Aprvfm RCM041 Hd",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-gyc300-wbst",
+   "name": "Apr GYC300 WBst",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-jo02m750-tc",
+   "name": "Apr JO02M750 Tc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-ulm122-adbc",
+   "name": "Apr ULM122 Adbc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-ucm030-adpr",
+   "name": "Apr UCM030 Adpr",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-ulm511c02-rlbc",
+   "name": "Apr ULM511C02 Rlbc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-eym494ptpg",
+   "name": "Apr EYM494PTPG",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-hlm001-hycoat",
+   "name": "Apr HLM001 Hycoat",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-hcm001-hychrd",
+   "name": "Apr HCM001 Hychrd",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-afm466-svdf",
+   "name": "Apr AFM466 Svdf",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-aym433-svdf",
+   "name": "Apr AYM433 Svdf",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-fim215-epx",
+   "name": "Apr FIM215 Epx",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-fcm011-ephd",
+   "name": "Apr FCM011 Ephd",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-plm120-mp-pe",
+   "name": "Apr PLM120 Mp Pe",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-pcm200-mp-pe-ac",
+   "name": "Apr PCM200 Mp Pe Ac",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-fcm045-hrdr",
+   "name": "Apr FCM045 Hrdr",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-ubm321-hgsp",
+   "name": "Apr UBM321 Hgsp",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-uo30m400-mt",
+   "name": "Apr UO30M400 Mt",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-afm039-adtv",
+   "name": "Apr AFM039 Adtv",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-uo10c363-choco",
+   "name": "Apr UO10C363 Choco",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-xlm090-black",
+   "name": "Apr XLM090 Black",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-xcm090-clear",
+   "name": "Apr XCM090 Clear",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-jw-a070-c02",
+   "name": "Apr JW---A070/C02",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-ubp300-uv-high-gl-pmma",
+   "name": "Apr UBP300 Uv High Gl Pmma",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-plm140-ployester-mp",
+   "name": "Apr PLM140 Ployester Mp",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-jlm100-anti-fpbc",
+   "name": "Apr JLM100 Anti Fpbc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "asian-paints-apr-jo05-m100-antifp-tc",
+   "name": "Apr JO05 M100 Antifp Tc",
+   "brand": "Asian Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "shalimar-paints-hero-titan-x16-exterior-emulsion",
+   "name": "Hero Titan X16 Exterior Emulsion",
+   "brand": "Shalimar Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "shalimar-paints-zero-damp-titan-x16",
+   "name": "Zero Damp Titan X16",
+   "brand": "Shalimar Paints",
+   "category": "Paints",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "arygold-towel-rod-hook18",
+   "name": "Towel Rod Hook18\"",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "arygold-wall-mixer-l-bend",
+   "name": "Wall Mixer L-Bend",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "arygold-4in1-multipurpose",
+   "name": "4IN1 Multipurpose",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "arygold-multiuser",
+   "name": "Multiuser",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "arygold-nick-set-top-box-stand",
+   "name": "Nick Set-Top Box Stand",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "arygold-remote-set-top-box-stand",
+   "name": "Remote Set-Top Box Stand",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "arygold-mirror-cabinet",
+   "name": "Mirror Cabinet",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "arygold-wall-mixer-clutch",
+   "name": "Wall Mixer Clutch",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "arygold-jaquar-abs",
+   "name": "Jaquar ABS",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "florex-frp-cover-manhole-cover-white",
+   "name": "Frp Cover Manhole Cover (White)",
+   "brand": "Florex",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "florex-wall-mixer-edge-collection-20-mm",
+   "name": "Wall Mixer (Edge Collection (20 mm))",
+   "brand": "Florex",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "florex-pvc-3-chock-stop",
+   "name": "PVC 3\" Chock Stop",
+   "brand": "Florex",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "florex-pvc-4-chock-stop",
+   "name": "PVC 4\" Chock Stop",
+   "brand": "Florex",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "florex-6-x-6-white",
+   "name": "6 x 6 - White",
+   "brand": "Florex",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "jilani-enterprises-rp-double-coated-garden-pipe",
+   "name": "RP Double Coated Garden Pipe",
+   "brand": "Assorted",
+   "category": "Hardware",
+   "reason": "Name looks like a short catalogue code – please give us the full product name."
+  },
+  {
+   "id": "essco-essco-wall-mixer",
+   "name": "Essco Wall Mixer",
+   "brand": "Essco",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "acs-penna-wall-mixer-1912",
+   "name": "Penna Wall Mixer",
+   "brand": "ACS",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "aexolla-cresta-wall-mixer-1912",
+   "name": "Cresta Wall Mixer",
+   "brand": "Aexolla",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  },
+  {
+   "id": "arygold-royal-wall-mixer-l-bend-7470",
+   "name": "Royal Wall Mixer L-Bend",
+   "brand": "Arygold",
+   "category": "Sanitary & Plumbing",
+   "reason": "Could not identify the exact product type from the name – a safe general description is shown."
+  }
+ ]
+}

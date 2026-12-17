@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manoj Hardware, Ujjain</title>
-<meta name="claude:search" content="Website for Manoj Hardware in Desai Nagar, Ujjain: paints, pipes and fittings, sanitary ware, adhesives and waterproofing, tools and electrical. Visitors browse categories, a photo gallery and brands linked to official catalogues, call the shop, get directions and send a price enquiry on WhatsApp. Navy and gold local hardware store website with the shop's monogram logo.">
+<meta name="description" content="Manoj Hardware, Desai Nagar, Ujjain: hardware and tools, Dr. Fixit waterproofing, taps, showers, sanitaryware, pipes and fittings, and Asian Paints, Shalimar and British Paints. Call or WhatsApp +91 92294 35381.">
+<meta name="claude:search" content="Website for Manoj Hardware in Desai Nagar, Ujjain: paints, pipes and fittings, sanitary ware, adhesives and waterproofing, tools and electrical. Visitors browse categories, a photo gallery and brands linked to official catalogues, call the shop, get directions and send an enquiry on WhatsApp. Navy and gold local hardware store website with the shop's monogram logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Archivo:wght@400;600;800&family=Hind:wght@500;700&display=swap" rel="stylesheet">
@@ -24,6 +25,7 @@ a{color:inherit}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HardwareStore", "name": "Manoj Hardware", "url": "https://manoj-hardware.vercel.app/", "image": "https://manoj-hardware.vercel.app/shop.webp", "logo": "https://manoj-hardware.vercel.app/mark.webp", "telephone": "+91-9229435381", "address": {"@type": "PostalAddress", "streetAddress": "01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital", "addressLocality": "Ujjain", "addressRegion": "Madhya Pradesh", "addressCountry": "IN"}, "areaServed": "Ujjain"}</script>
 </head>
 <body>
 
@@ -41,7 +43,7 @@ nav .call{margin-left:auto;min-height:44px;padding:0 16px;font-size:15px}
 </style>
 <nav><div class="wrap">
 <a class="logo" href="#top"><img src="mark.webp" alt="Manoj Hardware MHW logo"><span>MANOJ HARDWARE</span></a>
-<ul><li><a href="/products/">All products</a></li><li><a href="/colour/">Colour visualizer</a></li><li><a href="#photos">Photos</a></li><li><a href="#brands">Brands</a></li><li><a href="#enquiry">Get a price</a></li><li><a href="#visit">Visit</a></li></ul>
+<ul><li><a href="/products/">All products</a></li><li><a href="/colour/">Colour visualizer</a></li><li><a href="#photos">Photos</a></li><li><a href="#brands">Brands</a></li><li><a href="#enquiry">Get a quote</a></li><li><a href="#visit">Visit</a></li></ul>
 <a class="btn g call" href="tel:+919229435381">Call 92294 35381</a>
 </div></nav>
 
@@ -71,7 +73,7 @@ nav .call{margin-left:auto;min-height:44px;padding:0 16px;font-size:15px}
 <a class="btn g" href="tel:+919229435381">Call now</a>
 <a class="btn" href="https://wa.me/919229435381" target="_blank" rel="noopener">WhatsApp us</a>
 <a class="btn" href="https://share.google/f7k8A4r72cHaI5VLV" target="_blank" rel="noopener">Directions</a>
-<a class="btn" href="/products/">Browse 2,300+ products</a>
+<a class="btn" href="/products/">Browse 2,900+ products</a>
 <a class="btn" href="/colour/">Try wall colours</a>
 </div>
 <div class="info">
@@ -91,7 +93,33 @@ nav .call{margin-left:auto;min-height:44px;padding:0 16px;font-size:15px}
 </div></div>
 
 <style>
-#products{padding:72px 0}
+#explore{padding:64px 0 8px}
+.cats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.ccard{--a1:#f6b73c;--a2:#c46d12;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;padding:74px 24px 24px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:linear-gradient(150deg,var(--a1),var(--a2) 70%,var(--navy));box-shadow:0 16px 34px rgba(20,33,61,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;isolation:isolate}
+.ccard.sanitary{--a1:#2fd0c8;--a2:#0a6f86}
+.ccard.paints{background:linear-gradient(135deg,#ff5f6d 0%,#ffc371 22%,#47e5bc 46%,#3a8dde 68%,#8e44ad 88%,var(--navy))}
+.ccard:hover,.ccard:focus-visible{transform:translateY(-8px);box-shadow:0 26px 46px rgba(20,33,61,.32)}
+.ccard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(8,16,36,.72));z-index:-1}
+.ccard .art{position:absolute;right:-6px;top:-6px;width:58%;max-width:220px;aspect-ratio:1;z-index:-1;transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .25s ease-out}
+.ccard .art svg{width:100%;height:100%;color:rgba(255,255,255,.9);filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.ccard .ic{animation:bob 4.5s ease-in-out infinite}.ccard .ic2{animation:bob 5.5s ease-in-out -1.5s infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-4deg)}}
+.ccard h3{font-size:clamp(28px,3vw,36px);text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.ccard p{margin:6px 0 14px;color:#f2f4fa;font-size:15px}
+.ccard .cnt{position:absolute;left:24px;top:22px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.ccard .gobtn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border-radius:999px;padding:11px 18px;font-weight:800;font-size:15px;min-height:44px;transition:gap .2s}
+.ccard:hover .gobtn{gap:14px}
+@media(max-width:860px){.cats3{grid-template-columns:1fr;gap:14px}.ccard{min-height:200px}.ccard .art{width:42%}}
+</style>
+<section id="explore"><div class="wrap">
+<h2>Explore our products</h2>
+<p class="lead">Three ranges, 2,909 products. Pick one to see every item, what it is for and how to use it.</p>
+<div class="cats3"><a class="ccard hardware" href="/products/hardware/" data-par><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="ic"><use href="/assets/icons.svg#i-tool" x="6" y="4" width="60" height="60"/></g><g class="ic2"><use href="/assets/icons.svg#i-adhesive" x="46" y="40" width="48" height="48"/></g></svg></span><span class="cnt">395 products</span><h3>Hardware</h3><p>Tools, adhesives, Dr. Fixit waterproofing, tile adhesive and site essentials.</p><span class="gobtn">Explore <span aria-hidden="true">→</span></span></a><a class="ccard sanitary" href="/products/sanitary/" data-par><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="ic"><use href="/assets/icons.svg#i-tap" x="6" y="4" width="60" height="60"/></g><g class="ic2"><use href="/assets/icons.svg#i-shower" x="46" y="40" width="48" height="48"/></g></svg></span><span class="cnt">1,442 products</span><h3>Sanitary &amp; Plumbing</h3><p>Taps, mixers, showers, sanitaryware, bath accessories, pipes and fittings.</p><span class="gobtn">Explore <span aria-hidden="true">→</span></span></a><a class="ccard paints" href="/products/paints/" data-par><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="ic"><use href="/assets/icons.svg#i-bucket" x="6" y="4" width="60" height="60"/></g><g class="ic2"><use href="/assets/icons.svg#i-brush" x="46" y="40" width="48" height="48"/></g></svg></span><span class="cnt">1,072 products</span><h3>Paints</h3><p>Interior, exterior, damp-proof, primers &amp; putty, enamels and textures.</p><span class="gobtn">Explore <span aria-hidden="true">→</span></span></a></div>
+</div></section>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.querySelectorAll("[data-par]").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--px",((e.clientX-r.left)/r.width-.5)*-18+"px");c.style.setProperty("--py",((e.clientY-r.top)/r.height-.5)*-14+"px")});c.addEventListener("pointerleave",function(){c.style.setProperty("--px","0px");c.style.setProperty("--py","0px")})})</script>
+
+<style>
+#products{padding:56px 0 72px}
 .lead{color:var(--mute);font-size:18px;max-width:42em;margin:12px 0 34px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 .card{border-radius:20px;padding:26px;background:var(--soft);display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--gold)}
@@ -108,7 +136,7 @@ nav .call{margin-left:auto;min-height:44px;padding:0 16px;font-size:15px}
 <p class="lead">From one tin of enamel to a full house of plumbing, we stock what homeowners, painters, plumbers and contractors ask for every day.</p>
 <div class="grid" id="cards"></div>
 <div class="go">
-<div><h3>Search all 2,300+ products</h3><p>See every product with pack sizes and MRP, and spin it in 3D. Or tell us your problem (seelan, jang, leaking tap…) and we'll suggest what to use.</p></div>
+<div><h3>Search all 2,900+ products</h3><p>See what every product is for, how to use it and its pack sizes, and spin it in 3D. Or tell us your problem (seelan, jang, leaking tap…) and we'll suggest what to use.</p></div>
 <div class="cta"><a class="btn g" href="/products/">Browse products</a><a class="btn" href="/products/#help">Tell us your problem</a><a class="btn" href="/colour/">Colour visualizer</a></div>
 </div>
 </div></section>
@@ -164,7 +192,7 @@ nav .call{margin-left:auto;min-height:44px;padding:0 16px;font-size:15px}
 <div class="pt"><h3>One stop for the whole job</h3><p>Paint, plumbing, sanitary, adhesives, tools and electrical in one shop, so a renovation doesn't mean five trips across the city.</p></div>
 <div class="pt"><h3>Trusted brands only</h3><p>Asian Paints, Astral, Finolex, Essco, Dr. Fixit, Fevicol and more, the names contractors already rely on.</p></div>
 <div class="pt"><h3>Advice before you buy</h3><p>Not sure which pipe size, adhesive or waterproofing you need? Bring a photo or a measurement and we'll help you choose.</p></div>
-<div class="pt"><h3>Retail &amp; bulk orders</h3><p>A single fitting for a leaking tap or a full order for a site. Call or WhatsApp us for a price.</p></div>
+<div class="pt"><h3>Retail &amp; bulk orders</h3><p>A single fitting for a leaking tap or a full order for a site. Call or WhatsApp us for a quote.</p></div>
 </div>
 </div></section>
 
@@ -186,7 +214,7 @@ form .btn.g{justify-self:start}
 </style>
 <section id="enquiry"><div class="wrap enq">
 <div>
-<h2>Ask for a price</h2>
+<h2>Ask for a quote</h2>
 <p class="lead">Tell us what you need. We'll turn it into a ready message you can send us on WhatsApp.</p>
 <p class="hi" style="font-size:19px;color:var(--mute)">ज़रूरत लिखिए, हम सही दाम बताएँगे।</p>
 <p style="font-weight:600">Or call directly: +91 92294 35381</p>
@@ -273,7 +301,7 @@ const U={
 'Roff':'https://www.roff.in/product-category/tile-stone-adhesives/',
 'Astral Adhesives':'https://www.trubuild.in/roof-waterproofing/'
 };
-const ask=n=>'https://wa.me/919229435381?text='+encodeURIComponent(`Namaste Manoj Hardware, please send me the ${n} catalogue / price list.`);
+const ask=n=>'https://wa.me/919229435381?text='+encodeURIComponent(`Namaste Manoj Hardware, please send me the ${n} catalogue.`);
 const B=[
 {t:'Paints',n:['Asian Paints','Shalimar Paints']},
 {t:'Pipes & fittings',n:['Astral','Finolex','Florex','Infra.Market']},
@@ -298,7 +326,7 @@ let msg='';
 f.addEventListener('submit',e=>{
 e.preventDefault();
 const v=id=>document.getElementById(id).value.trim();
-msg=`Namaste Manoj Hardware,\nI'd like a price for:\n${v('it')}\n\nCategory: ${ct.value}\nName: ${v('nm')}`+(v('ar')?`\nArea: ${v('ar')}`:'');
+msg=`Namaste Manoj Hardware,\nI'd like a quote for:\n${v('it')}\n\nCategory: ${ct.value}\nName: ${v('nm')}`+(v('ar')?`\nArea: ${v('ar')}`:'');
 out.textContent=msg;out.classList.add('on');acts.classList.add('on');
 wa.href='https://wa.me/919229435381?text='+encodeURIComponent(msg);
 nt.textContent='Tap "Send on WhatsApp", or copy the message and call us.';

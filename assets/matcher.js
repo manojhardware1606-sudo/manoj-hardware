@@ -101,7 +101,6 @@ export function score(p, terms) {
     else if (h.includes(t)) s += 2;
   }
   if (s && !String(p.image_type || '').includes('placeholder')) s += 1;
-  if (s && p.mrp_from) s += 0.5;
   return s;
 }
 

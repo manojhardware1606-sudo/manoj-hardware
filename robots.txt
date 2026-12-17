@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manoj-hardware.vercel.app/sitemap.xml

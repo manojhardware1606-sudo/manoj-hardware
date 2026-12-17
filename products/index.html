@@ -3,138 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Products – Manoj Hardware, Ujjain</title>
-<meta name="description" content="Search 2,300+ paints, pipes, sanitary, adhesives and tools at Manoj Hardware, Ujjain. View products in 3D, see MRP and get advice for your problem.">
+<title>Products – Hardware, Sanitary &amp; Paints in Ujjain – Manoj Hardware</title>
+<meta name="description" content="Explore 2,909 products at Manoj Hardware, Ujjain: hardware and tools, Dr. Fixit waterproofing, taps, showers, sanitaryware, pipes, and Asian Paints, Shalimar and British Paints. Ask on WhatsApp.">
+<link rel="canonical" href="https://manoj-hardware.vercel.app/products/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Manoj Hardware">
+<meta property="og:title" content="Products – Hardware, Sanitary &amp; Paints in Ujjain – Manoj Hardware"><meta property="og:description" content="Explore 2,909 products at Manoj Hardware, Ujjain: hardware and tools, Dr. Fixit waterproofing, taps, showers, sanitaryware, pipes, and Asian Paints, Shalimar and British Paints. Ask on WhatsApp.">
+<meta property="og:url" content="https://manoj-hardware.vercel.app/products/"><meta property="og:image" content="https://manoj-hardware.vercel.app/shop.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1e3d">
+<link rel="icon" href="/mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<style>
-.tools{display:grid;grid-template-columns:1fr 200px 170px;gap:10px}
-.tools input,.tools select,textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%}
-.tools input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
-.chip:hover{border-color:var(--gold)}
-.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.meta{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px;color:var(--mut);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.grid.small{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin:14px 0}
-.pc{all:unset;cursor:pointer;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 10px rgba(20,33,61,.07);display:flex;flex-direction:column;animation:up .45s both;transition:transform .2s,box-shadow .2s}
-.pc:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 14px 30px rgba(20,33,61,.16)}
-.pc:focus-visible{outline:3px solid var(--gold)}
-.ph{position:relative;aspect-ratio:1;background:linear-gradient(160deg,#fff,#f0ede5);display:grid;place-items:center;overflow:hidden}
-.ph img{width:86%;height:86%;object-fit:contain;transition:transform .4s}
-.ph.noimg{background:linear-gradient(150deg,var(--c),#14213d)}.ph.noimg b{color:#fff;font-size:20px;text-align:center;padding:10px}
-.pc:hover .ph img{transform:scale(1.07) rotateY(12deg)}
-.spin{position:absolute;right:8px;top:8px;background:var(--navy);color:var(--gold2);font-size:11px;font-weight:700;border-radius:999px;padding:4px 8px}
-.pb{padding:11px 13px 13px;display:flex;flex-direction:column;gap:3px;flex:1}
-.pb small{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
-.pb h3{margin:0;font-size:15px;line-height:1.3}
-.pb p{margin:0;font-size:12px;color:var(--mut)}
-.pr{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
-.pr b{color:var(--navy)} .pr b.ask{color:#a06c00} .pr span{color:var(--mut);font-size:12px}
-#more{display:block;margin:22px auto}
-.help{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
-.help h2{margin:0 0 6px}
-.help textarea{min-height:92px;resize:vertical}
-.adv{background:#fff8e6;border:1.5px solid #f1d58a;border-radius:var(--r);padding:14px 16px;margin-top:16px;animation:up .4s both}
-.adv h3{margin:0 0 6px;font-size:17px}.adv p{margin:0;line-height:1.55}.adv .also{margin-top:8px;font-size:13px;color:var(--mut)}
-section{margin-top:26px}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(10,16,32,.62);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
-.modal.on{display:flex}
-.box{background:#fff;border-radius:20px;max-width:1040px;width:100%;max-height:94vh;overflow:auto;display:grid;grid-template-columns:1.05fr 1fr;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both;position:relative}
-@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
-#stage{position:relative;min-height:440px;background:radial-gradient(circle at 50% 40%,#fff,#e9e5da);border-radius:20px 0 0 20px;cursor:grab}
-#stage:active{cursor:grabbing}
-#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
-.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;color:var(--mut);pointer-events:none}
-#m-spin{position:absolute;left:14px;top:14px;z-index:2}
-.info{padding:24px 24px 22px}
-.info small{font-weight:800;text-transform:uppercase;letter-spacing:.6px}
-.info h2{margin:4px 0 2px;font-size:24px;line-height:1.25}
-.info .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
-.info p{line-height:1.6;margin:0 0 10px}
-.uses{font-size:14px;background:#f3f5fa;border-radius:10px;padding:8px 12px}
-table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:14px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
-th{background:var(--navy);color:#fff;font-weight:600}
-td:last-child,th:last-child{text-align:right}
-.note{font-size:12px;color:var(--mut);margin:0 0 12px}
-.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-#m-photo-wrap{margin-top:12px;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--mut)}
-#m-photo img{width:76px;height:76px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
-#mclose{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:20px;cursor:pointer}
-#src{font-size:12px;color:#1fa855}
-@media (max-width:560px){#cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#cats .chip{white-space:nowrap}.grid,.grid.small{grid-template-columns:1fr 1fr;gap:10px}.pb h3{font-size:13px}.pb{padding:9px 10px 11px}.ph.noimg b{font-size:14px}}
-@media (max-width:820px){.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.help{grid-template-columns:1fr}.box{grid-template-columns:1fr}#stage{min-height:330px;border-radius:20px 20px 0 0}}
-#hout .btn{margin-top:12px}
-</style>
+<link rel="stylesheet" href="/assets/showcase.css">
+<script>addEventListener('error',function(e){var t=e.target;if(t.tagName!=='IMG')return;var w=t.closest('.pimg,.gal');if(!w||w.querySelector('.ph'))return;var c=t.closest('[data-id]')||w,n=t.alt.split(' – ');var d=document.createElement('div');d.className='ph';d.dataset.c=w.dataset.c||'';d.innerHTML='<svg aria-hidden="true"><use href="/assets/icons.svg#i-'+(w.dataset.ic||'bucket')+'"/></svg><b></b><i></i>';d.querySelector('b').textContent=n[0];d.querySelector('i').textContent=n[1]||'';t.replaceWith(d)},true)</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HardwareStore", "name": "Manoj Hardware", "url": "https://manoj-hardware.vercel.app/", "image": "https://manoj-hardware.vercel.app/shop.webp", "logo": "https://manoj-hardware.vercel.app/mark.webp", "telephone": "+91-9229435381", "address": {"@type": "PostalAddress", "streetAddress": "01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital", "addressLocality": "Ujjain", "addressRegion": "Madhya Pradesh", "addressCountry": "IN"}, "areaServed": "Ujjain", "sameAs": ["https://share.google/f7k8A4r72cHaI5VLV"]}</script>
 </head>
-<body>
-<header class="top"><div class="in">
-  <a class="logo" href="/"><img src="/mark.webp" alt="MHW logo"><span>Manoj Hardware<small>Your trusted hardware partner</small></span></a>
-  <nav><a href="/">Home</a><a class="on" href="/products/">Products</a><a href="/products/#help">Ask for help</a><a href="/colour/">Colour visualizer</a></nav>
+<body data-page="hub">
+<header class="top" id="hdr"><div class="in">
+  <a class="logo" href="/"><img src="/mark.webp" alt="MHW – Manoj Hardware logo" width="44" height="44"><span>Manoj Hardware<small>Your trusted hardware partner</small></span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/products/" class="on">Products</a><a href="/products/hardware/">Hardware</a><a href="/products/sanitary/">Sanitary</a><a href="/products/paints/">Paints</a><a href="/colour/">Colour visualizer</a></nav>
   <button class="snd" id="snd" aria-pressed="true">🔊 Sound</button>
 </div></header>
-
-<div class="hero"><div class="in">
-  <h1>Find the right product</h1>
-  <p>Search paints, pipes, bath fittings, adhesives, waterproofing and tools. Tap any product to spin it in 3D, see pack sizes and MRP, and ask us on WhatsApp.</p>
+<div class="shero"><span class="blob b1"></span><span class="blob b2"></span><div class="in">
+  <div class="crumbs"><a href="/">Home</a> › Products</div>
+  <h1>Explore our <em>products</em></h1>
+  <p>2,909 products in three ranges – hardware, sanitary &amp; plumbing, and paints. Tap any product to see what it is, where to use it and how, then ask us on WhatsApp.</p>
 </div></div>
-
 <main class="wrap">
-  <div class="panel lift">
-    <div class="tools">
-      <input id="q" type="search" placeholder="Search: Royale, CPVC elbow, Fevicol, shower, putty…" aria-label="Search products">
-      <select id="brand" aria-label="Brand"><option value="">All brands</option></select>
-      <select id="sort" aria-label="Sort"><option value="photo">Best match</option><option value="low">MRP: low to high</option><option value="high">MRP: high to low</option><option value="az">Name A–Z</option></select>
-    </div>
-    <div class="chips" id="cats"></div>
+  <form class="sbar" role="search" id="sform" onsubmit="return false"><svg aria-hidden="true"><use href="/assets/icons.svg#i-search"/></svg>
+    <label class="sr" for="q">Search products</label><input id="q" type="search" autocomplete="off" placeholder="Search by name, brand or use – Royale, CPVC elbow, seepage, shower…">
+    <button class="clr" type="button" id="qx" aria-label="Clear search" hidden>×</button></form>
+  <div class="cats3"><a class="ccard hardware" href="/products/hardware/" data-par><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="ic"><use href="/assets/icons.svg#i-tool" x="6" y="4" width="60" height="60"/></g><g class="ic2"><use href="/assets/icons.svg#i-adhesive" x="46" y="40" width="48" height="48"/></g></svg></span><span class="cnt">395 products</span><h2>Hardware</h2><p>Tools, power-tool accessories, adhesives, waterproofing chemicals (Dr. Fixit and more), tile adhesive, gate &amp; door hardware and everyday site essentials.</p><span class="go">Explore Hardware <span aria-hidden="true">→</span></span></a><a class="ccard sanitary" href="/products/sanitary/" data-par><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="ic"><use href="/assets/icons.svg#i-tap" x="6" y="4" width="60" height="60"/></g><g class="ic2"><use href="/assets/icons.svg#i-shower" x="46" y="40" width="48" height="48"/></g></svg></span><span class="cnt">1,442 products</span><h2>Sanitary &amp; Plumbing</h2><p>Taps and mixers, showers, sanitaryware, bath accessories, pipes, fittings and drainage – for a new bathroom or a quick repair.</p><span class="go">Explore Sanitary &amp; Plumbing <span aria-hidden="true">→</span></span></a><a class="ccard paints" href="/products/paints/" data-par><span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="ic"><use href="/assets/icons.svg#i-bucket" x="6" y="4" width="60" height="60"/></g><g class="ic2"><use href="/assets/icons.svg#i-brush" x="46" y="40" width="48" height="48"/></g></svg></span><span class="cnt">1,072 products</span><h2>Paints</h2><p>Interior and exterior paints, damp-proofing, primers and putty, enamels and wood finishes, textures and painting tools. Shades are tinted at the shop.</p><span class="go">Explore Paints <span aria-hidden="true">→</span></span></a></div>
+  <div class="sh"><h2>Brands we deal in</h2><p>Tap a brand to see its products</p></div>
+  <div class="brands" id="brands" role="group" aria-label="Filter by brand"><button class="bchip" type="button" data-brand="Asian Paints" style="--bc:#e0242c" aria-pressed="false"><b>Asian Paints</b><span>971 products</span></button><button class="bchip" type="button" data-brand="Arygold" style="--bc:#b8860b" aria-pressed="false"><b>Arygold</b><span>707 products</span></button><button class="bchip" type="button" data-brand="Aexolla" style="--bc:#1aa3c8" aria-pressed="false"><b>Aexolla</b><span>386 products</span></button><button class="bchip" type="button" data-brand="Florex" style="--bc:#1f8a3b" aria-pressed="false"><b>Florex</b><span>227 products</span></button><button class="bchip" type="button" data-brand="British Paints" style="--bc:#0d4ea6" aria-pressed="false"><b>British Paints</b><span>134 products</span></button><button class="bchip" type="button" data-brand="ACS" style="--bc:#1f8fd6" aria-pressed="false"><b>ACS</b><span>105 products</span></button><button class="bchip" type="button" data-brand="Builder Abrasives" style="--bc:#c62828" aria-pressed="false"><b>Builder Abrasives</b><span>85 products</span></button><button class="bchip" type="button" data-brand="Shalimar Paints" style="--bc:#d2232a" aria-pressed="false"><b>Shalimar Paints</b><span>53 products</span></button><button class="bchip" type="button" data-brand="K2 (Konkem)" style="--bc:#e8711a" aria-pressed="false"><b>K2 (Konkem)</b><span>53 products</span></button><button class="bchip" type="button" data-brand="Essco" style="--bc:#455a64" aria-pressed="false"><b>Essco</b><span>12 products</span></button><button class="bchip" type="button" data-brand="Pidilite (Dr. Fixit)" style="--bc:#1565c0" aria-pressed="false"><b>Pidilite (Dr. Fixit)</b><span>10 products</span></button><button class="bchip" type="button" data-brand="Pidilite (Fevicol)" style="--bc:#0a5fa8" aria-pressed="false"><b>Pidilite (Fevicol)</b><span>9 products</span></button><button class="bchip" type="button" data-brand="Astral" style="--bc:#d32f2f" aria-pressed="false"><b>Astral</b><span>7 products</span></button><button class="bchip" type="button" data-brand="Pidilite (Roff)" style="--bc:#00838f" aria-pressed="false"><b>Pidilite (Roff)</b><span>6 products</span></button><button class="bchip" type="button" data-brand="Pidilite" style="--bc:#0a5fa8" aria-pressed="false"><b>Pidilite</b><span>5 products</span></button><button class="bchip" type="button" data-brand="Birla White" style="--bc:#7b1fa2" aria-pressed="false"><b>Birla White</b><span>5 products</span></button><button class="bchip" type="button" data-brand="JK White (JK Cement)" style="--bc:#1a237e" aria-pressed="false"><b>JK White (JK Cement)</b><span>5 products</span></button><button class="bchip" type="button" data-brand="Victus" style="--bc:#263238" aria-pressed="false"><b>Victus</b><span>2 products</span></button><button class="bchip" type="button" data-brand="UltraTech" style="--bc:#5b4b8a" aria-pressed="false"><b>UltraTech</b><span>1 products</span></button><button class="bchip" type="button" data-brand="Assorted" style="--bc:#5f6b7a" aria-pressed="false"><b>Assorted / Local brands</b><span>126 products</span></button><button class="bchip" type="button" data-brand="Finolex" style="--bc:#0b4ea2" aria-pressed="false"><b>Finolex</b><span>Ask us for the range</span></button><button class="bchip" type="button" data-brand="Joyson" style="--bc:#c0392b" aria-pressed="false"><b>Joyson</b><span>Ask us for the range</span></button></div>
+  <div id="results" hidden>
+    <div class="subbar"><span class="count" id="count" aria-live="polite"></span><button class="chip" type="button" id="reset">Clear filters</button></div>
+    <div class="pgrid" id="grid"></div>
+    <div class="moreb"><button class="btn navy" id="more" type="button" hidden>Show more products</button></div>
   </div>
-
-  <section id="help" class="panel help">
-    <div>
-      <h2>Tell us your problem 🧑‍🔧</h2>
-      <p style="margin:0 0 10px;color:var(--mut)">Write in Hindi or English — e.g. “deewar mein seelan hai” or “gate par jang lag gaya”. We will suggest what to use.</p>
-      <textarea id="hq" placeholder="Apni problem likhiye…"></textarea>
-      <div class="acts"><button class="btn gold" id="hgo">Suggest products</button></div>
-      <div class="chips" id="hchips"></div>
-    </div>
-    <div id="hout"><div class="adv"><h3>How it works</h3><p>Our helper reads your words, finds the problem (seepage, rust, cracks, leaking tap, loose tiles and more), gives shop advice and shows the products that solve it. For anything else, our team answers on WhatsApp.</p></div></div>
-    <div id="hres" style="grid-column:1/-1"></div>
-  </section>
-
-  <div class="meta"><span id="count">Loading products…</span><span id="src"></span></div>
-  <div class="grid" id="grid"></div>
-  <button class="btn navy" id="more">Show more products</button>
+  <section class="helper" id="help" aria-labelledby="hh">
+  <div>
+    <h2 id="hh">Tell us your problem 🧑‍🔧</h2>
+    <p style="margin:0 0 10px;color:var(--mut)">Write in Hindi or English, e.g. “deewar mein seelan hai” or “gate par jang lag gaya”. We will suggest what to use.</p>
+    <label class="sr" for="hq">Your problem</label>
+    <textarea id="hq" placeholder="Apni problem likhiye…"></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn gold" id="hgo" type="button">Suggest products</button></div>
+    <div class="chips" id="hchips" style="margin-top:12px"></div>
+  </div>
+  <div id="hout"><div class="adv"><h3>How it works</h3><p>Our helper reads your words, finds the problem (seepage, rust, cracks, leaking tap, loose tiles and more), gives shop advice and shows the products that solve it. For anything else, our team answers on WhatsApp.</p></div></div>
+  <div id="hres"></div>
+</section>
 </main>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-name">
-  <div class="box">
-    <button id="mclose" aria-label="Close">×</button>
-    <div id="stage"><button class="btn gold" id="m-spin">↻ Spin</button><div class="hint">Drag to rotate · scroll to zoom</div></div>
-    <div class="info">
-      <small id="m-brand"></small>
-      <h2 id="m-name"></h2>
-      <p class="sub" id="m-sub"></p>
-      <p id="m-desc"></p>
-      <div class="uses"><b>Best for:</b> <span id="m-uses"></span></div>
-      <table><thead><tr><th>Pack size</th><th>MRP (incl. GST)</th></tr></thead><tbody id="m-packs"></tbody></table>
-      <p class="note" id="m-note"></p>
-      <div class="acts">
-        <a class="btn wa" id="m-wa" target="_blank" rel="noopener">💬 Ask price on WhatsApp</a>
-        <a class="btn ghost" id="m-off" target="_blank" rel="noopener">Brand page ↗</a>
-      </div>
-      <div id="m-photo-wrap"><span id="m-photo"></span><span>Catalogue photo. 3D model is an illustration of the pack.</span></div>
-    </div>
-  </div>
-</div>
-
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="Product details" hidden><div class="box" id="dbox"><div class="grab" id="grab" aria-hidden="true"></div><button class="x" id="dx" aria-label="Close">×</button><div id="dbody"></div></div></div>
 <footer><div class="in">
   <div><b style="color:#fff">Manoj Hardware</b><br>01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital, Ujjain</div>
-  <div>📞 <a href="tel:+919229435381">+91 92294 35381</a> · <a href="https://wa.me/919229435381">WhatsApp</a></div>
-  <div style="font-size:12px">MRPs are from brand websites/price lists and may change. Please confirm at the shop.</div>
+  <div><a href="tel:+919229435381">📞 +91 92294 35381</a> · <a href="https://wa.me/919229435381" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://share.google/f7k8A4r72cHaI5VLV" target="_blank" rel="noopener">Directions</a></div>
+  <div class="fnote">Brand names and logos belong to their owners. Photos are for reference; ask us to confirm the exact model, size and shade.</div>
 </div></footer>
-<script type="module" src="/assets/products.js"></script>
+<script type="module" src="/assets/showcase.js"></script>
 </body>
 </html>
