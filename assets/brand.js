@@ -311,3 +311,8 @@ if (tray) {
   if (RM || !('IntersectionObserver' in window)) els.forEach(el => el.classList.add('in'));
   else { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' }); els.forEach(el => io.observe(el)); } }
 if (location.hash.startsWith('#p=')) { const id = decodeURIComponent(location.hash.slice(3)); if (BY.has(id)) { history.replaceState(null, '', location.pathname); openProduct(id); } }
+window.addEventListener('hashchange', () => {
+  if (!location.hash.startsWith('#p=')) return;
+  const id = decodeURIComponent(location.hash.slice(3));
+  if (BY.has(id)) { history.replaceState(null, '', location.pathname); openProduct(id); }
+});

@@ -6,6 +6,8 @@ Sources (not committed, the repo is public): the Builder Catalogue 2026 PDF and 
 Run: python3 tools/hardware.py [path-to-builder-pdf]   -> img/hw/*.webp + data/hardware.json
 """
 import io, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from imgkit.studio import studio
 from PIL import Image, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -269,11 +271,12 @@ def main():
         for n in nums:
             f = os.path.join(ARCH, f'JIL-JE{n:03d}.webp')
             if os.path.exists(f):
-                gal.append(dict(save(small(f), f'j-{id}-{n}', 800), label=names.get(f'JIL-JE{n:03d}', '')))
+                out = P('img/hw', f'j-{id}-{n}.webp'); r = studio(f, out, 1000, 1000)
+                gal.append(dict(src=f'/img/hw/j-{id}-{n}.webp', w=r['w'], h=r['h'], label=names.get(f'JIL-JE{n:03d}', '')))
         if not gal:
             continue
         items.append(dict(id='j-' + id, name=name, brand='Hardware', range=shelf, tagline=tag, features=[], best=uses,
-                          image=gal[0]['src'], w=gal[0]['w'], h=gal[0]['h'], gallery=gal if len(gal) > 1 else [], stage='light'))
+                          image=gal[0]['src'], w=gal[0]['w'], h=gal[0]['h'], gallery=gal if len(gal) > 1 else [], stage='studio'))
     data = dict(key='hardware', brand='Hardware', ranges=[s for s in SHELVES if any(x['range'] == s[0] for x in items)], items=items)
     blob = json.dumps(data, ensure_ascii=False)
     assert not re.findall(r'₹|\bMRP\b|\bprices?\b|\brates?\b|discount', blob, re.I)

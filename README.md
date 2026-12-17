@@ -54,14 +54,24 @@ warranty chart, paint calculator, compare, `#p=<id>` links, Google Sheet "Show =
 | Shalimar (51 products, Deco Handbook 2026) | `/products/paints/shalimar/` | `tools/shalimar.py` | `data/shalimar.json` | `img/shalimar/` |
 | Bath & Plumbing: Arygold (selected pages only), Aexolla, Florex (pictures only) | `/products/sanitary/` | `tools/sanitary.py` | `data/sanitary.json` | `img/bath/` |
 | Hardware: Builder 2026 + everyday hardware | `/products/hardware/` | `tools/hardware.py` | `data/hardware.json` | `img/hw/` |
+| Pidilite: Fevicol, Fevikwik, Araldite, M-Seal, Dr. Fixit, Roff, craft (from pidilite.com) | `/products/pidilite/` | `tools/pidilite.py` | `data/pidilite.json` | `img/pidilite/` |
 
-Rebuild everything: `python3 tools/paints.py && python3 tools/sanitary.py && python3 tools/hardware.py && python3 tools/build_pages.py`
+Rebuild everything: `python3 tools/paints.py && python3 tools/sanitary.py && python3 tools/hardware.py && python3 tools/pidilite.py && python3 tools/build_pages.py`
 (the data scripts need the source PDFs / photos in `data/sources/`, which are not committed because the repo is public;
 `tools/build_pages.py` alone only needs the committed JSON files).
 
 - `tools/build_pages.py` writes the home page, collections hub, all product pages, `data/index.json` (used by the "tell us your problem" helper),
   redirects for old URLs (`/shalimar/`, the old `/products/<id>/` pages and old tab URLs), `404.html`, sitemap and robots.
 - The build stops if a price word appears in any page; the data scripts check their JSON too.
+- **Search** (`assets/search.js` + `assets/search.css`, on every page; press `/` or tap Search): instant results from `data/index.json`,
+  understands Hindi words typed in English (nal, tonti, chhat, gond, kabja…) and small typos, and shows the shop's advice card
+  when the words describe a problem (from `assets/matcher.js`).
+- **Studio photos** (`tools/imgkit/`): bath, everyday-hardware and Pidilite photos are AI-upscaled with Real-ESRGAN
+  (run on onnxruntime, no GPU), cut out from the catalogue page and placed on one soft studio backdrop with a natural shadow.
+  One-time setup: `pip install onnxruntime onnx scipy`, download `RealESRGAN_x4plus.pth` and `realesr-general-x4v3.pth`
+  from the Real-ESRGAN GitHub releases, then `python3 tools/imgkit/sr.py <pth> data/sources/models/rrdb.onnx`
+  (and `srvgg.onnx` for the general model). Upscaled copies are cached in `data/sources/upscaled/` (not committed).
+- Type: Cinzel (titles), Cormorant Garamond (display lines), Manrope (body text, 18 px base).
 - Left out on purpose: prices, MRP, rates, painter loyalty points/tokens/coupons, painter programmes, supplier contact details.
 - Google Sheet: product IDs are now the `data-id` values on the new pages (for example `royale-glitz`, `aex-ellen-range`, `b-flap-disc`); Show = No hides that card.
 - `data/products.json` (the round-2 list) is kept only to build redirects for its old URLs.

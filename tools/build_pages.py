@@ -20,13 +20,29 @@ CATS = ['paints', 'sanitary', 'hardware']
 e = lambda s: html.escape(str(s or ''), quote=True)
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">')
 WA_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wa_icon_path.txt')).read().strip()
 ICON_WA = f'<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="{WA_PATH}"/></svg>'
 ICON_TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>'
 CREST = ('<svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8893a"/><stop offset=".45" stop-color="#f3d58a"/><stop offset="1" stop-color="#a87a2e"/></linearGradient></defs>'
          '<circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#cg)" stroke-width="1.2"/><circle cx="24" cy="24" r="19" fill="none" stroke="url(#cg)" stroke-width=".6" opacity=".6"/>'
          '<text x="24" y="29.5" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="15" font-weight="600" fill="url(#cg)" letter-spacing="1">MH</text></svg>')
+ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+SEARCH_JS = '<script type="module" src="/assets/search.js"></script>\n'
+BIGSEARCH = ('<form class="bigsearch" data-searchform role="search">' + ICON_SEARCH +
+             '<input type="search" name="q" placeholder="Search 450+ products – try “Fevicol”, “health faucet”, “nal”" aria-label="Search products">'
+             '<button type="submit">Search</button></form>'
+             '<div class="popq"><span>Popular:</span>' + ''.join(f'<button type="button" data-search="{q}">{t}</button>' for q, t in
+             [('nal tapakna', 'Leaking tap'), ('chhat tapakna', 'Roof leakage'), ('Fevicol', 'Fevicol'), ('exterior paint', 'Exterior paint'),
+              ('tile adhesive', 'Tile fixing'), ('health faucet', 'Health faucet'), ('cutting wheel', 'Cutting wheel')]) + '</div>')
+
+
+def howto(what='product'):
+    return ('<ol class="howto"><li><span><b>Browse or search</b>Scroll the sections or use Search at the top.</span></li>'
+            f'<li><span><b>Tap a picture</b>See all designs, what it does and where it is used.</span></li>'
+            f'<li><span><b>Enquire in one tap</b>WhatsApp us about that {what} – we reply with sizes and availability.</span></li></ol>')
+
+
 DIALOG = ('<div class="dlg" id="dlg" aria-hidden="true"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-label="Product details">'
           '<button class="x" data-close aria-label="Close">×</button><div class="grip"></div><div id="dlgbody"></div></div></div>\n')
 
@@ -53,13 +69,14 @@ def head(title, desc, path, extra='', og_img='/shop.webp'):
 
 
 def header(active=''):
-    nav = [('/products/paints/', 'Paints', 'paints'), ('/products/sanitary/', 'Bath &amp; Plumbing', 'sanitary'), ('/products/hardware/', 'Hardware', 'hardware'),
-           ('/colour/', 'Colour Studio', 'colour'), ('/#visit', 'Visit', 'visit')]
+    nav = [('/products/paints/', 'Paints', 'paints'), ('/products/sanitary/', 'Bath', 'sanitary'), ('/products/hardware/', 'Hardware', 'hardware'),
+           ('/products/pidilite/', 'Pidilite', 'pidilite'), ('/colour/', 'Colour Studio', 'colour'), ('/#visit', 'Visit', 'visit')]
     links = ''.join(f'<a href="{h}"{" aria-current=page" if k == active else ""}>{t}</a>' for h, t, k in nav)
     return f'''<header class="hdr"><div class="wrap">
 <a class="brand" href="/">{CREST}<span><b>MANOJ HARDWARE</b><small>Ujjain</small></span></a>
 <nav id="nav" aria-label="Main">{links}</nav>
-<a class="btn call" href="tel:{TEL}">{ICON_TEL}<span>Call the shop</span></a>
+<button class="sbtn" type="button" data-search aria-label="Search products">{ICON_SEARCH}<span>Search</span><kbd>/</kbd></button>
+<a class="btn call" href="tel:{TEL}" aria-label="Call the shop">{ICON_TEL}<span>Call</span></a>
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
 </div></header>
 '''
@@ -70,14 +87,14 @@ def footer():
 <div class="cols">
 <div><a class="brand" href="/">{CREST}<span><b>MANOJ HARDWARE</b><small>Ujjain</small></span></a>
 <p style="margin:22px 0 0;max-width:22em">Fine paints, bath fittings and hardware from India’s most trusted brands – with honest advice at the counter.</p></div>
-<div><h2 class="fh">Collections</h2><ul><li><a href="/products/paints/">The Paint Atelier</a></li><li><a href="/products/sanitary/">The Bath Collection</a></li><li><a href="/products/hardware/">The Builder’s Edit</a></li><li><a href="/products/paints/asian-paints/">Asian Paints</a></li><li><a href="/products/paints/shalimar/">Shalimar Paints</a></li><li><a href="/products/paints/british-paints/">British Paints</a></li><li><a href="/colour/">Colour Studio</a></li></ul></div>
+<div><h2 class="fh">Collections</h2><ul><li><a href="/products/paints/">The Paint Atelier</a></li><li><a href="/products/sanitary/">The Bath Collection</a></li><li><a href="/products/hardware/">The Builder’s Edit</a></li><li><a href="/products/pidilite/">Pidilite Adhesives &amp; Waterproofing</a></li><li><a href="/products/paints/asian-paints/">Asian Paints</a></li><li><a href="/products/paints/shalimar/">Shalimar Paints</a></li><li><a href="/products/paints/british-paints/">British Paints</a></li><li><a href="/colour/">Colour Studio</a></li></ul></div>
 <div><h2 class="fh">Visit</h2><ul><li>{e(ADDR)}</li><li><a href="{MAPS}" target="_blank" rel="noopener">Get directions</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="tel:{TEL}">+91 92294 35381</a></li><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">Instagram @manojhardware1997</a></li></ul></div>
 </div>
 <div class="base"><span>© Manoj Hardware, Ujjain</span><span>Brand names belong to their respective owners.</span></div>
 </div></footer>
 <a class="fab" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, ')}" target="_blank" rel="noopener" aria-label="WhatsApp: chat with Manoj Hardware">{ICON_WA}<span>WhatsApp</span></a>
-'''
+''' + SEARCH_JS
 
 
 SCRIPT = '<script type="module" src="/assets/showcase.js"></script>\n'
@@ -112,10 +129,10 @@ COLL_CSS = '''<style>
 .coll .vis{position:relative;aspect-ratio:4/3.4;overflow:hidden;container-type:inline-size}
 .coll .vis .tin{width:40%}
 .coll .cbody{padding:30px 30px 32px;display:flex;flex-direction:column;gap:10px;flex:1}
-.coll .num{font:500 13px/1 var(--serif);color:var(--gold);letter-spacing:.3em}
+.coll .num{font:500 14.5px/1 var(--serif);color:var(--gold);letter-spacing:.19em}
 .coll h3,.coll h2{font-size:clamp(24px,2.4vw,30px)}
 .coll p{margin:0;color:var(--mute)}
-.coll .more{margin-top:auto;padding-top:16px;font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-hi);display:flex;justify-content:space-between}
+.coll .more{margin-top:auto;padding-top:16px;font:500 14px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold-hi);display:flex;justify-content:space-between}
 @media(max-width:900px){.colls{grid-template-columns:1fr}.coll .vis{aspect-ratio:16/10}.coll .vis .tin{width:28%}}
 </style>
 '''
@@ -139,8 +156,8 @@ HOME_CSS = '''<style>
 .hero h1{font-size:clamp(40px,7vw,96px);line-height:1.02;margin-top:26px;letter-spacing:.02em}
 .hero h1 em{font-family:var(--display);font-style:italic;font-weight:500;letter-spacing:0;display:block;font-size:.66em;margin-top:.14em;color:#efe6d0}
 .hero .row-btns{margin-top:40px}
-.hero .meta{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:44px;font-size:15px;color:var(--mute)}
-.hero .meta b{display:block;font:500 11px/1 var(--sans);letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:44px;font-size:16.5px;color:var(--mute)}
+.hero .meta b{display:block;font:500 13px/1 var(--sans);letter-spacing:.19em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
 .arch{position:relative;justify-self:center;width:min(100%,440px)}
 .arch .frame{position:relative;aspect-ratio:3/4;border-radius:999px 999px 0 0;border:1px solid var(--gold);background:#001d40}
 .arch .frame>div{position:absolute;inset:12px;border-radius:999px 999px 0 0;overflow:hidden}
@@ -148,11 +165,11 @@ HOME_CSS = '''<style>
 .arch .frame>div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,26,56,.75))}
 .arch::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--line);border-radius:999px 999px 0 0}
 .arch .badge{position:absolute;left:-24px;bottom:34px;background:var(--bg);border:1px solid var(--gold);padding:16px 20px;max-width:240px}
-.arch .badge b{display:block;font:600 15px/1.3 var(--serif);color:var(--gold-hi);letter-spacing:.06em}
-.arch .badge span{font-size:14px;color:var(--mute)}
+.arch .badge b{display:block;font:600 16.5px/1.3 var(--serif);color:var(--gold-hi);letter-spacing:.06em}
+.arch .badge span{font-size:15.5px;color:var(--mute)}
 @media(max-width:900px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr}.arch{width:min(80%,360px)}.arch .badge{left:-12px}}
 .mq{border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;background:#001d40}
-.mq .track{display:flex;align-items:center;gap:36px;width:max-content;animation:mq 50s linear infinite;font:500 clamp(15px,1.8vw,19px)/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:#d8cfb9}
+.mq .track{display:flex;align-items:center;gap:36px;width:max-content;animation:mq 50s linear infinite;font:500 clamp(15px,1.8vw,19px)/1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:#d8cfb9}
 .mq span{white-space:nowrap}
 .mq i{width:6px;height:6px;transform:rotate(45deg);background:var(--gold);flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -161,32 +178,32 @@ HOME_CSS = '''<style>
 .story .quote::before{content:"“";display:block;font-size:2.4em;line-height:.6;color:var(--gold)}
 .pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px}
 .pillars h3{font:500 24px/1.3 var(--display);letter-spacing:0;margin:10px 0 8px;color:#f3eee2}
-.pillars p{margin:0;color:var(--mute);font-size:16px}
-.pillars span{font:600 13px/1 var(--serif);color:var(--gold);letter-spacing:.3em}
+.pillars p{margin:0;color:var(--mute);font-size:17.5px}
+.pillars span{font:600 14.5px/1 var(--serif);color:var(--gold);letter-spacing:.19em}
 @media(max-width:900px){.story{grid-template-columns:1fr}}
 @media(max-width:520px){.pillars{grid-template-columns:1fr}}
 .gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .gallery figure{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line)}
 .gallery img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
 .gallery figure:hover img{transform:scale(1.06);filter:none}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:500 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#e9dfc8}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:500 13px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#e9dfc8}
 @media(max-width:900px){.gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,62%);overflow-x:auto;scroll-snap-type:x mandatory}.gallery figure{scroll-snap-align:start}}
 .bwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .bwall>div{border:1px solid var(--line);padding:30px}
-.bwall h3{font:500 11.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.bwall h3{font:500 13.5px/1 var(--sans);letter-spacing:.19em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
 .bwall ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font:500 22px/1.2 var(--display);color:#f0e8d6}
 @media(max-width:900px){.bwall{grid-template-columns:1fr}}
 .enq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,80px);align-items:start}
 @media(max-width:900px){.enq{grid-template-columns:1fr}}
 form{display:grid;gap:18px;border:1px solid var(--line);padding:clamp(22px,4vw,40px);background:var(--s1)}
-form label{display:grid;gap:8px;font:500 11.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-form input,form select,form textarea{font:300 17px/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line2);padding:14px 16px;min-height:52px;width:100%;border-radius:var(--r);letter-spacing:0;text-transform:none}
+form label{display:grid;gap:8px;font:500 13.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+form input,form select,form textarea{font:400 18px/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line2);padding:14px 16px;min-height:52px;width:100%;border-radius:var(--r);letter-spacing:0;text-transform:none}
 form textarea{min-height:110px;resize:vertical}
 form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:520px){form .two{grid-template-columns:1fr}}
-.out{display:none;border:1px dashed var(--gold);padding:16px;white-space:pre-wrap;font-size:15px}.out.on{display:block}
+.out{display:none;border:1px dashed var(--gold);padding:16px;white-space:pre-wrap;font-size:16.5px}.out.on{display:block}
 .acts{display:none;flex-wrap:wrap;gap:12px}.acts.on{display:flex}
-.nt{font-size:14px;color:var(--mute);min-height:1em}
+.nt{font-size:15.5px;color:var(--mute);min-height:1em}
 .visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,80px);align-items:center}
 .visit address{font:italic 500 clamp(26px,3.2vw,38px)/1.35 var(--display);color:#f0e8d6;margin:24px 0 0}
 .visit .ph{font:600 clamp(20px,2.4vw,26px)/1 var(--serif);letter-spacing:.1em;margin:26px 0 34px}
@@ -200,7 +217,8 @@ form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 
 def page_home():
     brands = [('Paint houses', ['Asian Paints', 'Shalimar Paints', 'British Paints']), ('Bath &amp; plumbing', ['Arygold', 'Aexolla', 'Florex']),
-              ('Tools &amp; hardware', ['Builder', 'Cumi', 'Anchor', 'Surie Polex'])]
+              ('Tools &amp; hardware', ['Builder', 'Cumi', 'Anchor', 'Surie Polex']),
+              ('Adhesives &amp; waterproofing', ['Fevicol', 'Fevikwik', 'M-Seal', 'Dr. Fixit', 'Roff', 'Araldite'])]
     names = [b for _, bs in brands for b in bs]
     mq = ''.join(f'<span>{b}</span><i></i>' for b in names)
     gal = ''.join(f'<figure><img src="/{f}" alt="{e(c)}"><figcaption>{e(c)}</figcaption></figure>' for f, c in
@@ -216,6 +234,7 @@ def page_home():
 <span class="eyebrow">Desai Nagar · Ujjain</span>
 <h1><span class="gold">Finishes worthy</span><em>of the home you dream of.</em></h1>
 <p class="lede">Signature paints, sculpted bath fittings and trusted building essentials – hand-picked from India’s finest brands, with honest advice at our counter.</p>
+{BIGSEARCH}
 <div class="row-btns"><a class="btn solid" href="/products/">Explore the collection</a><a class="btn" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, I would like some help choosing products.')}" target="_blank" rel="noopener">{ICON_WA}Speak to us</a></div>
 <div class="meta"><span><b>Call</b><a href="tel:{TEL}" style="text-decoration:none">+91 92294 35381</a></span><span><b>Visit</b>Desai Nagar, opp. Bima Hospital</span></div>
 </div>
@@ -225,7 +244,7 @@ def page_home():
 <div class="mq"><p class="sr">Brands we stock: {", ".join(names)}</p><div class="track" aria-hidden="true">{mq}{mq}</div></div>
 
 <section class="sec" id="collections"><div class="wrap">
-<div class="sec-h rv"><span class="eyebrow">The Collections</span><h2>Three worlds, <span class="gold">one address</span></h2>
+<div class="sec-h rv"><span class="eyebrow">The Collections</span><h2>Four worlds, <span class="gold">one address</span></h2>
 <p class="lede">Paints, bath fittings and tools – shown beautifully, explained simply. Tap any product to see where it is used and enquire in one tap.</p></div>
 {collection_tiles()}
 </div></section>
@@ -561,6 +580,10 @@ for S in BATH:
 HW = json.load(open(P('data/hardware.json')))
 for x in HW['items']:
     x['page'] = '/products/hardware/'
+PID = json.load(open(P('data/pidilite.json')))
+for x in PID['items']:
+    x['page'] = '/products/pidilite/'
+NOTE_PID = 'Product names, descriptions and pack photos are from Pidilite’s official website (pidilite.com). Uses are general guidance – ask us for the right product and pack size for your job.'
 BATH_TILE = {'arygold': ['ary-liva-o-h-shower', 'ary-royal-health-faucet', 'ary-square-vertical-jali'],
              'aexolla': ['aex-designer-wash-basin-with-pedestal', 'aex-ellen-range', 'aex-one-piece-closet'],
              'florex': ['flx-ptmt-diamond-collection', 'flx-showers', 'flx-cpvc-pipes-fittings']}
@@ -576,7 +599,7 @@ def page_bath():
     items, ranges = [], []
     for S in BATH:
         items += S['items']; ranges += S['ranges']
-    tiles = ''.join(f'<a class="btile rv" href="#{S["key"]}"><div class="im light">{tile_imgs(S["items"], BATH_TILE[S["key"]])}</div><div class="bt"><span class="eyebrow">{len(S["items"])} product families</span>'
+    tiles = ''.join(f'<a class="btile rv" href="#{S["key"]}"><div class="im studio">{tile_imgs(S["items"], BATH_TILE[S["key"]])}</div><div class="bt"><span class="eyebrow">{len(S["items"])} product families</span>'
                     f'<h2>{e(S["brand"])}</h2><p>{e(S["lede"])}</p><span class="more">See {e(S["brand"])} <i aria-hidden="true">→</i></span></div></a>' for S in BATH)
     segs = ''
     for S in BATH:
@@ -597,7 +620,8 @@ def page_bath():
     t += f'''<main>
 <section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Bath &amp; Plumbing</div>
 <span class="eyebrow">Collection II</span><h1><span class="gold">The Bath Collection</span></h1>
-<p class="lede">Showers, taps, basins, closets, jalis and pipes from Arygold, Aexolla and Florex. Tap any picture to see every design, where it is used – and enquire in one tap.</p></div></section>
+<p class="lede">Showers, taps, basins, closets, jalis and pipes from Arygold, Aexolla and Florex. Tap any picture to see every design, where it is used – and enquire in one tap.</p>
+{howto('design')}</div></section>
 <nav class="tabs" aria-label="Brands"><div class="wrap">{"".join(f'<a href="#{S["key"]}">{e(S["brand"])}</a>' for S in BATH)}</div></nav>
 <section class="sec"><div class="wrap"><div class="btiles">{tiles}</div></div></section>
 {segs}
@@ -628,7 +652,8 @@ def page_hardware():
     t += f'''<main>
 <section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Hardware</div>
 <span class="eyebrow">Collection III</span><h1><span class="gold">The Builder’s Edit</span></h1>
-<p class="lede">{nb} Builder 2026 tools and abrasives, plus the everyday hardware every home and site needs. Tap any product to see what it does and where it is used.</p></div></section>
+<p class="lede">{nb} Builder 2026 tools and abrasives, plus the everyday hardware every home and site needs. Tap any product to see what it does and where it is used.</p>
+{howto('tool')}</div></section>
 <nav class="tabs" aria-label="Sections"><div class="wrap">{tabs}</div></nav>
 <section class="sec" style="padding-bottom:0"><div class="wrap"><div class="btiles" style="grid-template-columns:1fr"><a class="btile rv" href="#cutting"><div class="im" style="background:#001229">{hero}</div>
 <div class="bt"><span class="eyebrow">New for 2026</span><h2>Builder <span class="gold">Abrasives &amp; Tools</span></h2><p>Cutting wheels, diamond blades, flap discs, hole saws, drill bits, brushes, rollers, levels and safety gear – chosen for professional results.</p><span class="more">See the range <i aria-hidden="true">→</i></span></div></a></div></div></section>
@@ -643,21 +668,61 @@ def page_hardware():
     write('products/hardware/index.html', t)
 
 
+def page_pidilite():
+    items, ranges = PID['items'], PID['ranges']
+    tabs = ''.join(f'<a href="#{k}">{e(t)}</a>' for k, t, _ in ranges)
+    shelves = ''.join(f'<section class="group" id="{k}"><div class="wrap"><div class="group-h rv"><h2>{e(t)}</h2><p>{e(l)}</p></div><div class="sgrid tight">'
+                      f'{"".join(gcard(x) for x in items if x["range"] == k)}</div></div></section>' for k, t, l in ranges)
+    picks = [('pid-wood', 'Fevicol', 'Furniture, plywood &amp; laminate', ['pid-fevicol-sh', 'pid-fevicol-hi-per-star', 'pid-fevicol-marine']),
+             ('pid-instant', 'Fevikwik &amp; Araldite', 'Instant fixes &amp; strong epoxy', ['pid-fevikwik-gel', 'pid-araldite-standard', 'pid-fevikwik-advanced']),
+             ('pid-plumb', 'M-Seal', 'Leaks, pipes &amp; sealing', ['pid-mseal-phataphat', 'pid-mseal-ptfe-tape', 'pid-mseal-pvseal-cpvc']),
+             ('pid-water', 'Dr. Fixit', 'Roof &amp; wall waterproofing', ['pid-drfixit-lw-plus', 'pid-drfixit-raincoat', 'pid-drfixit-urp']),
+             ('pid-tile', 'Roff', 'Tile &amp; stone fixing', ['pid-roff-nsa', 'pid-roff-starlike', 'pid-roff-cera-clean']),
+             ('pid-craft', 'Fevicol MR · Fevicryl', 'School, home &amp; craft', ['pid-fevicol-mr', 'pid-fevicryl-mouldit', 'pid-fevistik-power'])]
+    tiles = ''.join(f'<a class="btile rv" href="#{k}"><div class="im studio">{tile_imgs(items, ids)}</div>'
+                    f'<div class="bt"><span class="eyebrow">{sum(1 for x in items if x["range"] == k)} products</span><h2>{b}</h2><p>{d}</p><span class="more">See all <i aria-hidden="true">→</i></span></div></a>'
+                    for k, b, d, ids in picks)
+    data = dict(ranges=ranges, items=items, notes={b: NOTE_PID for b in {x['brand'] for x in items}})
+    path = '/products/pidilite/'
+    t = head('Pidilite – Fevicol, Fevikwik, M-Seal, Dr. Fixit & Roff | Manoj Hardware, Ujjain',
+             f'{len(items)} Pidilite products at Manoj Hardware, Ujjain: Fevicol wood adhesives, Fevikwik, Araldite, M-Seal leak repair and solvent cements, Dr. Fixit waterproofing, Roff tile adhesives and craft products. See what each is for.',
+             path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Pidilite', path)]), og_img=items[0]['image'])
+    t += '<body data-page="pidilite">\n' + header('pidilite')
+    t += f"""<main>
+<section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Pidilite</div>
+<span class="eyebrow">Collection IV · Adhesives, sealants &amp; waterproofing</span><h1><span class="gold">The Pidilite Range</span></h1>
+<p class="lede">Fevicol, Fevikwik, M-Seal, Dr. Fixit, Roff and Araldite – {len(items)} products that join, seal, fix and waterproof. Not sure which one? Each card tells you exactly what it is for.</p>
+{howto()}</div></section>
+<nav class="tabs" aria-label="Sections"><div class="wrap">{tabs}</div></nav>
+<section class="sec"><div class="wrap"><div class="btiles">{tiles}</div></div></section>
+{shelves}
+<section class="sec" style="text-align:center;background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Which one do I need?</span><h2>Tell us the <span class="gold">job</span></h2>
+<p class="lede">Laminate lifting, roof leaking, a tile came off, a pipe joint dripping? Tell us – we’ll suggest the right Pidilite product and pack size.</p></div>
+<div class="row-btns rv" style="justify-content:center"><a class="btn solid" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, which Pidilite product do I need for this job: ')}" target="_blank" rel="noopener">{ICON_WA}Ask on WhatsApp</a><a class="btn" href="/products/#help">Tell us your problem</a></div>
+<p class="wnote" style="max-width:52em;margin:40px auto 0">{e(NOTE_PID)} Fevicol, Fevikwik, M-Seal, Dr. Fixit, Roff, Araldite, Fevistik and Fevicryl are trademarks of their owners. Manoj Hardware is a retailer, not Pidilite.</p></div></section>
+</main>
+{embed(data)}"""
+    t += DIALOG + footer() + BRAND_JS + '</body>\n</html>\n'
+    write('products/pidilite/index.html', t)
+
+
 # ------------------------------------------------------------------ collections hub, helper index, redirects
 COLLS = [('paints', 'The Paint Atelier', 'I', 'Asian Paints, Shalimar and British Paints – find your paint in two taps.', ''),
          ('sanitary', 'The Bath Collection', 'II', 'Arygold, Aexolla and Florex – showers, taps, basins, closets and pipes.', 'light'),
-         ('hardware', 'The Builder’s Edit', 'III', 'Builder 2026 tools and abrasives, plus everyday hardware.', 'poster')]
+         ('hardware', 'The Builder’s Edit', 'III', 'Builder 2026 tools and abrasives, plus everyday hardware.', 'poster'),
+         ('pidilite', 'The Pidilite Range', 'IV', 'Fevicol, Fevikwik, M-Seal, Dr. Fixit and Roff – join, seal, fix and waterproof.', 'studio')]
 
 
 def collection_tiles(h='h3'):
     imgs = {'paints': ''.join(pimg({x['id']: x for x in PD[k]['items']}[i], extra=' loading="lazy"') for k, i in [('asian-paints', 'royale-glitz'), ('shalimar', 'hero-titan-x16'), ('british-paints', 'splendor-neo')]),
             'sanitary': tile_imgs(BATH[1]['items'], BATH_TILE['aexolla']),
-            'hardware': tile_imgs(HW['items'], ['b-flap-disc', 'b-hole-saw-11pc', 'b-magnetic-spirit-level'])}
+            'hardware': tile_imgs(HW['items'], ['b-flap-disc', 'b-hole-saw-11pc', 'b-magnetic-spirit-level']),
+            'pidilite': tile_imgs(PID['items'], ['pid-fevicol-sh', 'pid-mseal-phataphat', 'pid-drfixit-lw-plus'])}
     out = []
     for c, title, num, short, st in COLLS:
-        out.append(f'<a class="btile rv" href="/products/{c}/"><div class="im {"light" if st == "light" else ""}"{" style=background:#001229" if st == "poster" else ""}>{imgs[c]}</div>'
+        out.append(f'<a class="btile rv" href="/products/{c}/"><div class="im {st if st in ("light", "studio") else ""}"{" style=background:#001229" if st == "poster" else ""}>{imgs[c]}</div>'
                    f'<div class="bt"><span class="eyebrow">Collection {num}</span><{h}>{e(title)}</{h}><p>{e(short)}</p><span class="more">Explore <i aria-hidden="true">→</i></span></div></a>')
-    return '<div class="btiles">' + ''.join(out) + '</div>'
+    return '<div class="btiles four">' + ''.join(out) + '</div>'
 
 
 def fav_card(x, url):
@@ -667,7 +732,8 @@ def fav_card(x, url):
 
 
 FAV = [('asian-paints', 'royale-glitz'), ('shalimar', 'hero-titan-x16'), ('british-paints', 'elevate-luxury-interior-emulsion'),
-       ('bath', 'aex-designer-table-top-basin'), ('bath', 'ary-curve-bend-shower'), ('hw', 'b-supercut-diamond-blade')]
+       ('bath', 'aex-designer-table-top-basin'), ('bath', 'ary-curve-bend-shower'), ('hw', 'b-supercut-diamond-blade'),
+       ('pid', 'pid-fevicol-hi-per-star'), ('pid', 'pid-drfixit-raincoat'), ('pid', 'pid-roff-starlike')]
 
 
 def page_hub():
@@ -676,6 +742,8 @@ def page_hub():
     for src, i in FAV:
         if src == 'bath':
             x = allb.get(i); u = '/products/sanitary/'
+        elif src == 'pid':
+            x = {y['id']: y for y in PID['items']}.get(i); u = '/products/pidilite/'
         elif src == 'hw':
             x = {y['id']: y for y in HW['items']}.get(i); u = '/products/hardware/'
         else:
@@ -688,7 +756,7 @@ def page_hub():
     t += '<body data-page="hub">\n' + header('')
     t += ('<main><section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Collections</div>'
           '<span class="eyebrow">Curated in Ujjain</span><h1><span class="gold">The Collection</span></h1>'
-          '<p class="lede">Paints, bath fittings and tools from the brands we trust – shown beautifully, explained simply.</p></div></section>'
+          '<p class="lede">Paints, bath fittings, tools and Pidilite adhesives from the brands we trust – shown beautifully, explained simply.</p>' + BIGSEARCH + '</div></section>'
           f'<section class="sec"><div class="wrap">{collection_tiles("h2")}</div></section>'
           f'<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h"><span class="eyebrow">Signature pieces</span><h2>Our <span class="gold">favourites</span></h2></div><div class="sgrid">{favs}</div></div></section>'
           + HELPER + '</main>\n')
@@ -712,6 +780,9 @@ def helper_index():
     R = dict((r[0], r[1]) for r in HW['ranges'])
     for x in HW['items']:
         add(x, 'Hardware', '/products/hardware/', R[x['range']])
+    R = dict((r[0], r[1]) for r in PID['ranges'])
+    for x in PID['items']:
+        add(x, 'Pidilite', '/products/pidilite/', R[x['range']])
     json.dump(out, open(P('data/index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     return out
 
@@ -742,10 +813,10 @@ def main():
         shutil.rmtree(pd)
     for B in PAINTS:
         page_paint_brand(B)
-    page_paints(); page_bath(); page_hardware(); page_hub(); page_home(); page_404()
+    page_paints(); page_bath(); page_hardware(); page_pidilite(); page_hub(); page_home(); page_404()
     n_old = old_redirects()
     idx = helper_index()
-    urls = ['/', '/products/', '/products/paints/'] + [f'/products/paints/{B["key"]}/' for B in PAINTS] + ['/products/sanitary/', '/products/hardware/', '/colour/']
+    urls = ['/', '/products/', '/products/paints/'] + [f'/products/paints/{B["key"]}/' for B in PAINTS] + ['/products/sanitary/', '/products/hardware/', '/products/pidilite/', '/colour/']
     open(P('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                      ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     open(P('robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')

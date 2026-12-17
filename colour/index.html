@@ -6,7 +6,7 @@
 <title>Colour Visualizer – Manoj Hardware, Ujjain</title>
 <meta name="description" content="Try wall colours on a room or on a photo of your own home, then get the shade tinted on our Shalimar colour machine at Manoj Hardware, Ujjain.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .vz{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
@@ -17,23 +17,23 @@
 .scene [data-part].sel{stroke:#d4a017;stroke-width:5;stroke-dasharray:14 8;animation:march 1s linear infinite}
 @keyframes march{to{stroke-dashoffset:-44}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15.5px;cursor:pointer}
 .tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .parts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
-.part{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}
+.part{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 10px;font:inherit;font-size:14.5px;cursor:pointer}
 .part i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.15);display:block}
 .part.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.25)}
 .fam{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.fam button{border:0;border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer;background:#eef1f7}
+.fam button{border:0;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;cursor:pointer;background:#eef1f7}
 .fam button.on{background:var(--gold);color:var(--navy);font-weight:600}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
 .s{border:0;border-radius:10px;aspect-ratio:1;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .15s}
 .s:hover{transform:scale(1.08)}
-.s span{position:absolute;left:0;right:0;bottom:-18px;font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.s span{position:absolute;left:0;right:0;bottom:-18px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .sw{row-gap:24px}
 .pick{display:flex;gap:10px;align-items:center;margin:14px 0}
 .pick input[type=color]{width:54px;height:40px;border:0;background:none;cursor:pointer}
-.mine{background:#f3f5fa;border-radius:12px;padding:12px;margin-top:14px;font-size:14px}
+.mine{background:#f3f5fa;border-radius:12px;padding:12px;margin-top:14px;font-size:15.5px}
 .mine div{display:flex;align-items:center;gap:8px;margin:4px 0}
 .mine i{width:18px;height:18px;border-radius:5px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
 #photoWrap{display:none}
@@ -41,7 +41,8 @@
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:30px;text-align:center;color:var(--mut);background:#fff}
 .shal{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#fff,#fff6e0);border:1.5px solid #f1d58a}
 .shal h3{margin:0 0 4px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;opacity:0;transition:.3s;z-index:60;font-size:14px}
+.csearch{font:500 14px Manrope,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid rgba(201,164,92,.6);background:none;color:#f3d58a;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;opacity:0;transition:.3s;z-index:60;font-size:15.5px}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media (max-width:860px){.vz{grid-template-columns:1fr}}
 </style>
@@ -49,7 +50,7 @@
 <body>
 <header class="top"><div class="in">
   <a class="logo" href="/"><img src="/mark.webp" alt="MHW logo"><span style="font-family:Cinzel,serif;letter-spacing:.14em">MANOJ HARDWARE<small>Ujjain</small></span></a>
-  <nav><a href="/">Home</a><a href="/products/">Collections</a><a href="/products/paints/">Paints</a><a href="/products/#help">Ask the expert</a><a class="on" href="/colour/">Colour Studio</a></nav>
+  <nav><a href="/">Home</a><a href="/products/paints/">Paints</a><a href="/products/sanitary/">Bath</a><a href="/products/hardware/">Hardware</a><a href="/products/pidilite/">Pidilite</a><a class="on" href="/colour/">Colour Studio</a><button type="button" class="csearch" data-search aria-label="Search products">⌕ Search</button></nav>
   <button class="snd" id="snd">🔊 Sound</button>
 </div></header>
 
@@ -90,7 +91,7 @@
           <a class="btn wa" id="wa" target="_blank" rel="noopener">💬 Send my colours on WhatsApp</a>
           <button class="btn ghost" id="save">⬇ Save picture</button>
         </div>
-        <p style="font-size:12px;color:var(--mut)">Screen colours look different from real paint. Check the shade card at the shop before buying.</p>
+        <p style="font-size:13.5px;color:var(--mut)">Screen colours look different from real paint. Check the shade card at the shop before buying.</p>
       </div>
     </div>
   </div>
@@ -108,6 +109,7 @@
   <div>📞 <a href="tel:+919229435381">+91 92294 35381</a> · <a href="https://wa.me/919229435381">WhatsApp</a></div>
 </div></footer>
 
+<script type="module" src="/assets/search.js"></script>
 <script type="module">
 import * as S from '/assets/sound.js';
 S.bindToggle(document.getElementById('snd'));

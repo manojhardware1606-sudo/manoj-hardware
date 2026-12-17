@@ -7,8 +7,10 @@ brand catalogues); photos from data/sources/img_archive. Neither is committed (t
 No price, MRP or rate is ever read from the lists – only item codes and names.
 Run: python3 tools/sanitary.py   -> img/bath/*.webp + data/sanitary.json
 """
-import collections, json, os, re
+import collections, json, os, re, sys
 from PIL import Image, ImageFilter
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from imgkit.studio import studio   # AI upscale + clean cut-out + studio backdrop (see tools/imgkit)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -55,10 +57,12 @@ def photo(src):
         return None
     if base not in done:
         os.makedirs(P('img/bath'), exist_ok=True)
-        im = small(f)
         name = base[:-5].lower()
-        im.save(P('img/bath', name + '.webp'), 'WEBP', quality=86, method=6)
-        done[base] = dict(src=f'/img/bath/{name}.webp', w=im.width, h=im.height)
+        out = P('img/bath', name + '.webp')
+        r = studio(f, out, 1000, 1000)
+        if r is None:
+            small(f).save(out, 'WEBP', quality=86, method=6); r = dict(zip('wh', Image.open(out).size))
+        done[base] = dict(src=f'/img/bath/{name}.webp', w=r['w'], h=r['h'])
     return done[base]
 
 
@@ -88,7 +92,7 @@ def card(id, brand, rng, name, xs, tagline=None):
     desc = xs[0]['shortDescription']
     return dict(id=id, name=name, brand=brand, range=rng, tagline=tagline or desc, features=feats[:4], best=uses[:4],
                 packs=vars_[:10] if len(xs) == 1 else [], types=len(xs), image=gal[0]['src'], w=gal[0]['w'], h=gal[0]['h'],
-                gallery=gal[:GAL_MAX] if len(gal) > 1 else [], stage='light', how=xs[0].get('howToUse', [])[:4])
+                gallery=gal[:GAL_MAX] if len(gal) > 1 else [], stage='studio', how=xs[0].get('howToUse', [])[:4])
 
 
 def slug(s):
