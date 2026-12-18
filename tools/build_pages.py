@@ -52,7 +52,7 @@ DIALOG = ('<div class="dlg" id="dlg" aria-hidden="true"><div class="scrim" data-
           '<div class="dlg-bar"><div class="grip"></div><button class="x" data-close aria-label="Close">×</button></div><div id="dlgbody"></div></div></div>\n')
 
 
-def head(title, desc, path, extra='', og_img='/shop.webp'):
+def head(title, desc, path, extra='', og_img='/img/og.jpg'):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -111,7 +111,7 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>\n'
 
 
-STORE = {"@context": "https://schema.org", "@type": "HardwareStore", "name": "Manoj Hardware", "url": SITE + "/", "image": SITE + "/shop.webp",
+STORE = {"@context": "https://schema.org", "@type": "HardwareStore", "name": "Manoj Hardware", "url": SITE + "/", "image": SITE + "/img/og.jpg",
          "logo": SITE + "/img/logo.webp", "telephone": "+91-9229435381", "email": "manojhardware@gmail.com", "foundingDate": "1997",
          "slogan": "Your trusted hardware partner", "sameAs": ["https://www.instagram.com/manojhardware1997/"],
          "address": {"@type": "PostalAddress", "streetAddress": "01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital", "addressLocality": "Ujjain",
@@ -169,8 +169,8 @@ HOME_CSS = '''<style>
 .arch{position:relative;justify-self:center;width:min(100%,440px)}
 .arch .frame{position:relative;aspect-ratio:3/4;border-radius:999px 999px 0 0;border:1px solid var(--gold);background:#001d40}
 .arch .frame>div{position:absolute;inset:12px;border-radius:999px 999px 0 0;overflow:hidden}
-.arch img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
-.arch .frame>div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,26,56,.75))}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch .frame>div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(11,31,58,.35))}
 .arch::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--line);border-radius:999px 999px 0 0}
 .arch .badge{position:absolute;left:-24px;bottom:34px;background:var(--bg);border:1px solid var(--gold);padding:16px 20px;max-width:240px}
 .arch .badge b{display:block;font:600 16.5px/1.3 var(--serif);color:var(--gold-hi);letter-spacing:.06em}
@@ -190,7 +190,12 @@ HOME_CSS = '''<style>
 .pillars span{font:600 14.5px/1 var(--serif);color:var(--gold);letter-spacing:.19em}
 @media(max-width:900px){.story{grid-template-columns:1fr}}
 @media(max-width:520px){.pillars{grid-template-columns:1fr}}
-.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gallery figure.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;background:repeating-linear-gradient(135deg,#FBF8F3 0 14px,#F5EFE5 14px 28px);border:1.5px dashed rgba(154,114,48,.55);border-radius:14px}
+.gallery .ph svg{width:44px;height:44px;color:#8A6420}
+.gallery .ph b{font:600 20px/1.25 var(--display);color:var(--ink)}
+.gallery .ph span{font:700 13.5px/1 var(--sans);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:#8A6420;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 10px}
+.gallery .ph small{font-size:14.5px;color:var(--mute);line-height:1.4}
 .gallery figure{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line)}
 .gallery img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
 .gallery figure:hover img{transform:scale(1.06);filter:none}
@@ -223,14 +228,34 @@ form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 '''
 
 
+SHOTS = [('storefront', 'Storefront &amp; signboard', 'The shop from across the road, signboard readable'),
+         ('tinting', 'Shalimar tinting machine', 'The machine mixing a shade, a tin under the nozzle'),
+         ('counter', 'At the counter', 'The counter with a customer being helped'),
+         ('owner', 'Meet the owner', 'You at the counter, smiling, shelves behind'),
+         ('paint-shelves', 'Paint shelves', 'Asian, Shalimar and British Paints tins in rows'),
+         ('bath-display', 'Bath display', 'Showers, taps and basins on display'),
+         ('pipes', 'Pipes &amp; fittings', 'Pipe racks and fittings bins')]
+ICON_CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M4 8h3l2-2h6l2 2h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>'
+
+
+def shop_gallery():
+    out = []
+    for key, title, hint in SHOTS:
+        f = f'img/shop/{key}.webp'
+        if os.path.exists(P(f)):
+            out.append(f'<figure><img src="/{f}" alt="{title} at Manoj Hardware, Ujjain" loading="lazy"><figcaption>{title}</figcaption></figure>')
+        else:
+            out.append(f'<figure class="ph">{ICON_CAM}<b>{title}</b><span>Photo coming soon</span><small>{hint}</small></figure>')
+    return ''.join(out)
+
+
 def page_home():
     brands = [('Paint houses', ['Asian Paints', 'Shalimar Paints', 'British Paints']), ('Bath &amp; plumbing', ['Arygold', 'Aexolla', 'Florex']),
               ('Tools &amp; hardware', ['Builder', 'Cumi', 'Anchor', 'Surie Polex']),
               ('Adhesives &amp; waterproofing', ['Fevicol', 'Fevikwik', 'M-Seal', 'Dr. Fixit', 'Roff', 'Araldite'])]
     names = [b for _, bs in brands for b in bs]
     mq = ''.join(f'<span>{b}</span><i></i>' for b in names)
-    gal = ''.join(f'<figure><img src="/{f}" alt="{e(c)}"><figcaption>{e(c)}</figcaption></figure>' for f, c in
-                  [("g-counter.webp", "At the counter"), ("g-tools.webp", "Hand tools"), ("g-drills.webp", "Power tools"), ("g-brass.webp", "Brass fittings"), ("g-fasteners.webp", "Locks &amp; fasteners")])
+    gal = shop_gallery()
     bw = ''.join(f'<div><h3>{g}</h3><ul>{"".join(f"<li>{b}</li>" for b in bs)}</ul></div>' for g, bs in brands)
     t = head('Manoj Hardware, Ujjain – Fine Paints, Bath Fittings & Hardware',
              'Manoj Hardware, Desai Nagar, Ujjain: Asian Paints, Shalimar and British Paints; Arygold, Aexolla and Florex bath fittings, sanitaryware and pipes; Builder tools and everyday hardware. Call or WhatsApp +91 92294 35381.',
@@ -246,7 +271,7 @@ def page_home():
 <div class="row-btns"><a class="btn solid" href="/products/">Explore the collection</a><a class="btn" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, I would like some help choosing products.')}" target="_blank" rel="noopener">{ICON_WA}Speak to us</a></div>
 <div class="meta"><span><b>Call</b><a href="tel:{TEL}" style="text-decoration:none">+91 92294 35381</a></span><span><b>Visit</b>Desai Nagar, opp. Bima Hospital</span></div>
 </div>
-<div class="arch"><div class="frame"><div><img src="/shop.webp" alt="Inside Manoj Hardware – tools, fittings and pipes on display" width="400" height="356"></div></div>
+<div class="arch"><div class="frame"><div><img src="/img/hero-packs.webp" srcset="/img/hero-packs.sm.webp 450w, /img/hero-packs.webp 900w" sizes="(max-width:900px) 80vw, 440px" alt="British Paints Shingar, Dr. Fixit LW+, Fevicol Marine and M-Seal – genuine brands at Manoj Hardware" width="900" height="1200" fetchpriority="high"></div></div>
 <div class="badge"><b>Paint tinting at the counter</b><span>Choose any shade from the card – we mix it for you.</span></div></div>
 </div></section>
 <div class="mq"><p class="sr">Brands we stock: {", ".join(names)}</p><div class="track" aria-hidden="true">{mq}{mq}</div></div>
@@ -274,7 +299,7 @@ def page_home():
 </div></div></section>
 
 <section class="sec" id="photos"><div class="wrap">
-<div class="sec-h rv"><span class="eyebrow">Inside the store</span><h2>A glimpse of <span class="gold">the shop</span></h2></div>
+<div class="sec-h rv"><span class="eyebrow">Inside the store</span><h2>A glimpse of <span class="gold">the shop</span></h2><p class="lede">Real photos of our counter, shelves and tinting machine are on their way.</p></div>
 <div class="gallery" tabindex="0" aria-label="Shop photos">{gal}</div>
 </div></section>
 
@@ -388,8 +413,16 @@ def load_paint(B):
 PD = {B['key']: load_paint(B) for B in PAINTS}
 
 
+def srcset(src, w):
+    """srcset/sizes for a product image when a 640px '.sm.webp' copy exists."""
+    sm = src[:-5] + '.sm.webp' if src.endswith('.webp') else ''
+    if sm and os.path.exists(P(sm.lstrip('/'))):
+        return f' src="{sm}" srcset="{sm} 640w, {src} {w}w" sizes="(max-width:640px) 92vw, (max-width:1100px) 45vw, 300px"'
+    return f' src="{src}"'
+
+
 def pimg(x, cls='', extra=''):
-    return f'<img{" class=" + cls if cls else ""} src="{x["image"]}" alt="{e(x.get("brandShort", x["brand"]))} {e(x["name"])}" width="{x["w"]}" height="{x["h"]}"{extra}>'
+    return f'<img{" class=" + cls if cls else ""}{srcset(x["image"], x["w"])} alt="{e(x.get("brandShort", x["brand"]))} {e(x["name"])}" width="{x["w"]}" height="{x["h"]}"{extra}>'
 
 
 def paint_card(x):
@@ -419,7 +452,7 @@ def gcard(x, tag=True, brandtag=True):
     bt = f'<span class="brandtag">{e(x["brand"])}</span>' if brandtag else ''
     tg = f'<p class="tg">{e(x["tagline"])}</p>' if tag else ''
     return (f'<article class="sc rv" id="p-{x["id"]}" data-id="{x["id"]}" data-open="{x["id"]}"><div class="stg {x.get("stage", "")}">'
-            f'<img src="{x["image"]}" alt="{e(alt)}" width="{x["w"]}" height="{x["h"]}" loading="lazy" decoding="async">{cnt}</div>'
+            f'<img{srcset(x["image"], x["w"])} alt="{e(alt)}" width="{x["w"]}" height="{x["h"]}" loading="lazy" decoding="async">{cnt}</div>'
             f'<div class="bd">{bt}<h3>{e(x["name"])}</h3>{tg}'
             f'<div class="ft"><span></span><button class="go" type="button" data-open="{x["id"]}" aria-label="View {e(x["name"])}">View →</button></div></div></article>')
 
@@ -772,10 +805,15 @@ def page_hub():
     write('products/index.html', t)
 
 
+def small(src):
+    sm = src[:-5] + '.sm.webp' if src.endswith('.webp') else ''
+    return sm if sm and os.path.exists(P(sm.lstrip('/'))) else src
+
+
 def helper_index():
     out = []
     def add(x, cat, url, sub):
-        out.append(dict(id=x['id'], name=x['name'], brand=x.get('brand', ''), category=cat, sub=sub, image=x['image'], url=f'{url}#p={x["id"]}', tagline=x['tagline'],
+        out.append(dict(id=x['id'], name=x['name'], brand=x.get('brand', ''), category=cat, sub=sub, image=small(x['image']), url=f'{url}#p={x["id"]}', tagline=x['tagline'],
                         description=' '.join([x['tagline']] + x.get('features', []) + x.get('best', []) + [g.get('label', '') for g in x.get('gallery', [])])))
     for B in PAINTS:
         R = dict((r[0], r[1]) for r in PD[B['key']]['ranges'])
