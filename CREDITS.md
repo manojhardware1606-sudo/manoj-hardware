@@ -38,3 +38,7 @@ Product names and descriptions are taken from the same official websites. Brand 
 ## Fix & Waterproof
 
 Uses the Pidilite pack photos (pidilite.com) plus Shalimar Paints and British Paints pack photos already on the site.
+
+## K2 (Fix & Waterproof)
+
+K2 (Konkem Industries) product names, uses and pack photos come from the K2 product list supplied to the shop. Photos were upscaled and placed on the site's studio backdrop (tools/k2.py). Only names, uses and photos are used.

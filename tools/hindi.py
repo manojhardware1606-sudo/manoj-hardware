@@ -50,6 +50,8 @@ HI = {
     'What’s the job?': 'क्या ठीक करना है?', 'How much do I need?': 'कितना लगेगा?',
     'Stop roof &amp; terrace leakage': 'छत की लीकेज रोकें', 'Stop wall dampness &amp; seepage': 'दीवार की सीलन रोकें', 'Bathroom &amp; tank waterproofing': 'बाथरूम और टंकी वॉटरप्रूफ़िंग',
     'Fix pipe leaks': 'पाइप लीकेज ठीक करें', 'Wood &amp; laminate gluing': 'लकड़ी और लैमिनेट चिपकाना', 'Tile &amp; stone fixing': 'टाइल और पत्थर लगाना', 'Instant repairs': 'तुरंत रिपेयर',
+    'Concrete, plaster &amp; repair': 'कंक्रीट, प्लास्टर और रिपेयर', 'Coming soon': 'जल्द आ रहा है', 'New at Manoj Hardware': 'मनोज हार्डवेयर में नया', 'Tell me when it arrives': 'आने पर मुझे बताएं',
+    'One of the best waterproofing and multipurpose waterproofing compounds – it helps improve your colour’s binding and shine, and much more. Arriving at our counter soon.': 'सबसे अच्छे वॉटरप्रूफ़िंग और मल्टीपर्पस वॉटरप्रूफ़िंग कंपाउंड में से एक – यह आपके रंग की पकड़ (बाइंडिंग) और चमक बढ़ाता है, और भी बहुत कुछ। जल्द ही हमारी दुकान पर।',
     'Home, school &amp; craft': 'घर, स्कूल और क्राफ़्ट',
     'Roof &amp; terrace leakage': 'छत की लीकेज', 'Wall dampness &amp; seepage': 'दीवार की सीलन', 'Pipe leaks': 'पाइप लीकेज',
     'A crack, joint or patch': 'दरार, जोड़ या छोटा हिस्सा', 'A whole roof, wall or room': 'पूरी छत, दीवार या कमरा', 'Ask about this job': 'इस काम के बारे में पूछें',

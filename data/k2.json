@@ -1,0 +1,1012 @@
+{
+ "key": "k2",
+ "brand": "K2",
+ "items": [
+  {
+   "id": "k2-smartcoat",
+   "name": "K2 Smartcoat",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-roof",
+   "tagline": "Fibre-reinforced, highly flexible acrylic waterproof coating for terraces.",
+   "features": [
+    "Ready to use",
+    "Bridges cracks up to 2 mm",
+    "Fungus and algae resistant",
+    "Decorative, strong membrane coat"
+   ],
+   "best": [
+    "Terrace and roof waterproofing",
+    "Old roofs with fine cracks"
+   ],
+   "image": "/img/k2/k2-smartcoat.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-sealcoat",
+   "name": "K2 Sealcoat",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-roof",
+   "tagline": "Transparent, UV-resistant coating for terrace waterproofing.",
+   "features": [
+    "Single component, ready to use",
+    "Transparent finish",
+    "Sticks well to china-mosaic chips"
+   ],
+   "best": [
+    "Terraces finished with china mosaic or tiles",
+    "Waterproofing without changing the look"
+   ],
+   "image": "/img/k2/k2-sealcoat.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-heat-guard",
+   "name": "K2 Heat Guard",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-roof",
+   "tagline": "Heat-insulating elastomeric coating for roofs and outside walls.",
+   "features": [
+    "Reflects heat to help keep rooms cooler",
+    "Elastomeric, waterproof film"
+   ],
+   "best": [
+    "Top-floor rooms that get hot in summer",
+    "Roofs, terraces and exterior walls"
+   ],
+   "image": "/img/k2/k2-heat-guard.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-polycrete",
+   "name": "K2 Polycrete",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-roof",
+   "tagline": "Acrylic polymer coating for cementitious waterproofing – effective and economical.",
+   "features": [
+    "Single component",
+    "Mixed with cement for a flexible waterproof coat"
+   ],
+   "best": [
+    "Terrace and chajja",
+    "Masonry walls and bathroom sunken areas"
+   ],
+   "image": "/img/k2/k2-polycrete.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-wm-proof",
+   "name": "K2 WM Proof",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-roof",
+   "tagline": "Ready-to-use, polymer-modified bitumen liquid waterproofing membrane.",
+   "features": [
+    "High-performance bitumen emulsion",
+    "Ready to use"
+   ],
+   "best": [
+    "Foundations and below-ground walls",
+    "Masonry, concrete, cement block and wood"
+   ],
+   "image": "/img/k2/k2-wm-proof.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-bituseal",
+   "name": "K2 Bituseal Tape",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-roof",
+   "tagline": "Self-adhesive, UV-resistant bitumen tape for sealing joints and cracks.",
+   "features": [
+    "Peel and stick",
+    "Comes in 50 mm and 100 mm widths"
+   ],
+   "best": [
+    "Roof sheet joints and overlaps",
+    "Gutters, parapet joints and cracks"
+   ],
+   "image": "/img/k2/k2-bituseal.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-dampcoat",
+   "name": "K2 Dampcoat",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-damp",
+   "tagline": "Microfibre-reinforced elastomeric waterproof coating for walls.",
+   "features": [
+    "Flexible, elastomeric film",
+    "Microfibre reinforced"
+   ],
+   "best": [
+    "Outside walls that let rain in",
+    "Walls with hairline cracks"
+   ],
+   "image": "/img/k2/k2-dampcoat.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-elastomeric",
+   "name": "K2 Elastomeric",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-damp",
+   "tagline": "Decorative, flexible waterproof coating for exterior walls.",
+   "features": [
+    "Single component, ready to use",
+    "Flexible and decorative"
+   ],
+   "best": [
+    "Exterior walls facing heavy rain"
+   ],
+   "image": "/img/k2/k2-elastomeric.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-hydroseal",
+   "name": "K2 Hydroseal",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-damp",
+   "tagline": "Waterproof coat applied before putty to cut down wall dampness.",
+   "features": [
+    "Goes on before putty and paint"
+   ],
+   "best": [
+    "Inside walls with damp patches",
+    "New plaster before painting"
+   ],
+   "image": "/img/k2/k2-hydroseal.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-expel-swr",
+   "name": "K2 Expel SWR",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-damp",
+   "tagline": "Colourless silicone water repellent – keeps water out without changing the look.",
+   "features": [
+    "Colourless",
+    "Silicone based"
+   ],
+   "best": [
+    "Exposed RCC and cement surfaces",
+    "Natural stone and brick facades"
+   ],
+   "image": "/img/k2/k2-expel-swr.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-krack-seal",
+   "name": "K2 Krack Seal / Paste",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-damp",
+   "tagline": "Ready-to-use powder and paste for filling cracks in plaster.",
+   "features": [
+    "Powder and ready paste options",
+    "Non-shrink",
+    "Low VOC"
+   ],
+   "best": [
+    "Cracks in plaster before painting"
+   ],
+   "image": "/img/k2/k2-krack-seal.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-uniprime",
+   "name": "K2 Uniprime",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-damp",
+   "tagline": "Efflorescence-resistant waterproof primer for cement surfaces.",
+   "features": [
+    "Polymer-based surface stabiliser"
+   ],
+   "best": [
+    "Walls with white salt marks",
+    "Primer under exterior paint"
+   ],
+   "image": "/img/k2/k2-uniprime.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-brushgard",
+   "name": "K2 Brushgard",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-bath",
+   "tagline": "Two-part polymer-modified waterproof coating for wet areas.",
+   "features": [
+    "Non-toxic",
+    "Prevents carbonation and chloride attack",
+    "Water repellent for wet areas"
+   ],
+   "best": [
+    "Water tanks and swimming pools",
+    "Terrace gardens and bathrooms"
+   ],
+   "image": "/img/k2/k2-brushgard.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-flexigard",
+   "name": "K2 Flexigard",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-bath",
+   "tagline": "High-performance, flexible cementitious waterproof coating.",
+   "features": [
+    "Two-part polymer cement coating",
+    "Flexible and non-toxic"
+   ],
+   "best": [
+    "Bathrooms and balconies before tiling",
+    "Water tanks and wet areas"
+   ],
+   "image": "/img/k2/k2-flexigard.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-bond-sbr",
+   "name": "K2 Bond SBR",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-bath",
+   "tagline": "SBR latex – waterproofing coat, bonding agent and polymer mortar in one.",
+   "features": [
+    "Bonds old and new concrete",
+    "Makes polymer-modified repair mortar"
+   ],
+   "best": [
+    "Bathrooms, ceilings and terraces",
+    "Repairs and plaster patching"
+   ],
+   "image": "/img/k2/k2-bond-sbr.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-lignoproof",
+   "name": "K2 Lignoproof Plus",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-bath",
+   "tagline": "Integral waterproofing liquid added to concrete and mortar.",
+   "features": [
+    "Mixed into the cement while building",
+    "Conforms to IS 2645"
+   ],
+   "best": [
+    "Slabs, sunken areas and water tanks",
+    "Exterior and interior plaster"
+   ],
+   "image": "/img/k2/k2-lignoproof.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-conproof",
+   "name": "K2 Conproof Plus",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-bath",
+   "tagline": "Integral waterproofing liquid admixture for concrete and mortar.",
+   "features": [
+    "Suitable for all types of concrete",
+    "Conforms to IS 2645"
+   ],
+   "best": [
+    "New construction: slabs, plaster and tanks"
+   ],
+   "image": "/img/k2/k2-conproof.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-insta-plug",
+   "name": "K2 Insta Plug LD",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-leak",
+   "tagline": "Quick-setting plugging compound – stops running water instantly.",
+   "features": [
+    "Mixed with cement",
+    "Strong adhesion, high early strength",
+    "For emergency repairs"
+   ],
+   "best": [
+    "Leaking tanks, basements and pipe entry points"
+   ],
+   "image": "/img/k2/k2-insta-plug.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-polyseal",
+   "name": "K2 Polyseal 21G / 21P",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-leak",
+   "tagline": "Two-part polysulphide sealant for joints.",
+   "features": [
+    "Dust, heat and water resistant",
+    "Fast curing",
+    "Sticks to most common surfaces"
+   ],
+   "best": [
+    "Expansion joints in floors and walls",
+    "Joints around tanks and pipes"
+   ],
+   "image": "/img/k2/k2-polyseal.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-newfix",
+   "name": "K2 Newfix",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Non-shrink polymer tile adhesive for floors and walls.",
+   "features": [
+    "Polymer modified",
+    "Non-shrink"
+   ],
+   "best": [
+    "Floor tiles on PCC",
+    "Ceramic and porcelain wall tiles"
+   ],
+   "image": "/img/k2/k2-newfix.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-unifix",
+   "name": "K2 Unifix",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Tile adhesive for ceramic and vitrified tiles – including tile on tile.",
+   "features": [
+    "No curing needed",
+    "Walls and floors"
+   ],
+   "best": [
+    "Tile-on-tile renovation",
+    "Ceramic and vitrified tiles"
+   ],
+   "image": "/img/k2/k2-unifix.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-superfix",
+   "name": "K2 Superfix",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Premium polymer-modified adhesive for vitrified tiles and natural stone.",
+   "features": [
+    "For all types of tile and stone",
+    "Interior and exterior"
+   ],
+   "best": [
+    "Large vitrified tiles",
+    "Stone on walls and floors"
+   ],
+   "image": "/img/k2/k2-superfix.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-ultrafix",
+   "name": "K2 Ultrafix",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Heavy-duty adhesive for tile, stone, marble and granite.",
+   "features": [
+    "High-strength bond",
+    "Grey and white"
+   ],
+   "best": [
+    "Granite and marble, inside and outside"
+   ],
+   "image": "/img/k2/k2-ultrafix.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-white-gta",
+   "name": "K2 White GTA",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "White polymer adhesive for glass mosaic, glass tiles and marble.",
+   "features": [
+    "White cement based – no grey shadow",
+    "Exterior and interior walls"
+   ],
+   "best": [
+    "Glass mosaic in pools and bathrooms",
+    "White marble"
+   ],
+   "image": "/img/k2/k2-white-gta.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-tilefix",
+   "name": "K2 Tilefix",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Ready-to-use polymer-modified tile adhesive.",
+   "features": [
+    "No curing needed",
+    "Easy to mix and apply"
+   ],
+   "best": [
+    "Everyday wall and floor tiling"
+   ],
+   "image": "/img/k2/k2-tilefix.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-whitefix",
+   "name": "K2 Whitefix",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "General-purpose white tile adhesive.",
+   "features": [
+    "No curing needed",
+    "Non-shrink and crack resistant"
+   ],
+   "best": [
+    "Light-coloured tiles and stone"
+   ],
+   "image": "/img/k2/k2-whitefix.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-jaylastic-t",
+   "name": "K2 Jaylastic T",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Two-part PU adhesive that fixes tile, stone or marble on any surface.",
+   "features": [
+    "Highly flexible",
+    "Sticks to almost any surface"
+   ],
+   "best": [
+    "Tiles on wood, metal or old tiles",
+    "Wall cladding"
+   ],
+   "image": "/img/k2/k2-jaylastic-t.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-epoxyfil-tjf",
+   "name": "K2 Epoxyfil TJF",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Three-part epoxy tile grout – stain-free, acid-proof and anti-bacterial.",
+   "features": [
+    "Many colours to match your tiles",
+    "Stain-free, easy to clean joints"
+   ],
+   "best": [
+    "Kitchens, bathrooms and floors"
+   ],
+   "image": "/img/k2/k2-epoxyfil-tjf.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-epoxyfil-2k",
+   "name": "K2 Epoxyfil 2K Plus",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Two-part epoxy joint filler for 2–20 mm joints.",
+   "features": [
+    "White, ivory, dark brown, dark grey and more"
+   ],
+   "best": [
+    "Floor and wall tile joints"
+   ],
+   "image": "/img/k2/k2-epoxyfil-2k.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-colorfil",
+   "name": "K2 Colorfil TJF",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Coloured powder grout for filling tile joints.",
+   "features": [
+    "20 colours",
+    "Waterproof and mild-acid resistant"
+   ],
+   "best": [
+    "All types of tile joints"
+   ],
+   "image": "/img/k2/k2-colorfil.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-glitter",
+   "name": "K2 Glitter",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Gold, silver and copper glitter to mix into epoxy grout.",
+   "features": [
+    "Mixes into Epoxyfil grout"
+   ],
+   "best": [
+    "Designer tile joints with a sparkle"
+   ],
+   "image": "/img/k2/k2-glitter.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-jaymastic",
+   "name": "K2 Jaymastic",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Filler, sealer and glue for marble, granite and stone.",
+   "features": [
+    "Solid and liquid types",
+    "Ivory, white and neutral"
+   ],
+   "best": [
+    "Filling joints, cracks and pinholes in stone",
+    "Seamless-looking stone joints"
+   ],
+   "image": "/img/k2/k2-jaymastic.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-tileoadd",
+   "name": "K2 Tileoadd",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Liquid additive for tile adhesive, cement slurry and grout.",
+   "features": [
+    "Better durability and stronger bond"
+   ],
+   "best": [
+    "Mixing with tile adhesive or cement slurry"
+   ],
+   "image": "/img/k2/k2-tileoadd.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-tile-tools",
+   "name": "K2 Tile Tools",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Tile spacers, leveller and wedge, notched trowel, grout spreader, grout saw and silicone applicator kit.",
+   "features": [
+    "Spacers and wedges keep joints even",
+    "Leveller keeps tiles flat",
+    "Notched trowel spreads adhesive evenly",
+    "Grout saw removes old grout"
+   ],
+   "best": [
+    "Neat, level tiling at home or on site"
+   ],
+   "image": "/img/k2/k2-tile-tools.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-chromeclean",
+   "name": "K2 Chromeclean",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Low-VOC spray cleaner for CP fittings and steel taps.",
+   "features": [
+    "Ready to use"
+   ],
+   "best": [
+    "Taps, faucets, basins and steel fittings"
+   ],
+   "image": "/img/k2/k2-chromeclean.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-soft-clean",
+   "name": "K2 Soft Clean",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Acid-free cleaner for tiles, marble and granite.",
+   "features": [
+    "Acid-free, quick acting"
+   ],
+   "best": [
+    "Regular cleaning of marble and tiles"
+   ],
+   "image": "/img/k2/k2-soft-clean.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-multi-clean",
+   "name": "K2 Multi Clean",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-tile",
+   "tagline": "Acidic cleaner for tiles, concrete and toilets.",
+   "features": [
+    "Removes cement stains"
+   ],
+   "best": [
+    "Cleaning new tiles after fixing",
+    "Toilets and concrete surfaces"
+   ],
+   "image": "/img/k2/k2-multi-clean.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-wall-putty",
+   "name": "K2 Wall Putty",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-build",
+   "tagline": "White-cement wall putty for inside and outside walls.",
+   "features": [
+    "Straight on plaster, concrete and AAC blocks"
+   ],
+   "best": [
+    "Smooth walls before painting"
+   ],
+   "image": "/img/k2/k2-wall-putty.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-blockfix",
+   "name": "K2 Blockfix",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-build",
+   "tagline": "Thin-layer adhesive for fixing AAC and concrete blocks.",
+   "features": [
+    "No curing needed"
+   ],
+   "best": [
+    "AAC block walls"
+   ],
+   "image": "/img/k2/k2-blockfix.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-confibre",
+   "name": "K2 Confibre",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-build",
+   "tagline": "Fibre reinforcement that prevents cracks in plaster and concrete.",
+   "features": [
+    "Increases strength"
+   ],
+   "best": [
+    "Plaster, screed and concrete"
+   ],
+   "image": "/img/k2/k2-confibre.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-primecrete",
+   "name": "K2 Primecrete",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-build",
+   "tagline": "Styrene-acrylic waterproof coating, applied by brush or spray.",
+   "features": [
+    "Brush or spray"
+   ],
+   "best": [
+    "Concrete and plaster surfaces"
+   ],
+   "image": "/img/k2/k2-primecrete.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-bitucoat",
+   "name": "K2 Bitucoat",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-build",
+   "tagline": "Bituminous anti-corrosive waterproof coating.",
+   "features": [
+    "Excellent adhesion"
+   ],
+   "best": [
+    "Concrete, wood and metal"
+   ],
+   "image": "/img/k2/k2-bitucoat.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-metaprime",
+   "name": "K2 Metaprime WT",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-build",
+   "tagline": "Water-based anti-corrosive primer for metal.",
+   "features": [
+    "Water based"
+   ],
+   "best": [
+    "Grills, gates and iron furniture",
+    "Steel used in construction"
+   ],
+   "image": "/img/k2/k2-metaprime.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-japoxy-ec",
+   "name": "K2 Japoxy EC",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-build",
+   "tagline": "Epoxy coating for steel and concrete.",
+   "features": [
+    "Resists oil, grease, water and chemicals",
+    "Anti-bacterial and anti-fungal"
+   ],
+   "best": [
+    "Industrial floors and tanks",
+    "Steel structures"
+   ],
+   "image": "/img/k2/k2-japoxy-ec.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-resibond-er",
+   "name": "K2 Resibond ER",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-build",
+   "tagline": "Epoxy bonding agent for joining new concrete to old.",
+   "features": [
+    "High bond strength",
+    "Long overlay time"
+   ],
+   "best": [
+    "Concrete repairs and extensions"
+   ],
+   "image": "/img/k2/k2-resibond-er.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-resigrout",
+   "name": "K2 Resigrout",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-build",
+   "tagline": "Polyester resin anchoring grout for bars and bolts.",
+   "features": [
+    "Two-component"
+   ],
+   "best": [
+    "Fixing rebars and anchor bolts in concrete"
+   ],
+   "image": "/img/k2/k2-resigrout.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  },
+  {
+   "id": "k2-grout-nsff",
+   "name": "K2 Grout NSFF",
+   "brand": "K2",
+   "brandShort": "K2",
+   "range": "fw-build",
+   "tagline": "Free-flow, high-strength precision grout.",
+   "features": [
+    "Non-shrink",
+    "Free flowing"
+   ],
+   "best": [
+    "Machine bases, base plates and gaps under columns"
+   ],
+   "image": "/img/k2/k2-grout-nsff.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0d5c63"
+  }
+ ],
+ "note": "K2 product names, uses and pack photos are from the K2 (Konkem Industries) product list. Uses are general guidance – ask us for the right product for your job."
+}

@@ -286,7 +286,7 @@ def shop_gallery():
 def page_home():
     brands = [('Paint houses', ['Asian Paints', 'Shalimar Paints', 'British Paints']), ('Bath &amp; sanitary', ['Arygold', 'Aexolla', 'Florex']), ('Pipes &amp; plumbing', ['Astral', 'Finolex', 'Infra.Market']),
               ('Tools &amp; hardware', ['Builder', 'Cumi', 'Anchor', 'Surie Polex']),
-              ('Fix &amp; waterproof', ['Dr. Fixit', 'M-Seal', 'Fevicol', 'Roff', 'Araldite', 'Zero Damp'])]
+              ('Fix &amp; waterproof', ['Dr. Fixit', 'K2', 'M-Seal', 'Fevicol', 'Roff', 'Araldite', 'Zero Damp'])]
     names = [b for _, bs in brands for b in bs]
     mq = ''.join(f'<span>{b}</span><i></i>' for b in names)
     gal = shop_gallery()
@@ -664,6 +664,7 @@ HW = json.load(open(P('data/hardware.json')))
 for x in HW['items']:
     x['page'] = '/products/hardware/'
 PID = json.load(open(P('data/pidilite.json')))
+K2 = json.load(open(P('data/k2.json')))
 for x in PID['items']:
     x['page'] = '/products/fix-waterproof/'
 NOTE_PID = 'Product names, descriptions and pack photos are from Pidilite’s official website (pidilite.com). Uses are general guidance – ask us for the right product and pack size for your job.'
@@ -883,12 +884,13 @@ GUIDE_JS = '<script type="module" src="/assets/guide.js"></script>\n'
 # ------------------------------------------------------------------ fix & waterproof (by job)
 FIX = '/products/fix-waterproof/'
 FIX_RANGES = [
-    ['fw-roof', 'Stop roof & terrace leakage', 'Roof coatings from Shalimar, British Paints and Dr. Fixit – seal the terrace before the rains.'],
-    ['fw-damp', 'Stop wall dampness & seepage', 'Damp-proof coats for inside walls, waterproof coatings for outside walls, and crack fillers.'],
-    ['fw-bath', 'Bathroom & tank waterproofing', 'Dr. Fixit coatings and admixtures for bathrooms, tanks and wet areas, plus M-Seal gap fillers.'],
-    ['fw-leak', 'Fix pipe leaks', 'M-Seal putties, thread sealants, PTFE tape and solvent cements.'],
+    ['fw-roof', 'Stop roof & terrace leakage', 'Roof coatings from Shalimar, British Paints, Dr. Fixit and K2 – seal the terrace before the rains.'],
+    ['fw-damp', 'Stop wall dampness & seepage', 'Damp-proof coats for inside walls, waterproof coatings for outside walls, and crack fillers – Zero Damp, Dr. Fixit and K2.'],
+    ['fw-bath', 'Bathroom & tank waterproofing', 'Dr. Fixit and K2 coatings and admixtures for bathrooms, tanks and wet areas, plus M-Seal gap fillers.'],
+    ['fw-leak', 'Fix pipe leaks', 'M-Seal putties, thread sealants, PTFE tape and solvent cements, plus K2 Insta Plug to stop running water.'],
     ['fw-wood', 'Wood & laminate gluing', 'Fevicol – the carpenter’s first choice for furniture, plywood, laminate, PVC and WPC.'],
-    ['fw-tile', 'Tile & stone fixing', 'Roff tile adhesives, epoxy grout and marble filler, and Araldite for stone cladding.'],
+    ['fw-tile', 'Tile & stone fixing', 'Tile adhesives, epoxy grout, stone fillers, tile tools and cleaners – from Roff, K2 and Araldite.'],
+    ['fw-build', 'Concrete, plaster & repair', 'K2 admixtures, wall putty, block adhesive, primers, epoxy coatings and repair grouts – for builders and renovations.'],
     ['fw-quick', 'Instant repairs', 'Fevikwik and Araldite – the quick fix at home and the strong, clear bond.'],
     ['fw-craft', 'Home, school & craft', 'Fevicol MR, Fevistik and Fevicryl – for school projects, crafts and hobbies.'],
 ]
@@ -900,25 +902,25 @@ PID_JOB = {'pid-drfixit-roofseal-classic': 'fw-roof', 'pid-drfixit-raincoat': 'f
            'pid-drfixit-lw-plus': 'fw-bath', 'pid-drfixit-urp': 'fw-bath', 'pid-drfixit-pidifin-2k': 'fw-bath', 'pid-drfixit-fastflex': 'fw-bath',
            'pid-drfixit-all-seal': 'fw-bath', 'pid-mseal-bathroom-kitchen': 'fw-bath', 'pid-mseal-sanitary': 'fw-bath', 'pid-araldite-klad-x': 'fw-tile'}
 PID_RANGE_JOB = {'pid-wood': 'fw-wood', 'pid-instant': 'fw-quick', 'pid-plumb': 'fw-leak', 'pid-water': 'fw-bath', 'pid-tile': 'fw-tile', 'pid-craft': 'fw-craft'}
-NOTE_FIX = 'Pidilite product names, descriptions and pack photos are from pidilite.com; Shalimar and British Paints details are from their official websites. Coverage figures are as published by each brand. Uses are general guidance – ask us for the right product and pack size for your job.'
+NOTE_FIX = K2['note'] + ' ' + 'Pidilite product names, descriptions and pack photos are from pidilite.com; Shalimar and British Paints details are from their official websites. Coverage figures are as published by each brand. Uses are general guidance – ask us for the right product and pack size for your job.'
 
 # (key, title, sub, use, tips, picks[(id, 'small'|'big'|'small big')])
 FIX_JOBS = [
     ('roof', 'Roof &amp; terrace leakage', 'Terrace leaking in the rains', 'Clean the terrace, fill the cracks, then apply a <b>roof waterproofing coating</b> over the whole surface. For a single crack, a crack filler is enough until you can coat the roof.',
      ['Do it in dry weather, before the monsoon.', 'Fill cracks first – the coating goes on top.', 'Use the calculator below to work out how much you need.'],
      [('zero-damp-titan-x16', 'big'), ('terrace-master-pro', 'big'), ('pid-drfixit-roofseal-classic', 'big'), ('zero-damp', 'big'), ('terrace-master', 'big'),
-      ('zero-damp-smart', 'big'), ('zero-damp-crack-fix', 'small'), ('crax-fix-paste', 'small'), ('pid-drfixit-urp', 'small')]),
+      ('zero-damp-smart', 'big'), ('k2-smartcoat', 'big'), ('k2-sealcoat', 'big'), ('k2-heat-guard', 'big'), ('zero-damp-crack-fix', 'small'), ('k2-bituseal', 'small'), ('crax-fix-paste', 'small'), ('pid-drfixit-urp', 'small')]),
     ('wall', 'Wall dampness &amp; seepage', 'Patches, peeling paint, salt marks', 'First stop the water at its source – a leaking pipe, roof or outside wall. Then use a <b>damp-proof coat</b> on inside walls, or a <b>waterproof coating</b> on outside walls.',
      ['Scrape off loose paint and salt before you start.', 'Cracks in outside walls let rain in – fill them first.', 'Send us a photo of the wall – we will tell you the cause and the fix.'],
-     [('zero-damp-interior', 'big'), ('damp-control', 'big'), ('pid-drfixit-raincoat', 'big'), ('pid-drfixit-raincoat-star', 'big'),
-      ('zero-damp-crack-fix', 'small'), ('crax-fix-paste', 'small')]),
+     [('zero-damp-interior', 'big'), ('damp-control', 'big'), ('pid-drfixit-raincoat', 'big'), ('pid-drfixit-raincoat-star', 'big'), ('k2-dampcoat', 'big'), ('k2-hydroseal', 'big'),
+      ('zero-damp-crack-fix', 'small'), ('crax-fix-paste', 'small'), ('k2-krack-seal', 'small')]),
     ('bath', 'Bathroom &amp; tank waterproofing', 'Leaks to the room below', 'For a bathroom, terrace tank or sunken area, use a <b>waterproof coating</b> before tiling. Small gaps around basins and sinks need a <b>sanitary sealant</b>.',
      ['Waterproof the floor and the lower part of the walls before tiling.', 'Seal gaps around the closet, basin and sink to stop seepage.', 'Fill tile joints with epoxy grout to keep water out.'],
-     [('pid-drfixit-pidifin-2k', 'big'), ('pid-drfixit-fastflex', 'big'), ('pid-drfixit-lw-plus', 'big'), ('pid-drfixit-all-seal', 'big'),
+     [('pid-drfixit-pidifin-2k', 'big'), ('pid-drfixit-fastflex', 'big'), ('pid-drfixit-lw-plus', 'big'), ('pid-drfixit-all-seal', 'big'), ('k2-brushgard', 'big'), ('k2-flexigard', 'big'), ('k2-bond-sbr', 'small big'),
       ('pid-mseal-sanitary', 'small'), ('pid-mseal-bathroom-kitchen', 'small'), ('pid-roff-starlike', 'small big')]),
     ('leak', 'Pipe leaks', 'Dripping joints, cracked pipe', 'Seal a leaking joint or hole with <b>M-Seal epoxy putty</b>. For threaded joints, use <b>PTFE tape</b> or a liquid thread sealant. When you replace a section, use the right <b>solvent cement</b> for the pipe.',
      ['Turn off the water and dry the area before applying putty.', 'CPVC, uPVC and PVC each need their own solvent cement.', 'A burst or cracked pipe is best replaced – see Pipes &amp; Plumbing.'],
-     [('pid-mseal-phataphat', 'small'), ('pid-mseal-super', 'small'), ('pid-mseal-ptfe-tape', 'small'), ('pid-mseal-plumber', 'small'),
+     [('k2-insta-plug', 'small'), ('pid-mseal-phataphat', 'small'), ('pid-mseal-super', 'small'), ('pid-mseal-ptfe-tape', 'small'), ('pid-mseal-plumber', 'small'), ('k2-polyseal', 'small'),
       ('pid-mseal-pvseal-cpvc', 'big'), ('pid-mseal-pvseal-upvc', 'big'), ('pid-mseal-pvseal-pvc', 'big')]),
     ('wood', 'Wood &amp; laminate gluing', 'Furniture, plywood, laminate', 'For furniture and plywood, use <b>Fevicol SH</b>. For laminate, kitchens and wet areas, choose a <b>waterproof</b> Fevicol.',
      ['Kitchens and bathrooms need a waterproof adhesive.', 'Large laminate sheets need an anti-bubble adhesive.', 'Tell us the job – your carpenter and we will pick the right one.'],
@@ -926,8 +928,8 @@ FIX_JOBS = [
       ('pid-fevicol-heat-x', 'big'), ('pid-fevicol-speedx', 'small')]),
     ('tile', 'Tile &amp; stone fixing', 'New tiles, loose tiles, stone', 'Fix tiles with a <b>tile adhesive</b> instead of cement for a stronger bond. Use <b>epoxy grout</b> for clean, stain-free joints, and a marble filler for stone.',
      ['New tiles over old? Use a tile-on-tile adhesive.', 'Outside walls and balconies need an exterior-grade adhesive.', 'Clean cement stains off new tiles with a tile cleaner.'],
-     [('pid-roff-nsa', 'big'), ('pid-roff-vitrofix', 'big'), ('pid-roff-extrofix', 'big'), ('pid-roff-nca', 'big'), ('pid-araldite-klad-x', 'big'),
-      ('pid-roff-starlike', 'small big'), ('pid-roff-tenax-mastic', 'small'), ('pid-roff-cera-clean', 'small')]),
+     [('pid-roff-nsa', 'big'), ('pid-roff-vitrofix', 'big'), ('pid-roff-extrofix', 'big'), ('pid-roff-nca', 'big'), ('k2-unifix', 'big'), ('k2-superfix', 'big'), ('pid-araldite-klad-x', 'big'),
+      ('pid-roff-starlike', 'small big'), ('pid-roff-tenax-mastic', 'small'), ('pid-roff-cera-clean', 'small'), ('k2-epoxyfil-tjf', 'small big'), ('k2-jaymastic', 'small'), ('k2-tile-tools', 'small big')]),
     ('quick', 'Instant repairs', 'Broken handle, toy, ornament', 'For a quick fix, use <b>Fevikwik</b>. For a strong, lasting bond on metal, glass or stone, use <b>Araldite</b> epoxy.',
      ['Clean and dry both surfaces first.', 'Clear Araldite is best where the joint should not show.'],
      [('pid-fevikwik-gel', 'small'), ('pid-fevikwik-advanced', 'small'), ('pid-fevikwik-precision-pro', 'small'), ('pid-araldite-standard', 'small big'),
@@ -943,6 +945,7 @@ def fix_items():
         y = {z['id']: z for z in PD[b]['items']}.get(i)
         if y:
             xs.append(dict(y, range=r, page=FIX))
+    xs += [dict(x, page=FIX) for x in K2['items']]
     order = [r[0] for r in FIX_RANGES]
     return sorted(xs, key=lambda x: order.index(x['range']))
 
@@ -971,13 +974,13 @@ def page_fix():
     size = ''.join(f'<button class="opt" type="button" aria-pressed="false">{b}</button>' for b in ['Small patch', 'One room / wall', 'Whole roof', 'Whole house'])
     data = dict(ranges=ranges, items=items, cmpAll=True, cmpTitle='Compare products',
                 notes={b: NOTE_FIX for b in {x['brand'] for x in items}})
-    t = head('Fix & Waterproof – Dr. Fixit, M-Seal, Fevicol, Roff, Zero Damp | Manoj Hardware, Ujjain',
-             'Stop roof leakage and wall dampness, waterproof bathrooms and tanks, fix pipe leaks, glue wood and fix tiles. Dr. Fixit, M-Seal, Fevicol, Roff, Araldite, Shalimar Zero Damp and British Paints Terrace Master at Manoj Hardware, Ujjain.',
+    t = head('Fix & Waterproof – Dr. Fixit, K2, M-Seal, Fevicol, Roff, Zero Damp | Manoj Hardware, Ujjain',
+             'Stop roof leakage and wall dampness, waterproof bathrooms and tanks, fix pipe leaks, glue wood and fix tiles. Dr. Fixit, K2, M-Seal, Fevicol, Roff, Araldite, Shalimar Zero Damp and British Paints Terrace Master at Manoj Hardware, Ujjain.',
              FIX, BRAND_CSS + crumbs_ld([('Home', '/'), ('Fix & Waterproof', FIX)]), og_img=by['pid-drfixit-lw-plus']['image'])
     t += '<body data-page="fix">\n' + header('fix')
     t += f"""<main>
 <section class="phero has-bg">{ph_bg("repair")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Fix &amp; Waterproof</div>
-<span class="eyebrow">Dr. Fixit · M-Seal · Fevicol · Roff · Araldite · Zero Damp</span><h1><span class="gold">Fix &amp; Waterproof</span></h1>
+<span class="eyebrow">Dr. Fixit · K2 · M-Seal · Fevicol · Roff · Araldite · Zero Damp</span><h1><span class="gold">Fix &amp; Waterproof</span></h1>
 <p class="lede">Leaking roof? Damp wall? Dripping pipe? Loose tile? Tell us the job and we’ll show you exactly what fixes it – from the brands every mistri trusts.</p>
 <div class="row-btns" style="margin-top:22px;justify-content:center"><a class="btn solid" href="#jobs">What’s the job?</a><a class="btn" href="#fix-calc">How much do I need?</a></div></div></section>
 <nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#jobs">Job finder</a>{tabs}<a href="#fix-calc">Calculator</a><a href="#enquiry">Ask us</a></div></nav>
@@ -991,8 +994,12 @@ def page_fix():
 <div class="bc rv"><b>Shalimar Zero Damp</b><p>Roof and wall waterproofing, damp-proof coats and crack fillers.</p><a href="#fw-roof">See Zero Damp →</a></div>
 <div class="bc rv"><b>M-Seal</b><p>Epoxy putty, PTFE tape, sealants and solvent cements.</p><a href="#fw-leak">See M-Seal →</a></div>
 <div class="bc rv"><b>Fevicol · Roff · Araldite</b><p>Wood and laminate adhesives, tile adhesives and grout, epoxy.</p><a href="#fw-wood">See adhesives →</a></div>
-<div class="bc rv"><b>Also at the counter</b><p>K2 and MR. SEALER products – ask us for the range.</p><a href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, please share details of K2 / MR. SEALER products.')}" target="_blank" rel="noopener">Ask on WhatsApp →</a></div>
-</div></div></section>
+<div class="bc rv"><b>K2</b><p>Terrace coatings, tank waterproofing, tile adhesives, epoxy grout and repair products.</p><a href="#fw-tile">See K2 →</a></div>
+</div>
+<div class="soon rv"><span class="soon-tag">Coming soon</span><div><span class="eyebrow">New at Manoj Hardware</span><h3>MR. SEALER</h3>
+<p>One of the best waterproofing and multipurpose waterproofing compounds – it helps improve your colour’s binding and shine, and much more. Arriving at our counter soon.</p></div>
+<a class="btn solid" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, please tell me when MR. SEALER is available.')}" target="_blank" rel="noopener">Tell me when it arrives</a></div>
+</div></section>
 {shelves}
 <div id="fix-calc" style="scroll-margin-top:80px"></div>
 {calc_html("each brand’s").replace('Paint calculator', 'Coverage calculator').replace('How much will <span class="gold">you need?</span>', 'How much <span class="gold">waterproofing?</span>').replace('Enter your room size', 'Enter your roof or room size')}
@@ -1171,7 +1178,7 @@ def page_ideas():
 COLLS = [('/products/paints/', 'paints', 'Paints', 'Asian Paints, Shalimar and British Paints – find your paint in two taps.', 'bedroom-accent'),
          ('/products/sanitary/', 'sanitary', 'Bath &amp; Sanitary', 'Arygold, Aexolla and Florex – showers, taps, basins and closets.', 'bathroom-white'),
          ('/products/pipes/', 'pipes', 'Pipes &amp; Plumbing', 'Astral and Finolex – CPVC, uPVC, drainage, borewell pipes and tanks.', 'pipes'),
-         ('/products/fix-waterproof/', 'fix', 'Fix &amp; Waterproof', 'Stop leaks and damp, fix tiles, glue wood – Dr. Fixit, M-Seal, Fevicol, Zero Damp.', 'repair'),
+         ('/products/fix-waterproof/', 'fix', 'Fix &amp; Waterproof', 'Stop leaks and damp, fix tiles, glue wood – Dr. Fixit, K2, M-Seal, Fevicol, Zero Damp.', 'repair'),
          ('/products/hardware/', 'hardware', 'Tools &amp; Hardware', 'Builder 2026 tools and abrasives, plus everyday hardware.', 'carpenter'),
          ('/colour/', 'colour', 'Colour Studio', 'Try wall colours on a room or your own photo – then get it tinted in the shop.', 'living')]
 
@@ -1254,6 +1261,9 @@ def helper_index():
         add(x, 'Tools & Hardware', '/products/hardware/', R[x['range']])
     R = dict((r[0], r[1]) for r in PID['ranges'])
     for x in PID['items']:
+        add(x, 'Fix & Waterproof', '/products/fix-waterproof/', R[x['range']])
+    R = dict((r[0], r[1]) for r in FIX_RANGES)
+    for x in K2['items']:
         add(x, 'Fix & Waterproof', '/products/fix-waterproof/', R[x['range']])
     R = dict((r[0], r[1]) for r in PIPES['ranges'])
     for x in PIPES['items']:
