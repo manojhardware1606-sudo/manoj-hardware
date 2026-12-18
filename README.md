@@ -66,6 +66,8 @@ Rebuild everything: `python3 tools/paints.py && python3 tools/sanitary.py && pyt
 - **Search** (`assets/search.js` + `assets/search.css`, on every page; press `/` or tap Search): instant results from `data/index.json`,
   understands Hindi words typed in English (nal, tonti, chhat, gond, kabja…) and small typos, and shows the shop's advice card
   when the words describe a problem (from `assets/matcher.js`).
+- **My enquiry list** (`assets/list.js` + `assets/list.css`, on every page): "+ Add to my list" in each product pop-up;
+  the floating list button sends all chosen items (plus a note) to the shop in one WhatsApp message. Saved in the browser only.
 - **Studio photos** (`tools/imgkit/`): bath, everyday-hardware and Pidilite photos are AI-upscaled with Real-ESRGAN
   (run on onnxruntime, no GPU), cut out from the catalogue page and placed on one soft studio backdrop with a natural shadow.
   One-time setup: `pip install onnxruntime onnx scipy`, download `RealESRGAN_x4plus.pth` and `realesr-general-x4v3.pth`
