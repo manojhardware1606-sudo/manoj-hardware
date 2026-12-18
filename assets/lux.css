@@ -73,7 +73,7 @@ h2{font-size:clamp(30px,4.4vw,50px)}
 .hdr .btn{--h:44px;padding:0 20px;font-size:14px}
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:999px;width:46px;height:46px;color:var(--ink);cursor:pointer}
 .burger svg{width:20px;height:20px}
-@media(max-width:980px){
+@media(max-width:1099px){
   .hdr nav{position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:rgba(250,247,242,.98);box-shadow:0 20px 40px -20px rgba(11,31,58,.3);border-bottom:1px solid var(--line);padding:8px 24px 22px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s}
   .hdr nav.open{transform:none;opacity:1;visibility:visible}
   .hdr nav a{padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
@@ -301,3 +301,13 @@ input,select,textarea,button{font-family:var(--sans)}
 .phero .ph-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.82) 0%,rgba(11,31,58,.74) 45%,rgba(11,31,58,.9) 100%)}
 .phero.has-bg::before{z-index:1}
 .phero .wrap{position:relative;z-index:2}
+/* two-row desktop header: brand + search + call on top, the 8-item menu on its own row */
+@media(min-width:1100px){html{scroll-padding-top:170px}.tabs{top:111px}
+  .hdr .wrap{flex-wrap:wrap;row-gap:0;min-height:0;padding-top:12px}
+  .hdr .brand{margin-right:auto}
+  .hdr nav{order:5;flex-basis:100%;margin:0;justify-content:center;gap:clamp(18px,2.2vw,34px);border-top:1px solid var(--line);margin-top:12px}
+  .hdr nav a{font-size:14px;letter-spacing:.06em;padding:14px 0}
+  .hdr .sbtn{margin-left:auto}
+}
+@media(min-width:1001px) and (max-width:1440px){.hdr nav{gap:clamp(16px,2vw,28px)}.hdr nav a{font-size:13.5px}}
+.jg-pick[hidden]{display:none}

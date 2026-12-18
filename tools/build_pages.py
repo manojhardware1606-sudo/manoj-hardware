@@ -75,8 +75,9 @@ def head(title, desc, path, extra='', og_img='/img/og.jpg'):
 
 
 def header(active=''):
-    nav = [('/products/paints/', 'Paints', 'paints'), ('/products/sanitary/', 'Bath', 'sanitary'), ('/products/hardware/', 'Hardware', 'hardware'),
-           ('/products/pidilite/', 'Pidilite', 'pidilite'), ('/colour/', 'Colour Studio', 'colour'), ('/#visit', 'Visit', 'visit')]
+    nav = [('/products/paints/', 'Paints', 'paints'), ('/products/sanitary/', 'Bath &amp; Sanitary', 'sanitary'), ('/products/pipes/', 'Pipes &amp; Plumbing', 'pipes'),
+           ('/products/fix-waterproof/', 'Fix &amp; Waterproof', 'fix'), ('/products/hardware/', 'Tools &amp; Hardware', 'hardware'), ('/colour/', 'Colour Studio', 'colour'),
+           ('/ideas/', 'Ideas &amp; Guides', 'ideas'), ('/visit/', 'Visit Us', 'visit')]
     links = ''.join(f'<a href="{h}"{" aria-current=page" if k == active else ""}>{t}</a>' for h, t, k in nav)
     return f'''<header class="hdr"><div class="wrap">
 <a class="brand" href="/" aria-label="Manoj Hardware, Ujjain – home">{LOGO}<span><b>MANOJ HARDWARE</b><small>Est. 1997 · Ujjain</small></span></a>
@@ -94,7 +95,7 @@ def footer():
 <div><a class="brand" href="/" aria-label="Manoj Hardware – home">{LOGO_DK}<span><b>MANOJ HARDWARE</b><small>Est. 1997 · Ujjain</small></span></a>
 <p class="ftag">Your trusted hardware partner</p>
 <p style="margin:10px 0 0;max-width:24em">Paints, bath fittings, pipes, waterproofing and tools from India’s most trusted brands – with honest advice at the counter and shades tinted while you wait.</p></div>
-<div><h2 class="fh">Shop</h2><ul><li><a href="/products/paints/">Paints</a></li><li><a href="/products/sanitary/">Bath &amp; Sanitary</a></li><li><a href="/products/hardware/">Tools &amp; Hardware</a></li><li><a href="/products/pidilite/">Adhesives &amp; Waterproofing</a></li><li><a href="/colour/">Colour Studio</a></li><li><a href="/products/#help">Tell us your problem</a></li></ul></div>
+<div><h2 class="fh">Shop</h2><ul><li><a href="/products/paints/">Paints</a></li><li><a href="/products/sanitary/">Bath &amp; Sanitary</a></li><li><a href="/products/pipes/">Pipes &amp; Plumbing</a></li><li><a href="/products/fix-waterproof/">Fix &amp; Waterproof</a></li><li><a href="/products/hardware/">Tools &amp; Hardware</a></li><li><a href="/colour/">Colour Studio</a></li><li><a href="/ideas/">Ideas &amp; Guides</a></li><li><a href="/products/#help">Tell us your problem</a></li></ul></div>
 <div><h2 class="fh">Visit</h2><ul><li>{e(ADDR)} (MP)</li><li><a href="{MAPS}" target="_blank" rel="noopener">Get directions</a></li><li>Shalimar tinting machine in the shop</li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="tel:{TEL}">+91 92294 35381</a></li><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">Instagram @manojhardware1997</a></li></ul></div>
 </div>
@@ -115,7 +116,8 @@ STORE = {"@context": "https://schema.org", "@type": "HardwareStore", "name": "Ma
          "logo": SITE + "/img/logo.webp", "telephone": "+91-9229435381", "email": "manojhardware@gmail.com", "foundingDate": "1997",
          "slogan": "Your trusted hardware partner", "sameAs": ["https://www.instagram.com/manojhardware1997/"],
          "address": {"@type": "PostalAddress", "streetAddress": "01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital", "addressLocality": "Ujjain",
-                     "addressRegion": "Madhya Pradesh", "addressCountry": "IN"}, "areaServed": "Ujjain"}
+                     "addressRegion": "Madhya Pradesh", "addressCountry": "IN"}, "areaServed": "Ujjain",
+         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "21:00"}]}
 
 
 def crumbs_ld(items):
@@ -246,7 +248,7 @@ ROOMS = [('living', 'Living room', 'Warm, washable finishes and the right sheen 
          ('exterior', 'Outside walls', 'Weather-proof exterior paints that stay bright through the monsoon.', '/products/paints/shalimar/#finder', 'Exterior paints'),
          ('bathroom', 'Bathroom', 'Showers, taps, basins and closets – chrome that lasts.', '/products/sanitary/', 'Bath fittings'),
          ('kitchen', 'Kitchen', 'Sink taps, wall mixers and fittings for a kitchen that works hard.', '/products/sanitary/', 'Kitchen taps'),
-         ('pipes', 'Leaks &amp; repairs', 'Roof leaks, damp walls, dripping joints – fixed with the right product.', '/products/pidilite/', 'Fix a problem')]
+         ('pipes', 'Leaks &amp; repairs', 'Roof leaks, damp walls, dripping joints – fixed with the right product.', '/products/fix-waterproof/', 'Fix a problem')]
 
 
 def room_tiles():
@@ -277,9 +279,9 @@ def shop_gallery():
 
 
 def page_home():
-    brands = [('Paint houses', ['Asian Paints', 'Shalimar Paints', 'British Paints']), ('Bath &amp; plumbing', ['Arygold', 'Aexolla', 'Florex']),
+    brands = [('Paint houses', ['Asian Paints', 'Shalimar Paints', 'British Paints']), ('Bath &amp; sanitary', ['Arygold', 'Aexolla', 'Florex']), ('Pipes &amp; plumbing', ['Astral', 'Finolex', 'Infra.Market']),
               ('Tools &amp; hardware', ['Builder', 'Cumi', 'Anchor', 'Surie Polex']),
-              ('Adhesives &amp; waterproofing', ['Fevicol', 'Fevikwik', 'M-Seal', 'Dr. Fixit', 'Roff', 'Araldite'])]
+              ('Fix &amp; waterproof', ['Dr. Fixit', 'M-Seal', 'Fevicol', 'Roff', 'Araldite', 'Zero Damp'])]
     names = [b for _, bs in brands for b in bs]
     mq = ''.join(f'<span>{b}</span><i></i>' for b in names)
     gal = shop_gallery()
@@ -304,8 +306,8 @@ def page_home():
 <div class="mq"><p class="sr">Brands we stock: {", ".join(names)}</p><div class="track" aria-hidden="true">{mq}{mq}</div></div>
 
 <section class="sec" id="collections"><div class="wrap">
-<div class="sec-h rv"><span class="eyebrow">The Collections</span><h2>Four worlds, <span class="gold">one address</span></h2>
-<p class="lede">Paints, bath fittings and tools – shown beautifully, explained simply. Tap any product to see where it is used and enquire in one tap.</p></div>
+<div class="sec-h rv"><span class="eyebrow">The Collections</span><h2>Everything for your home, <span class="gold">one address</span></h2>
+<p class="lede">Paints, bath fittings, pipes, waterproofing and tools – shown beautifully, explained simply. Tap any product to see where it is used and enquire in one tap.</p></div>
 {collection_tiles()}
 </div></section>
 
@@ -362,11 +364,13 @@ def page_home():
 </form>
 </div></section>
 
+{services_band()}
 <section class="sec" id="visit" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap visit">
 <div class="rv"><span class="eyebrow">Visit us</span><h2 style="margin-top:18px">Come see the <span class="gold">shop</span></h2>
 <address>01, Desai Nagar,<br>Near Shreeji Hospital,<br>Opp. Bima Hospital, Ujjain</address>
 <p class="ph"><span class="gold">+91 92294 35381</span></p>
-<div class="row-btns"><a class="btn solid" href="{MAPS}" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn" href="tel:{TEL}">{ICON_TEL}Call now</a><a class="btn" href="{INSTA}" target="_blank" rel="noopener">Instagram</a></div></div>
+<p style="margin:6px 0 18px"><b>{HOURS}</b> · <span class="opennow" data-open-now style="margin:0">{HOURS}</span></p>
+<div class="row-btns"><a class="btn solid" href="{MAPS}" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn" href="tel:{TEL}">{ICON_TEL}Call now</a><a class="btn" href="/visit/">Hours, map &amp; services</a></div></div>
 <div class="seal" aria-hidden="true"><img src="/img/logo.webp" width="450" height="243" alt="" loading="lazy"></div>
 </div></section>
 </main>
@@ -378,13 +382,13 @@ out.textContent=msg;out.classList.add('on');acts.classList.add('on');wa.href='ht
 document.getElementById('cp').addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(msg);nt.textContent='Copied. Paste it in WhatsApp to +91 92294 35381.'}}catch(err){{nt.textContent='Copy was blocked. Please select the message above and copy it.'}}}});}}
 </script>
 '''
-    t += footer() + SCRIPT + '</body>\n</html>\n'
+    t += footer() + SCRIPT + OPEN_JS + '</body>\n</html>\n'
     write('index.html', t)
 
 
 def page_redirect(path, to):
     write(path, f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved – Manoj Hardware</title><meta name="robots" content="noindex">'
-                f'<link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0;url={to}"></head><body><a href="{to}">Continue</a></body></html>\n')
+                f'<link rel="canonical" href="{SITE}{to}"><script>location.replace("{to}"+location.hash)</script><meta http-equiv="refresh" content="0;url={to}"></head><body><a href="{to}">Continue</a></body></html>\n')
 
 
 def page_404():
@@ -656,7 +660,7 @@ for x in HW['items']:
     x['page'] = '/products/hardware/'
 PID = json.load(open(P('data/pidilite.json')))
 for x in PID['items']:
-    x['page'] = '/products/pidilite/'
+    x['page'] = '/products/fix-waterproof/'
 NOTE_PID = 'Product names, descriptions and pack photos are from Pidilite’s official website (pidilite.com). Uses are general guidance – ask us for the right product and pack size for your job.'
 BATH_TILE = {'arygold': ['ary-liva-o-h-shower', 'ary-royal-health-faucet', 'ary-square-vertical-jali'],
              'aexolla': ['aex-designer-wash-basin-with-pedestal', 'aex-ellen-range', 'aex-one-piece-closet'],
@@ -682,17 +686,17 @@ def page_bath():
         sub = ''.join(f'<a href="#{k}">{e(t)}</a>' for k, t, _ in S['ranges'])
         shelves = ''.join(f'<div class="shelf" id="{k}"><h3 class="sh">{e(t)}</h3><p class="sl">{e(l)}</p><div class="sgrid tight">'
                           f'{"".join(gcard(x, tag=False, brandtag=False) for x in S["items"] if x["range"] == k)}</div></div>' for k, t, l in S['ranges'])
-        segs += (f'<section class="seg" id="{S["key"]}"><div class="wrap"><div class="seg-h rv"><div><span class="eyebrow">{"Pictures only · " if florex else ""}Bath &amp; Plumbing</span>'
+        segs += (f'<section class="seg" id="{S["key"]}"><div class="wrap"><div class="seg-h rv"><div><span class="eyebrow">{"Pictures only · " if florex else ""}Bath &amp; Sanitary</span>'
                  f'<h2><span class="gold">{e(S["brand"])}</span></h2><p>{e(S["lede"])}</p></div><b class="n gold">{n}<small>items shown</small></b></div>'
                  f'<nav class="subtabs" aria-label="{e(S["brand"])} sections">{sub}</nav>{shelves}</div></section>')
     data = dict(ranges=ranges, items=items, notes={S['brand']: NOTE_BATH for S in BATH})
     path = '/products/sanitary/'
     t = head('The Bath Collection – Arygold, Aexolla & Florex | Manoj Hardware, Ujjain',
              'Bath fittings, sanitaryware and pipes at Manoj Hardware, Ujjain: Arygold showers, health faucets and jalis; Aexolla taps, basins and closets; Florex pipes and PTMT taps. Tap any product to see where it is used.',
-             path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Bath & Plumbing', path)]))
+             path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Bath & Sanitary', path)]))
     t += '<body data-page="bath">\n' + header('sanitary')
     t += f'''<main>
-<section class="phero has-bg">{ph_bg("bathroom")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Bath &amp; Plumbing</div>
+<section class="phero has-bg">{ph_bg("bathroom")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Bath &amp; Sanitary</div>
 <span class="eyebrow">Collection II</span><h1><span class="gold">The Bath Collection</span></h1>
 <p class="lede">Showers, taps, basins, closets, jalis and pipes from Arygold, Aexolla and Florex. Tap any picture to see every design, where it is used – and enquire in one tap.</p>
 {howto('design')}</div></section>
@@ -721,10 +725,10 @@ def page_hardware():
     path = '/products/hardware/'
     t = head('The Builder’s Edit – Tools & Hardware | Manoj Hardware, Ujjain',
              'Tools and hardware at Manoj Hardware, Ujjain: Builder cutting wheels, diamond blades, drill bits, brushes, rollers, gloves and testers, plus everyday hardware – hinges, bolts, tapes, ropes and pipes. See where each is used.',
-             path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Hardware', path)]))
+             path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Tools & Hardware', path)]))
     t += '<body data-page="hardware">\n' + header('hardware')
     t += f'''<main>
-<section class="phero has-bg">{ph_bg("carpenter")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Hardware</div>
+<section class="phero has-bg">{ph_bg("carpenter")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Tools &amp; Hardware</div>
 <span class="eyebrow">Collection III</span><h1><span class="gold">The Builder’s Edit</span></h1>
 <p class="lede">{nb} Builder 2026 tools and abrasives, plus the everyday hardware every home and site needs. Tap any product to see what it does and where it is used.</p>
 {howto('tool')}</div></section>
@@ -740,44 +744,6 @@ def page_hardware():
 {embed(data)}'''
     t += DIALOG + footer() + BRAND_JS + '</body>\n</html>\n'
     write('products/hardware/index.html', t)
-
-
-def page_pidilite():
-    items, ranges = PID['items'], PID['ranges']
-    tabs = ''.join(f'<a href="#{k}">{e(t)}</a>' for k, t, _ in ranges)
-    shelves = ''.join(f'<section class="group" id="{k}"><div class="wrap"><div class="group-h rv"><h2>{e(t)}</h2><p>{e(l)}</p></div><div class="sgrid tight">'
-                      f'{"".join(gcard(x) for x in items if x["range"] == k)}</div></div></section>' for k, t, l in ranges)
-    picks = [('pid-wood', 'Fevicol', 'Furniture, plywood &amp; laminate', ['pid-fevicol-sh', 'pid-fevicol-hi-per-star', 'pid-fevicol-marine']),
-             ('pid-instant', 'Fevikwik &amp; Araldite', 'Instant fixes &amp; strong epoxy', ['pid-fevikwik-gel', 'pid-araldite-standard', 'pid-fevikwik-advanced']),
-             ('pid-plumb', 'M-Seal', 'Leaks, pipes &amp; sealing', ['pid-mseal-phataphat', 'pid-mseal-ptfe-tape', 'pid-mseal-pvseal-cpvc']),
-             ('pid-water', 'Dr. Fixit', 'Roof &amp; wall waterproofing', ['pid-drfixit-lw-plus', 'pid-drfixit-raincoat', 'pid-drfixit-urp']),
-             ('pid-tile', 'Roff', 'Tile &amp; stone fixing', ['pid-roff-nsa', 'pid-roff-starlike', 'pid-roff-cera-clean']),
-             ('pid-craft', 'Fevicol MR · Fevicryl', 'School, home &amp; craft', ['pid-fevicol-mr', 'pid-fevicryl-mouldit', 'pid-fevistik-power'])]
-    tiles = ''.join(f'<a class="btile rv" href="#{k}"><div class="im studio">{tile_imgs(items, ids)}</div>'
-                    f'<div class="bt"><span class="eyebrow">{sum(1 for x in items if x["range"] == k)} products</span><h2>{b}</h2><p>{d}</p><span class="more">See all <i aria-hidden="true">→</i></span></div></a>'
-                    for k, b, d, ids in picks)
-    data = dict(ranges=ranges, items=items, notes={b: NOTE_PID for b in {x['brand'] for x in items}})
-    path = '/products/pidilite/'
-    t = head('Pidilite – Fevicol, Fevikwik, M-Seal, Dr. Fixit & Roff | Manoj Hardware, Ujjain',
-             f'{len(items)} Pidilite products at Manoj Hardware, Ujjain: Fevicol wood adhesives, Fevikwik, Araldite, M-Seal leak repair and solvent cements, Dr. Fixit waterproofing, Roff tile adhesives and craft products. See what each is for.',
-             path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Pidilite', path)]), og_img=items[0]['image'])
-    t += '<body data-page="pidilite">\n' + header('pidilite')
-    t += f"""<main>
-<section class="phero has-bg">{ph_bg("repair")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Pidilite</div>
-<span class="eyebrow">Collection IV · Adhesives, sealants &amp; waterproofing</span><h1><span class="gold">The Pidilite Range</span></h1>
-<p class="lede">Fevicol, Fevikwik, M-Seal, Dr. Fixit, Roff and Araldite – {len(items)} products that join, seal, fix and waterproof. Not sure which one? Each card tells you exactly what it is for.</p>
-{howto()}</div></section>
-<nav class="tabs" aria-label="Sections"><div class="wrap">{tabs}</div></nav>
-<section class="sec"><div class="wrap"><div class="btiles">{tiles}</div></div></section>
-{shelves}
-<section class="sec" style="text-align:center;background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Which one do I need?</span><h2>Tell us the <span class="gold">job</span></h2>
-<p class="lede">Laminate lifting, roof leaking, a tile came off, a pipe joint dripping? Tell us – we’ll suggest the right Pidilite product and pack size.</p></div>
-<div class="row-btns rv" style="justify-content:center"><a class="btn solid" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, which Pidilite product do I need for this job: ')}" target="_blank" rel="noopener">{ICON_WA}Ask on WhatsApp</a><a class="btn" href="/products/#help">Tell us your problem</a></div>
-<p class="wnote" style="max-width:52em;margin:40px auto 0">{e(NOTE_PID)} Fevicol, Fevikwik, M-Seal, Dr. Fixit, Roff, Araldite, Fevistik and Fevicryl are trademarks of their owners. Manoj Hardware is a retailer, not Pidilite.</p></div></section>
-</main>
-{embed(data)}"""
-    t += DIALOG + footer() + BRAND_JS + '</body>\n</html>\n'
-    write('products/pidilite/index.html', t)
 
 
 # ------------------------------------------------------------------ pipes & plumbing
@@ -912,24 +878,316 @@ def page_pipes():
 GUIDE_JS = '<script type="module" src="/assets/guide.js"></script>\n'
 
 
+# ------------------------------------------------------------------ fix & waterproof (by job)
+FIX = '/products/fix-waterproof/'
+FIX_RANGES = [
+    ['fw-roof', 'Stop roof & terrace leakage', 'Roof coatings from Shalimar, British Paints and Dr. Fixit – seal the terrace before the rains.'],
+    ['fw-damp', 'Stop wall dampness & seepage', 'Damp-proof coats for inside walls, waterproof coatings for outside walls, and crack fillers.'],
+    ['fw-bath', 'Bathroom & tank waterproofing', 'Dr. Fixit coatings and admixtures for bathrooms, tanks and wet areas, plus M-Seal gap fillers.'],
+    ['fw-leak', 'Fix pipe leaks', 'M-Seal putties, thread sealants, PTFE tape and solvent cements.'],
+    ['fw-wood', 'Wood & laminate gluing', 'Fevicol – the carpenter’s first choice for furniture, plywood, laminate, PVC and WPC.'],
+    ['fw-tile', 'Tile & stone fixing', 'Roff tile adhesives, epoxy grout and marble filler, and Araldite for stone cladding.'],
+    ['fw-quick', 'Instant repairs', 'Fevikwik and Araldite – the quick fix at home and the strong, clear bond.'],
+    ['fw-craft', 'Home, school & craft', 'Fevicol MR, Fevistik and Fevicryl – for school projects, crafts and hobbies.'],
+]
+FIX_PAINT = [('shalimar', 'zero-damp-titan-x16', 'fw-roof'), ('shalimar', 'zero-damp', 'fw-roof'), ('shalimar', 'zero-damp-smart', 'fw-roof'),
+             ('british-paints', 'terrace-master-pro', 'fw-roof'), ('british-paints', 'terrace-master', 'fw-roof'),
+             ('shalimar', 'zero-damp-interior', 'fw-damp'), ('british-paints', 'damp-control', 'fw-damp'),
+             ('shalimar', 'zero-damp-crack-fix', 'fw-damp'), ('british-paints', 'crax-fix-paste', 'fw-damp')]
+PID_JOB = {'pid-drfixit-roofseal-classic': 'fw-roof', 'pid-drfixit-raincoat': 'fw-damp', 'pid-drfixit-raincoat-star': 'fw-damp',
+           'pid-drfixit-lw-plus': 'fw-bath', 'pid-drfixit-urp': 'fw-bath', 'pid-drfixit-pidifin-2k': 'fw-bath', 'pid-drfixit-fastflex': 'fw-bath',
+           'pid-drfixit-all-seal': 'fw-bath', 'pid-mseal-bathroom-kitchen': 'fw-bath', 'pid-mseal-sanitary': 'fw-bath', 'pid-araldite-klad-x': 'fw-tile'}
+PID_RANGE_JOB = {'pid-wood': 'fw-wood', 'pid-instant': 'fw-quick', 'pid-plumb': 'fw-leak', 'pid-water': 'fw-bath', 'pid-tile': 'fw-tile', 'pid-craft': 'fw-craft'}
+NOTE_FIX = 'Pidilite product names, descriptions and pack photos are from pidilite.com; Shalimar and British Paints details are from their official websites. Coverage figures are as published by each brand. Uses are general guidance – ask us for the right product and pack size for your job.'
+
+# (key, title, sub, use, tips, picks[(id, 'small'|'big'|'small big')])
+FIX_JOBS = [
+    ('roof', 'Roof &amp; terrace leakage', 'Terrace leaking in the rains', 'Clean the terrace, fill the cracks, then apply a <b>roof waterproofing coating</b> over the whole surface. For a single crack, a crack filler is enough until you can coat the roof.',
+     ['Do it in dry weather, before the monsoon.', 'Fill cracks first – the coating goes on top.', 'Use the calculator below to work out how much you need.'],
+     [('zero-damp-titan-x16', 'big'), ('terrace-master-pro', 'big'), ('pid-drfixit-roofseal-classic', 'big'), ('zero-damp', 'big'), ('terrace-master', 'big'),
+      ('zero-damp-smart', 'big'), ('zero-damp-crack-fix', 'small'), ('crax-fix-paste', 'small'), ('pid-drfixit-urp', 'small')]),
+    ('wall', 'Wall dampness &amp; seepage', 'Patches, peeling paint, salt marks', 'First stop the water at its source – a leaking pipe, roof or outside wall. Then use a <b>damp-proof coat</b> on inside walls, or a <b>waterproof coating</b> on outside walls.',
+     ['Scrape off loose paint and salt before you start.', 'Cracks in outside walls let rain in – fill them first.', 'Send us a photo of the wall – we will tell you the cause and the fix.'],
+     [('zero-damp-interior', 'big'), ('damp-control', 'big'), ('pid-drfixit-raincoat', 'big'), ('pid-drfixit-raincoat-star', 'big'),
+      ('zero-damp-crack-fix', 'small'), ('crax-fix-paste', 'small')]),
+    ('bath', 'Bathroom &amp; tank waterproofing', 'Leaks to the room below', 'For a bathroom, terrace tank or sunken area, use a <b>waterproof coating</b> before tiling. Small gaps around basins and sinks need a <b>sanitary sealant</b>.',
+     ['Waterproof the floor and the lower part of the walls before tiling.', 'Seal gaps around the closet, basin and sink to stop seepage.', 'Fill tile joints with epoxy grout to keep water out.'],
+     [('pid-drfixit-pidifin-2k', 'big'), ('pid-drfixit-fastflex', 'big'), ('pid-drfixit-lw-plus', 'big'), ('pid-drfixit-all-seal', 'big'),
+      ('pid-mseal-sanitary', 'small'), ('pid-mseal-bathroom-kitchen', 'small'), ('pid-roff-starlike', 'small big')]),
+    ('leak', 'Pipe leaks', 'Dripping joints, cracked pipe', 'Seal a leaking joint or hole with <b>M-Seal epoxy putty</b>. For threaded joints, use <b>PTFE tape</b> or a liquid thread sealant. When you replace a section, use the right <b>solvent cement</b> for the pipe.',
+     ['Turn off the water and dry the area before applying putty.', 'CPVC, uPVC and PVC each need their own solvent cement.', 'A burst or cracked pipe is best replaced – see Pipes &amp; Plumbing.'],
+     [('pid-mseal-phataphat', 'small'), ('pid-mseal-super', 'small'), ('pid-mseal-ptfe-tape', 'small'), ('pid-mseal-plumber', 'small'),
+      ('pid-mseal-pvseal-cpvc', 'big'), ('pid-mseal-pvseal-upvc', 'big'), ('pid-mseal-pvseal-pvc', 'big')]),
+    ('wood', 'Wood &amp; laminate gluing', 'Furniture, plywood, laminate', 'For furniture and plywood, use <b>Fevicol SH</b>. For laminate, kitchens and wet areas, choose a <b>waterproof</b> Fevicol.',
+     ['Kitchens and bathrooms need a waterproof adhesive.', 'Large laminate sheets need an anti-bubble adhesive.', 'Tell us the job – your carpenter and we will pick the right one.'],
+     [('pid-fevicol-sh', 'small big'), ('pid-fevicol-marine', 'small big'), ('pid-fevicol-hi-per-star', 'big'), ('pid-fevicol-hi-per', 'big'),
+      ('pid-fevicol-heat-x', 'big'), ('pid-fevicol-speedx', 'small')]),
+    ('tile', 'Tile &amp; stone fixing', 'New tiles, loose tiles, stone', 'Fix tiles with a <b>tile adhesive</b> instead of cement for a stronger bond. Use <b>epoxy grout</b> for clean, stain-free joints, and a marble filler for stone.',
+     ['New tiles over old? Use a tile-on-tile adhesive.', 'Outside walls and balconies need an exterior-grade adhesive.', 'Clean cement stains off new tiles with a tile cleaner.'],
+     [('pid-roff-nsa', 'big'), ('pid-roff-vitrofix', 'big'), ('pid-roff-extrofix', 'big'), ('pid-roff-nca', 'big'), ('pid-araldite-klad-x', 'big'),
+      ('pid-roff-starlike', 'small big'), ('pid-roff-tenax-mastic', 'small'), ('pid-roff-cera-clean', 'small')]),
+    ('quick', 'Instant repairs', 'Broken handle, toy, ornament', 'For a quick fix, use <b>Fevikwik</b>. For a strong, lasting bond on metal, glass or stone, use <b>Araldite</b> epoxy.',
+     ['Clean and dry both surfaces first.', 'Clear Araldite is best where the joint should not show.'],
+     [('pid-fevikwik-gel', 'small'), ('pid-fevikwik-advanced', 'small'), ('pid-fevikwik-precision-pro', 'small'), ('pid-araldite-standard', 'small big'),
+      ('pid-araldite-klear-5', 'small'), ('pid-araldite-klear-20', 'big'), ('pid-mseal-ezyseal', 'big')]),
+]
+
+
+def fix_items():
+    xs = []
+    for x in PID['items']:
+        xs.append(dict(x, range=PID_JOB.get(x['id'], PID_RANGE_JOB[x['range']]), page=FIX))
+    for b, i, r in FIX_PAINT:
+        y = {z['id']: z for z in PD[b]['items']}.get(i)
+        if y:
+            xs.append(dict(y, range=r, page=FIX))
+    order = [r[0] for r in FIX_RANGES]
+    return sorted(xs, key=lambda x: order.index(x['range']))
+
+
+def page_fix():
+    items = fix_items(); by = {x['id']: x for x in items}
+    ranges = FIX_RANGES
+    tabs = ''.join(f'<a href="#{k}">{e(t)}</a>' for k, t, _ in ranges)
+
+    def card(x):
+        return paint_card(x) if x.get('cov') or x.get('warranty') or x.get('tierName') else gcard(x).replace(
+            '<div class="ft"><span></span>', f'<div class="ft"><button class="cmp" type="button" data-cmp="{x["id"]}" aria-pressed="false"><i></i>Compare</button>')
+    shelves = ''.join(f'<section class="group" id="{k}"><div class="wrap"><div class="group-h rv"><h2>{e(t)}</h2><p>{e(l)}</p></div><div class="sgrid tight">'
+                      f'{"".join(card(x) for x in items if x["range"] == k)}</div></div></section>' for k, t, l in ranges)
+    jt = ''.join(f'<button class="jg-t" type="button" role="tab" data-j="{k}" aria-selected="false">{JI[k]}{t}<small>{s}</small></button>' for k, t, s, *_ in FIX_JOBS)
+    jp = ''
+    for k, t, s, use, tips, picks in FIX_JOBS:
+        pk = ''.join(jg_pick(by[i]).replace('<button class="jg-pick"', f'<button class="jg-pick" data-s="{sc}"', 1) for i, sc in picks if i in by)
+        jp += (f'<div class="jg-p" data-j="{k}" role="tabpanel"><span class="eyebrow">{s}</span><h3>{t}</h3><p class="use">{use}</p>'
+               f'<div class="jg-q"><span>2 · How big is the job?</span><button class="opt jg-s" type="button" data-s="small" aria-pressed="false">A crack, joint or patch</button>'
+               f'<button class="opt jg-s" type="button" data-s="big" aria-pressed="false">A whole roof, wall or room</button></div>'
+               f'<div class="jg-picks">{pk}</div><ul class="tips">{"".join(f"<li>{x}</li>" for x in tips)}</ul>'
+               f'<div class="row-btns"><button class="btn solid" type="button" data-ask="{re.sub("&amp;", "&", t)}">Ask about this job</button></div></div>')
+    jobs = ''.join(f'<option>{re.sub("&amp;", "&", t)}</option>' for k, t, *_ in FIX_JOBS) + '<option>Something else</option>'
+    where = ''.join(f'<button class="opt" type="button" aria-pressed="false">{b}</button>' for b in ['Roof / terrace', 'Inside wall', 'Outside wall', 'Bathroom', 'Kitchen', 'Water tank', 'Furniture', 'Floor'])
+    size = ''.join(f'<button class="opt" type="button" aria-pressed="false">{b}</button>' for b in ['Small patch', 'One room / wall', 'Whole roof', 'Whole house'])
+    data = dict(ranges=ranges, items=items, cmpAll=True, cmpTitle='Compare products',
+                notes={b: NOTE_FIX for b in {x['brand'] for x in items}})
+    t = head('Fix & Waterproof – Dr. Fixit, M-Seal, Fevicol, Roff, Zero Damp | Manoj Hardware, Ujjain',
+             'Stop roof leakage and wall dampness, waterproof bathrooms and tanks, fix pipe leaks, glue wood and fix tiles. Dr. Fixit, M-Seal, Fevicol, Roff, Araldite, Shalimar Zero Damp and British Paints Terrace Master at Manoj Hardware, Ujjain.',
+             FIX, BRAND_CSS + crumbs_ld([('Home', '/'), ('Fix & Waterproof', FIX)]), og_img=by['pid-drfixit-lw-plus']['image'])
+    t += '<body data-page="fix">\n' + header('fix')
+    t += f"""<main>
+<section class="phero has-bg">{ph_bg("repair")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Fix &amp; Waterproof</div>
+<span class="eyebrow">Dr. Fixit · M-Seal · Fevicol · Roff · Araldite · Zero Damp</span><h1><span class="gold">Fix &amp; Waterproof</span></h1>
+<p class="lede">Leaking roof? Damp wall? Dripping pipe? Loose tile? Tell us the job and we’ll show you exactly what fixes it – from the brands every mistri trusts.</p>
+<div class="row-btns" style="margin-top:22px;justify-content:center"><a class="btn solid" href="#jobs">What’s the job?</a><a class="btn" href="#fix-calc">How much do I need?</a></div></div></section>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#jobs">Job finder</a>{tabs}<a href="#fix-calc">Calculator</a><a href="#enquiry">Ask us</a></div></nav>
+<section class="sec" id="jobs"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Job finder</span><h2>What’s <span class="gold">the job?</span></h2>
+<p class="lede">1 · Pick the problem. 2 · Tell us how big it is. We’ll show the products that fix it – tap any one for details or to compare.</p></div>
+<div class="jg" data-jg><div class="jg-tabs" role="tablist" aria-label="Jobs">{jt}</div>{jp}</div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="brandrow">
+<div class="bc rv"><b>Dr. Fixit</b><p>Roof, wall, bathroom and tank waterproofing.</p><a href="#fw-bath">See Dr. Fixit →</a></div>
+<div class="bc rv"><b>Shalimar Zero Damp</b><p>Roof and wall waterproofing, damp-proof coats and crack fillers.</p><a href="#fw-roof">See Zero Damp →</a></div>
+<div class="bc rv"><b>M-Seal</b><p>Epoxy putty, PTFE tape, sealants and solvent cements.</p><a href="#fw-leak">See M-Seal →</a></div>
+<div class="bc rv"><b>Fevicol · Roff · Araldite</b><p>Wood and laminate adhesives, tile adhesives and grout, epoxy.</p><a href="#fw-wood">See adhesives →</a></div>
+<div class="bc rv"><b>Also at the counter</b><p>K2 and MR. SEALER products – ask us for the range.</p><a href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, please share details of K2 / MR. SEALER products.')}" target="_blank" rel="noopener">Ask on WhatsApp →</a></div>
+</div></div></section>
+{shelves}
+<div id="fix-calc" style="scroll-margin-top:80px"></div>
+{calc_html("each brand’s").replace('Paint calculator', 'Coverage calculator').replace('How much will <span class="gold">you need?</span>', 'How much <span class="gold">waterproofing?</span>').replace('Enter your room size', 'Enter your roof or room size')}
+<section class="sec" id="enquiry" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Not sure?</span><h2>Tell us <span class="gold">the problem</span></h2>
+<p class="lede">Answer a few taps and send it on WhatsApp – add a photo in the chat and we’ll suggest the right fix and quantity.</p></div>
+<form class="enq rv" data-enq data-title="I need help with a repair">
+<div class="two"><label>What’s the job?<select data-l="Job">{jobs}</select></label>
+<div class="fl">How big?<div class="chips" data-l="Size">{size}</div></div></div>
+<div class="fl">Where is it?<div class="chips" data-l="Where" data-multi>{where}</div></div>
+<div class="two"><label>Describe it<textarea data-l="Details" placeholder="e.g. roof leaks near the water tank in heavy rain"></textarea></label>
+<label>Area (if you know)<input data-l="Area" placeholder="e.g. 600 sq ft terrace"></label></div>
+<div class="fl">Your message<p class="enq-pv" aria-live="polite"></p></div>
+<div class="send"><button class="btn solid wa" type="submit">{ICON_WA}Send on WhatsApp</button><a class="btn" href="tel:{TEL}">Or call the shop</a></div>
+</form>
+<p class="wnote" style="max-width:52em;margin:40px auto 0;text-align:center">{e(NOTE_FIX)} Brand names are trademarks of their owners; Manoj Hardware is a retailer.</p></div></section>
+</main>
+{TRAY}{embed(data)}"""
+    t += DIALOG + footer() + BRAND_JS + GUIDE_JS + '</body>\n</html>\n'
+    write('products/fix-waterproof/index.html', t)
+    page_redirect('products/pidilite/index.html', FIX)
+
+
+# ------------------------------------------------------------------ services, visit us, ideas & guides
+HOURS = 'Open every day · 9 AM – 9 PM'
+SERVICES = [
+    ('drop', 'Shades tinted while you wait', 'Pick any shade – our Shalimar tinting machine mixes it in the shop in minutes.'),
+    ('truck', 'Home &amp; site delivery', 'Paint, pipes and bulky orders delivered to your home or site in Ujjain.'),
+    ('people', 'Painter &amp; plumber referral', 'Need someone for the job? We can put you in touch with painters and plumbers we know.'),
+    ('box', 'Bulk &amp; project orders', 'Building or renovating? Send your list – we’ll keep the full order ready.'),
+]
+SV_ICON = {'drop': _ico('M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z'),
+           'truck': _ico('M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01'),
+           'people': _ico('M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 .6 3 2.8 3 6'),
+           'box': _ico('M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9')}
+
+
+def services_band(h='h2'):
+    cards = ''.join(f'<div class="svc rv">{SV_ICON[k]}<h3>{t}</h3><p>{d}</p></div>' for k, t, d in SERVICES)
+    return (f'<section class="sec svcs"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">How we help</span><{h}>More than a <span class="gold">shop counter</span></{h}>'
+            f'<p class="lede">{HOURS}. Ask on WhatsApp or drop in – here’s what we do for you.</p></div><div class="svcgrid">{cards}</div></div></section>')
+
+
+OPEN_JS = '''<script>{const o=document.querySelectorAll('[data-open-now]');if(o.length){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),h=d.getHours(),on=h>=9&&h<21;o.forEach(x=>{x.textContent=on?'Open now · closes 9 PM':'Closed now · opens 9 AM';x.classList.add(on?'on':'off')})}}</script>\n'''
+
+
+def page_visit():
+    path = '/visit/'
+    t = head('Visit Us – Manoj Hardware, Desai Nagar, Ujjain · Open 9 AM – 9 PM',
+             'Visit Manoj Hardware at 01 Desai Nagar, near Shreeji Hospital, opp. Bima Hospital, Ujjain. Open every day 9 AM – 9 PM. Shade tinting while you wait, home and site delivery, bulk orders.',
+             path, ld(STORE) + crumbs_ld([('Home', '/'), ('Visit Us', path)]) + BRAND_CSS + HOME_CSS)
+    t += '<body data-page="visit">\n' + header('visit')
+    q = quote('Manoj Hardware, Desai Nagar, Ujjain')
+    t += f'''<main>
+<section class="phero has-bg">{ph_bg("exterior")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Visit Us</div>
+<span class="eyebrow">Desai Nagar · Ujjain · Since 1997</span><h1><span class="gold">Visit the shop</span></h1>
+<p class="lede">{HOURS}. Come in for honest advice, see the products in person and get your shade tinted while you wait.</p>
+<p class="opennow" data-open-now>{HOURS}</p></div></section>
+<section class="sec"><div class="wrap visitgrid">
+<div class="vcard rv"><span class="eyebrow">Address</span><address>01, Desai Nagar,<br>Near Shreeji Hospital,<br>Opp. Bima Hospital,<br>Ujjain, Madhya Pradesh</address>
+<div class="row-btns"><a class="btn solid" href="{MAPS}" target="_blank" rel="noopener">Get directions</a><a class="btn" href="tel:{TEL}">{ICON_TEL}Call</a></div>
+<dl class="vlist"><dt>Hours</dt><dd>Monday to Sunday, 9 AM – 9 PM</dd><dt>Phone &amp; WhatsApp</dt><dd><a href="tel:{TEL}">+91 92294 35381</a></dd>
+<dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd><dt>Instagram</dt><dd><a href="{INSTA}" target="_blank" rel="noopener">@manojhardware1997</a></dd></dl></div>
+<div class="vmap rv"><iframe title="Map: Manoj Hardware, Desai Nagar, Ujjain" src="https://www.google.com/maps?q={q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>
+{services_band()}
+<section class="sec" id="gallery" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Inside the shop</span><h2>See <span class="gold">the store</span></h2>
+<p class="lede">Real photos of our shop are on their way.</p></div><div class="gallery">{shop_gallery()}</div></div></section>
+<section class="sec" style="text-align:center"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Before you come</span><h2>Send your <span class="gold">list first</span></h2>
+<p class="lede">WhatsApp us what you need – we’ll check stock and keep it ready at the counter.</p></div>
+<div class="row-btns rv" style="justify-content:center"><a class="btn solid wa" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, please keep these ready for me: ')}" target="_blank" rel="noopener">{ICON_WA}Send my list</a><a class="btn" href="/products/#help">Tell us your problem</a></div></div></section>
+</main>
+'''
+    t += footer() + SCRIPT + OPEN_JS + '</body>\n</html>\n'
+    write('visit/index.html', t)
+
+
+GUIDES = [
+    ('paint-qty', 'How much paint do I need?', 'living', 'Paints',
+     'Buying the right quantity saves money and a second trip.',
+     ['Measure each wall: length × height, in feet. Add the walls together (and the ceiling if you are painting it).',
+      'Look up the coverage the brand publishes for your paint – we show it on every product.',
+      'Divide the area by the coverage per litre, then multiply by the number of coats (usually two).',
+      'Rough, porous or freshly plastered walls drink more paint – keep a little extra.'],
+     [('/products/paints/#calculator', 'Use the paint calculator'), ('/colour/', 'Try colours first')]),
+    ('in-out', 'Interior or exterior paint?', 'exterior', 'Paints',
+     'They are made for different jobs – don’t swap them.',
+     ['Interior emulsions are made to look good and be washable inside the home.',
+      'Exterior emulsions are made to face sun, rain and dust – they resist fading, algae and dampness.',
+      'For damp-prone outside walls, look for a waterproofing exterior or a damp-proof base coat.',
+      'Use the paint finder: tell it where you are painting and what matters most.'],
+     [('/products/paints/#finder', 'Open the paint finder')]),
+    ('sheen', 'Matt, satin or gloss?', 'bedroom-sage', 'Paints',
+     'The sheen changes how a colour looks and how easy the wall is to clean.',
+     ['Matt hides small marks on the wall and looks soft – great for living rooms and bedrooms.',
+      'Satin or soft sheen is easier to wipe – good for kids’ rooms, passages and kitchens.',
+      'Gloss and enamel finishes are the toughest – for doors, grills, windows and metal.',
+      'Ask us for a small tinted sample to see the colour on your wall.'],
+     [('/products/paints/', 'See paints'), ('/colour/', 'Colour Studio')]),
+    ('repaint', 'Repainting checklist', 'painter', 'Paints',
+     'A good finish is mostly preparation.',
+     ['Scrape off loose and peeling paint, then sand the wall smooth.',
+      'Fix cracks and damp patches first – paint will not hide them for long.',
+      'Fill dents with wall putty, then apply a primer so the paint grips evenly.',
+      'Apply two coats of paint, letting the first dry as the brand advises.',
+      'Cover floors and furniture, and keep rollers, brushes and tape ready – we stock them all.'],
+     [('/products/hardware/', 'Brushes, rollers &amp; tools'), ('/products/paints/', 'Primers &amp; paints')]),
+    ('damp', 'How to stop dampness on walls', 'bedroom-accent', 'Fix &amp; Waterproof',
+     'Damp patches come back unless you stop the water first.',
+     ['Find the source: a leaking pipe inside the wall, a leaking roof, cracks in the outside wall, or damp rising from the ground.',
+      'Fix the source – repair the pipe, seal the roof or fill outside cracks.',
+      'Let the wall dry, scrape off salt and loose paint.',
+      'Apply a damp-proof coat on the inside wall before repainting, or a waterproof coating outside.'],
+     [('/products/fix-waterproof/#jobs', 'Open the job finder'), ('/products/fix-waterproof/#enquiry', 'Send us a photo')]),
+    ('terrace', 'Waterproof your terrace before the monsoon', 'exterior', 'Fix &amp; Waterproof',
+     'The best time to stop a roof leak is in dry weather.',
+     ['Sweep and wash the terrace; remove moss and loose material.',
+      'Fill cracks and gaps with a crack filler.',
+      'Apply the roof waterproofing coating in the coats the brand recommends – cover parapets and corners too.',
+      'Clear the rain-water outlets so water doesn’t stand on the roof.'],
+     [('/products/fix-waterproof/#fw-roof', 'Roof coatings'), ('/products/fix-waterproof/#fix-calc', 'How much do I need?')]),
+    ('pipes', 'Which pipe do I need?', 'pipes', 'Pipes &amp; Plumbing',
+     'Hot water, cold water, drainage and borewells each need a different pipe.',
+     ['Hot and cold water: CPVC (or PPR).', 'Cold water from the tank: lead-free uPVC.',
+      'Toilets, bathrooms and kitchen waste: SWR drainage pipes.', 'Borewells: casing pipes for the bore and column pipes for the submersible pump.',
+      'Always use the solvent cement made for your pipe.'],
+     [('/products/pipes/#guide', 'Open the pipe guide'), ('/products/pipes/#enquiry', 'Send a pipe list')]),
+    ('bathroom', 'Bathroom fitting checklist', 'bathroom', 'Bath &amp; Sanitary',
+     'Plan everything before the tiles go on.',
+     ['Concealed valves and diverters are fixed before tiling – choose them first.',
+      'Wash basin, closet and health faucet, with angle valves and connection pipes.',
+      'Shower and shower arm, mixer or taps.',
+      'Waste couplings, bottle trap and floor drain or cockroach trap.',
+      'Waterproof the floor before tiling, then add accessories – towel rods, soap dish, mirror shelf.'],
+     [('/products/sanitary/', 'See bath fittings'), ('/products/fix-waterproof/#jobs', 'Bathroom waterproofing')]),
+    ('kitchen', 'Kitchen refresh on a budget', 'kitchen', 'Ideas',
+     'Small changes, big difference.',
+     ['Repaint walls with a washable finish that wipes clean.',
+      'Replace an old tap with a sink mixer or swan-neck tap.',
+      'Re-grout tiles with epoxy grout for clean, stain-free joints.',
+      'Seal the gap between platform and wall tiles with a kitchen sealant.'],
+     [('/products/sanitary/', 'Kitchen taps'), ('/products/fix-waterproof/#fw-tile', 'Grout &amp; sealants')]),
+]
+
+
+def page_ideas():
+    path = '/ideas/'
+    tiles = ''.join(f'<a class="gtile rv" href="#g-{k}"><div class="gi">{life(img, sizes="(max-width:700px) 92vw, 380px")}</div><div class="gt"><span class="eyebrow">{cat}</span><h2>{t}</h2><p>{lede}</p></div></a>'
+                    for k, t, img, cat, lede, steps, links in GUIDES)
+    arts = ''
+    for n, (k, t, img, cat, lede, steps, links) in enumerate(GUIDES):
+        arts += (f'<article class="gart rv{" flip" if n % 2 else ""}" id="g-{k}"><div class="ga-img">{life(img, sizes="(max-width:800px) 92vw, 520px")}</div>'
+                 f'<div class="ga-txt"><span class="eyebrow">{cat}</span><h2>{t}</h2><p class="lede" style="text-align:left;margin:10px 0 18px">{lede}</p>'
+                 f'<ol class="steps">{"".join(f"<li>{s}</li>" for s in steps)}</ol>'
+                 f'<div class="row-btns">{"".join(f"<a class={chr(34)}btn{" solid" if i == 0 else ""}{chr(34)} href={chr(34)}{u}{chr(34)}>{l}</a>" for i, (u, l) in enumerate(links))}</div></div></article>')
+    t = head('Ideas & Guides – painting, waterproofing, pipes & bathrooms | Manoj Hardware, Ujjain',
+             'Simple guides from Manoj Hardware, Ujjain: how much paint you need, interior vs exterior paint, stopping dampness, waterproofing a terrace, choosing pipes and a bathroom fitting checklist.',
+             path, crumbs_ld([('Home', '/'), ('Ideas & Guides', path)]) + BRAND_CSS)
+    t += '<body data-page="ideas">\n' + header('ideas')
+    t += f'''<main>
+<section class="phero has-bg">{ph_bg("living")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Ideas &amp; Guides</div>
+<span class="eyebrow">Plain advice from our counter</span><h1><span class="gold">Ideas &amp; Guides</span></h1>
+<p class="lede">Painting a room, stopping a leak or planning a bathroom? Start here – simple steps, the right products, and a WhatsApp away if you get stuck.</p></div></section>
+<section class="sec"><div class="wrap"><div class="gtiles">{tiles}</div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">{arts}</div></section>
+<section class="sec" style="text-align:center;background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Still not sure?</span><h2>Ask <span class="gold">the counter</span></h2>
+<p class="lede">Tell us what you’re working on – we’ve been helping Ujjain homes since 1997.</p></div>
+<div class="row-btns rv" style="justify-content:center"><a class="btn solid wa" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, I need some advice: ')}" target="_blank" rel="noopener">{ICON_WA}Ask on WhatsApp</a><a class="btn" href="/products/#help">Tell us your problem</a></div></div></section>
+</main>
+'''
+    t += footer() + SCRIPT + '</body>\n</html>\n'
+    write('ideas/index.html', t)
+
+
 # ------------------------------------------------------------------ collections hub, helper index, redirects
-COLLS = [('paints', 'The Paint Atelier', 'I', 'Asian Paints, Shalimar and British Paints – find your paint in two taps.', ''),
-         ('sanitary', 'The Bath Collection', 'II', 'Arygold, Aexolla and Florex – showers, taps, basins, closets and pipes.', 'light'),
-         ('hardware', 'The Builder’s Edit', 'III', 'Builder 2026 tools and abrasives, plus everyday hardware.', 'poster'),
-         ('pidilite', 'The Pidilite Range', 'IV', 'Fevicol, Fevikwik, M-Seal, Dr. Fixit and Roff – join, seal, fix and waterproof.', 'studio')]
+COLLS = [('/products/paints/', 'paints', 'Paints', 'Asian Paints, Shalimar and British Paints – find your paint in two taps.', 'bedroom-accent'),
+         ('/products/sanitary/', 'sanitary', 'Bath &amp; Sanitary', 'Arygold, Aexolla and Florex – showers, taps, basins and closets.', 'bathroom-white'),
+         ('/products/pipes/', 'pipes', 'Pipes &amp; Plumbing', 'Astral and Finolex – CPVC, uPVC, drainage, borewell pipes and tanks.', 'pipes'),
+         ('/products/fix-waterproof/', 'fix', 'Fix &amp; Waterproof', 'Stop leaks and damp, fix tiles, glue wood – Dr. Fixit, M-Seal, Fevicol, Zero Damp.', 'repair'),
+         ('/products/hardware/', 'hardware', 'Tools &amp; Hardware', 'Builder 2026 tools and abrasives, plus everyday hardware.', 'carpenter'),
+         ('/colour/', 'colour', 'Colour Studio', 'Try wall colours on a room or your own photo – then get it tinted in the shop.', 'living')]
 
 
 def collection_tiles(h='h3'):
+    pp = {x['id']: x for x in PIPES['items']}
     imgs = {'paints': ''.join(pimg({x['id']: x for x in PD[k]['items']}[i], extra=' loading="lazy"') for k, i in [('asian-paints', 'royale-glitz'), ('shalimar', 'hero-titan-x16'), ('british-paints', 'splendor-neo')]),
             'sanitary': tile_imgs(BATH[1]['items'], BATH_TILE['aexolla']),
+            'pipes': tile_imgs(PIPES['items'], ['ast-cpvc-pro', 'fin-column', 'ast-cleo']),
+            'fix': tile_imgs(PID['items'], ['pid-drfixit-lw-plus', 'pid-mseal-phataphat', 'pid-fevicol-sh']),
             'hardware': tile_imgs(HW['items'], ['b-flap-disc', 'b-hole-saw-11pc', 'b-magnetic-spirit-level']),
-            'pidilite': tile_imgs(PID['items'], ['pid-fevicol-sh', 'pid-mseal-phataphat', 'pid-drfixit-lw-plus'])}
+            'colour': ''}
     out = []
-    photo = {'paints': 'bedroom-accent', 'sanitary': 'bathroom-white', 'hardware': 'carpenter', 'pidilite': 'painter'}
-    for c, title, num, short, st in COLLS:
-        out.append(f'<a class="btile life rv" href="/products/{c}/"><div class="im lifeim">{life(photo[c], sizes="(max-width:700px) 92vw, 600px")}<div class="chips3">{imgs[c]}</div></div>'
-                   f'<div class="bt"><span class="eyebrow">Collection {num}</span><{h}>{e(title)}</{h}><p>{e(short)}</p><span class="more">Explore <i aria-hidden="true">→</i></span></div></a>')
-    return '<div class="btiles four">' + ''.join(out) + '</div>'
+    for url, c, title, short, photo in COLLS:
+        chips = f'<div class="chips3">{imgs[c]}</div>' if imgs[c] else ''
+        out.append(f'<a class="btile life rv" href="{url}"><div class="im lifeim">{life(photo, sizes="(max-width:700px) 92vw, 420px")}{chips}</div>'
+                   f'<div class="bt"><{h}>{title}</{h}><p>{short}</p><span class="more">Explore <i aria-hidden="true">→</i></span></div></a>')
+    return '<div class="btiles six">' + ''.join(out) + '</div>'
 
 
 def fav_card(x, url):
@@ -950,20 +1208,20 @@ def page_hub():
         if src == 'bath':
             x = allb.get(i); u = '/products/sanitary/'
         elif src == 'pid':
-            x = {y['id']: y for y in PID['items']}.get(i); u = '/products/pidilite/'
+            x = {y['id']: y for y in PID['items']}.get(i); u = '/products/fix-waterproof/'
         elif src == 'hw':
             x = {y['id']: y for y in HW['items']}.get(i); u = '/products/hardware/'
         else:
             x = {y['id']: y for y in PD[src]['items']}.get(i); u = f'/products/paints/{src}/'
         if x:
             favs += fav_card(x, u)
-    t = head('The Collection – Paints, Bath & Hardware | Manoj Hardware, Ujjain',
+    t = head('The Collection – Paints, Bath, Pipes, Waterproofing & Tools | Manoj Hardware, Ujjain',
              'Explore the collection at Manoj Hardware, Ujjain: Asian Paints, Shalimar and British Paints; Arygold, Aexolla and Florex bath fittings; Builder tools and everyday hardware.',
              '/products/', crumbs_ld([('Home', '/'), ('Collections', '/products/')]) + BRAND_CSS)
     t += '<body data-page="hub">\n' + header('')
     t += ('<main><section class="phero has-bg">' + ph_bg('living') + '<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Collections</div>'
           '<span class="eyebrow">Curated in Ujjain</span><h1><span class="gold">The Collection</span></h1>'
-          '<p class="lede">Paints, bath fittings, tools and Pidilite adhesives from the brands we trust – shown beautifully, explained simply.</p>' + BIGSEARCH + '</div></section>'
+          '<p class="lede">Paints, bath fittings, pipes, waterproofing and tools from the brands we trust – shown beautifully, explained simply.</p>' + BIGSEARCH + '</div></section>'
           f'<section class="sec"><div class="wrap">{collection_tiles("h2")}</div></section>'
           f'<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-h"><span class="eyebrow">Signature pieces</span><h2>Our <span class="gold">favourites</span></h2></div><div class="sgrid">{favs}</div></div></section>'
           + HELPER + '</main>\n')
@@ -988,13 +1246,13 @@ def helper_index():
     for S in BATH:
         R = dict((r[0], r[1]) for r in S['ranges'])
         for x in S['items']:
-            add(x, 'Bath & Plumbing', '/products/sanitary/', R[x['range']])
+            add(x, 'Bath & Sanitary', '/products/sanitary/', R[x['range']])
     R = dict((r[0], r[1]) for r in HW['ranges'])
     for x in HW['items']:
-        add(x, 'Hardware', '/products/hardware/', R[x['range']])
+        add(x, 'Tools & Hardware', '/products/hardware/', R[x['range']])
     R = dict((r[0], r[1]) for r in PID['ranges'])
     for x in PID['items']:
-        add(x, 'Pidilite', '/products/pidilite/', R[x['range']])
+        add(x, 'Fix & Waterproof', '/products/fix-waterproof/', R[x['range']])
     R = dict((r[0], r[1]) for r in PIPES['ranges'])
     for x in PIPES['items']:
         add(x, 'Pipes & Plumbing', '/products/pipes/', R[x['range']] + ' pipe')
@@ -1039,10 +1297,10 @@ def main():
         shutil.rmtree(pd)
     for B in PAINTS:
         page_paint_brand(B)
-    page_paints(); page_bath(); page_hardware(); page_pidilite(); page_pipes(); page_hub(); page_home(); page_404(); page_colour()
+    page_paints(); page_bath(); page_hardware(); page_pipes(); page_fix(); page_visit(); page_ideas(); page_hub(); page_home(); page_404(); page_colour()
     n_old = old_redirects()
     idx = helper_index()
-    urls = ['/', '/products/', '/products/paints/'] + [f'/products/paints/{B["key"]}/' for B in PAINTS] + ['/products/sanitary/', '/products/hardware/', '/products/pidilite/', '/products/pipes/', '/colour/']
+    urls = ['/', '/products/', '/products/paints/'] + [f'/products/paints/{B["key"]}/' for B in PAINTS] + ['/products/sanitary/', '/products/hardware/', '/products/fix-waterproof/', '/products/pipes/', '/colour/', '/ideas/', '/visit/']
     open(P('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                      ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     open(P('robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
