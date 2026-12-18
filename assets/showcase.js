@@ -1,3 +1,4 @@
+window.__rv = 1;
 // Manoj Hardware – site behaviour: menu, reveal-on-scroll, product pop-up (card first, details on click),
 // paint-house filter, section highlighting, "tell us your problem" helper, and the Google Sheet "Show = No" switch.
 // Marketing only – no commercial figures are shown anywhere.

@@ -77,3 +77,10 @@ Rebuild everything: `python3 tools/paints.py && python3 tools/sanitary.py && pyt
 - Left out on purpose: prices, MRP, rates, painter loyalty points/tokens/coupons, painter programmes, supplier contact details.
 - Google Sheet: product IDs are now the `data-id` values on the new pages (for example `royale-glitz`, `aex-ellen-range`, `b-flap-disc`); Show = No hides that card.
 - `data/products.json` (the round-2 list) is kept only to build redirects for its old URLs.
+
+## Design system (Stage 1, Dec 2026)
+- One light design for every page, built by `tools/build_pages.py` (Colour Studio included, from `tools/colour_app.html`).
+- Colours are CSS variables in `assets/lux.css`: ivory page `#FAF7F2`, white cards, navy ink `#0B1F3A`, gold `#8A6420` for text and `#B8893B` for buttons. Heroes, feature bands and the footer use the dark navy scope (`.dk`, `.hero`, `.phero`, `.ftr`…). All pairs pass WCAG AA.
+- Fonts: Cinzel and Cormorant Garamond for headings, Manrope for text, with Noto Serif Devanagari and Mukta for Hindi (use `lang="hi"` or class `hi`).
+- Logo: the shop's MHW monogram, `img/logo.webp` (light backgrounds) and `img/logo-dk.webp` (dark).
+- Scroll animations only hide content once JavaScript runs, and show everything after 2.5 s if scripts are slow.

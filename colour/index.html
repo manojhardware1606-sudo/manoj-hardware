@@ -3,116 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Colour Visualizer – Manoj Hardware, Ujjain</title>
+<title>Colour Studio – try wall colours | Manoj Hardware, Ujjain</title>
 <meta name="description" content="Try wall colours on a room or on a photo of your own home, then get the shade tinted on our Shalimar colour machine at Manoj Hardware, Ujjain.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://manoj-hardware.vercel.app/colour/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Manoj Hardware">
+<meta property="og:title" content="Colour Studio – try wall colours | Manoj Hardware, Ujjain"><meta property="og:description" content="Try wall colours on a room or on a photo of your own home, then get the shade tinted on our Shalimar colour machine at Manoj Hardware, Ujjain.">
+<meta property="og:url" content="https://manoj-hardware.vercel.app/colour/"><meta property="og:image" content="https://manoj-hardware.vercel.app/shop.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="/mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove("js")},2500)</script>
+<link rel="stylesheet" href="/assets/lux.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HardwareStore", "name": "Manoj Hardware", "url": "https://manoj-hardware.vercel.app/", "image": "https://manoj-hardware.vercel.app/shop.webp", "logo": "https://manoj-hardware.vercel.app/img/logo.webp", "telephone": "+91-9229435381", "email": "manojhardware@gmail.com", "foundingDate": "1997", "slogan": "Your trusted hardware partner", "sameAs": ["https://www.instagram.com/manojhardware1997/"], "address": {"@type": "PostalAddress", "streetAddress": "01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital", "addressLocality": "Ujjain", "addressRegion": "Madhya Pradesh", "addressCountry": "IN"}, "areaServed": "Ujjain"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://manoj-hardware.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Colour Studio", "item": "https://manoj-hardware.vercel.app/colour/"}]}</script>
 <style>
-.vz{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
-.scene{position:relative;border-radius:var(--r);overflow:hidden;background:#ddd;box-shadow:0 10px 30px rgba(20,33,61,.15)}
-.scene svg{display:block;width:100%;height:auto}
-.scene [data-part]{cursor:pointer;transition:fill .6s ease}
-.scene [data-part]:hover{filter:brightness(1.06)}
-.scene [data-part].sel{stroke:#d4a017;stroke-width:5;stroke-dasharray:14 8;animation:march 1s linear infinite}
+.cs-sec{padding-top:clamp(28px,5vw,56px)}
+.cs-panel{background:var(--s1);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(16px,3vw,28px)}
+.cs-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cs-tab{display:inline-flex;align-items:center;gap:8px;min-height:46px;border:1px solid var(--line2);background:var(--s1);color:var(--ink2);border-radius:999px;padding:0 16px;font:600 15.5px var(--sans);cursor:pointer;transition:.25s}
+.cs-tab svg{width:20px;height:20px}
+.cs-tab:hover{border-color:var(--gold);transform:translateY(-1px)}
+.cs-tab.on{background:var(--navy);color:#F7F2E8;border-color:var(--navy)}
+.cs-vz{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(18px,3vw,32px);align-items:start}
+.cs-scene{position:relative;border-radius:14px;overflow:hidden;background:#ddd;box-shadow:0 10px 30px -12px rgba(11,31,58,.3)}
+.cs-scene svg{display:block;width:100%;height:auto}
+.cs-scene [data-part]{cursor:pointer;transition:fill .6s ease}
+.cs-scene [data-part]:hover{filter:brightness(1.06)}
+.cs-scene [data-part].sel{stroke:#B8893B;stroke-width:5;stroke-dasharray:14 8;animation:march 1s linear infinite}
 @keyframes march{to{stroke-dashoffset:-44}}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15.5px;cursor:pointer}
-.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.parts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
-.part{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 10px;font:inherit;font-size:14.5px;cursor:pointer}
-.part i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.15);display:block}
-.part.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.25)}
-.fam{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.fam button{border:0;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;cursor:pointer;background:#eef1f7}
-.fam button.on{background:var(--gold);color:var(--navy);font-weight:600}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
-.s{border:0;border-radius:10px;aspect-ratio:1;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .15s}
-.s:hover{transform:scale(1.08)}
-.s span{position:absolute;left:0;right:0;bottom:-18px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-.sw{row-gap:24px}
-.pick{display:flex;gap:10px;align-items:center;margin:14px 0}
-.pick input[type=color]{width:54px;height:40px;border:0;background:none;cursor:pointer}
-.mine{background:#f3f5fa;border-radius:12px;padding:12px;margin-top:14px;font-size:15.5px}
-.mine div{display:flex;align-items:center;gap:8px;margin:4px 0}
-.mine i{width:18px;height:18px;border-radius:5px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cs-h{margin:18px 0 10px;font:600 14px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cs-vz>div:last-child .cs-h:first-child{margin-top:0}
+.cs-parts{display:flex;gap:8px;flex-wrap:wrap}
+.cs-part{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);background:var(--s1);color:var(--ink2);border-radius:10px;padding:0 12px;font:500 15.5px var(--sans);cursor:pointer}
+.cs-part i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(11,31,58,.15);display:block}
+.cs-part.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,137,59,.25);color:var(--ink)}
+.cs-fam{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.cs-fam button{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:0 13px;font:500 15px var(--sans);cursor:pointer;background:var(--s2);color:var(--ink2)}
+.cs-fam button.on{background:var(--gold-btn);color:var(--on-gold);border-color:transparent;font-weight:700}
+.cs-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;row-gap:28px}
+.cs-s{border:0;border-radius:12px;aspect-ratio:1;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(11,31,58,.1);transition:transform .15s}
+.cs-s:hover{transform:scale(1.06)}
+.cs-s span{position:absolute;left:0;right:0;bottom:-22px;font:500 14px var(--sans);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.cs-pick{display:flex;gap:10px;align-items:center;margin:26px 0 14px;font-size:16px;cursor:pointer}
+.cs-pick input[type=color]{width:54px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.cs-mine{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:16px;color:var(--ink2)}
+.cs-mine b{color:var(--ink)}
+.cs-mine div{display:flex;align-items:center;gap:8px;margin:5px 0}
+.cs-mine i{width:18px;height:18px;border-radius:5px;display:inline-block;border:1px solid rgba(11,31,58,.15);flex:none}
+.cs-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cs-acts[hidden]{display:none}
+.cs-acts .btn{--h:48px;padding:0 18px;font-size:14px}
+.cs-note{font-size:15px;color:var(--mute);margin:14px 0 0}
 #photoWrap{display:none}
-#photoWrap canvas{width:100%;display:block;border-radius:var(--r);cursor:crosshair;background:#eee}
-.drop{border:2px dashed var(--line);border-radius:var(--r);padding:30px;text-align:center;color:var(--mut);background:#fff}
-.shal{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#fff,#fff6e0);border:1.5px solid #f1d58a}
-.shal h3{margin:0 0 4px}
-.csearch{font:500 14px Manrope,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid rgba(201,164,92,.6);background:none;color:#f3d58a;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;opacity:0;transition:.3s;z-index:60;font-size:15.5px}
-.toast.on{opacity:1;transform:translateX(-50%)}
-@media (max-width:860px){.vz{grid-template-columns:1fr}}
+#photoWrap canvas{width:100%;display:block;border-radius:14px;cursor:crosshair;background:#eee}
+.cs-drop{display:grid;justify-items:center;gap:8px;border:2px dashed var(--line2);border-radius:14px;padding:36px 20px;text-align:center;color:var(--mute);background:var(--s2);cursor:pointer}
+.cs-drop svg{width:40px;height:40px;color:var(--gold)}
+.cs-drop b{color:var(--ink);font-size:17px}
+.cs-shal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:28px;padding:clamp(22px,4vw,40px);border-radius:20px;border:1px solid rgba(184,137,59,.4);background:radial-gradient(80% 100% at 100% 0%,#FBF1DD,transparent 60%),#FFFDF9}
+.cs-shal h2{font-size:clamp(24px,3vw,34px);margin-top:14px}
+.cs-shal p{margin:12px 0 0;color:var(--ink2)}
+.cs-shal .btn svg{width:16px;height:16px}
+.cs-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;opacity:0;transition:.3s;z-index:60;font-size:16px;pointer-events:none}
+.cs-toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:860px){.cs-vz,.cs-shal{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<header class="top"><div class="in">
-  <a class="logo" href="/"><img src="/mark.webp" alt="MHW logo"><span style="font-family:Cinzel,serif;letter-spacing:.14em">MANOJ HARDWARE<small>Ujjain</small></span></a>
-  <nav><a href="/">Home</a><a href="/products/paints/">Paints</a><a href="/products/sanitary/">Bath</a><a href="/products/hardware/">Hardware</a><a href="/products/pidilite/">Pidilite</a><a class="on" href="/colour/">Colour Studio</a><button type="button" class="csearch" data-search aria-label="Search products">⌕ Search</button></nav>
-  <button class="snd" id="snd">🔊 Sound</button>
+<body data-page="colour">
+<header class="hdr"><div class="wrap">
+<a class="brand" href="/" aria-label="Manoj Hardware, Ujjain – home"><img class="crest" src="/img/logo-s.webp" width="90" height="48" alt=""><span><b>MANOJ HARDWARE</b><small>Est. 1997 · Ujjain</small></span></a>
+<nav id="nav" aria-label="Main"><a href="/products/paints/">Paints</a><a href="/products/sanitary/">Bath</a><a href="/products/hardware/">Hardware</a><a href="/products/pidilite/">Pidilite</a><a href="/colour/" aria-current=page>Colour Studio</a><a href="/#visit">Visit</a></nav>
+<button class="sbtn" type="button" data-search aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
+<a class="btn call" href="tel:+919229435381" aria-label="Call the shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Call</span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
 </div></header>
-
-<div class="hero"><div class="in">
-  <h1>Colour Studio</h1>
-  <p>Pick a wall, pick a colour and see your room change. Upload a photo of your own room or house and tap a wall to paint it. Then come to the shop — we tint your shade on our Shalimar colour machine.</p>
-</div></div>
-
-<main class="wrap">
-  <div class="panel lift">
-    <div class="tabs" id="tabs">
-      <button class="tab on" data-scene="living">🛋️ Living room</button>
-      <button class="tab" data-scene="bed">🛏️ Bedroom</button>
-      <button class="tab" data-scene="ext">🏠 House outside</button>
-      <button class="tab" data-scene="photo">📷 My photo</button>
+<main>
+<section class="phero"><div class="wrap">
+<p class="crumbs"><a href="/">Home</a><span>/</span>Colour Studio</p>
+<span class="eyebrow">Try before you paint</span>
+<h1><span class="gold">Colour Studio</span></h1>
+<p class="lede">Pick a wall, pick a colour and watch the room change. Or upload a photo of your own room or house and tap a wall to paint it. Then visit us – we tint your shade on our Shalimar colour machine while you wait.</p>
+</div></section>
+<section class="sec cs-sec"><div class="wrap">
+<div class="cs-panel">
+ <div class="cs-tabs" id="tabs" role="group" aria-label="Choose a room">
+  <button class="cs-tab on" aria-pressed="true" data-scene="living"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v5H3zM5 16v2M19 16v2"/></svg>Living room</button>
+  <button class="cs-tab" aria-pressed="false" data-scene="bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 18V7M3 13h18v5M21 18v-5a3 3 0 0 0-3-3h-7v3M6 11.5a1.5 1.5 0 1 0 0-.01"/></svg>Bedroom</button>
+  <button class="cs-tab" aria-pressed="false" data-scene="ext"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>House outside</button>
+  <button class="cs-tab" aria-pressed="false" data-scene="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l2-2h6l2 2h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>My photo</button>
+ </div>
+ <div class="cs-vz">
+  <div>
+   <div class="cs-scene" id="scene"></div>
+   <div id="photoWrap">
+    <label class="cs-drop" id="drop" for="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l2-2h6l2 2h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg><b>Tap to upload a photo of your room or house</b><small>Then tap any wall to paint it. Your photo stays on your phone – it is not uploaded anywhere.</small></label>
+    <input type="file" id="file" accept="image/*" hidden>
+    <canvas id="cv"></canvas>
+    <div class="cs-acts" id="photoActs" hidden>
+     <button class="btn" type="button" id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button class="btn" type="button" id="reset">Reset photo</button>
+     <label class="btn" for="file">Change photo</label>
     </div>
-    <div class="vz">
-      <div>
-        <div class="scene" id="scene"></div>
-        <div id="photoWrap">
-          <label class="drop" id="drop" for="file">📷 Tap to upload a photo of your room or house<br><small>Then tap any wall to paint it. Your photo stays on your phone — it is not uploaded anywhere.</small></label>
-          <input type="file" id="file" accept="image/*" hidden>
-          <canvas id="cv"></canvas>
-          <div class="acts" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-            <button class="btn ghost" id="undo">↶ Undo</button><button class="btn ghost" id="reset">Reset photo</button>
-            <label class="btn ghost" for="file">Change photo</label>
-          </div>
-        </div>
-        <div class="parts" id="parts"></div>
-      </div>
-      <div>
-        <b>Choose a colour</b>
-        <div class="fam" id="fam"></div>
-        <div class="sw" id="sw"></div>
-        <div class="pick"><input type="color" id="custom" value="#f2c94c"><span>Or pick any colour</span></div>
-        <div class="mine" id="mine"></div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-          <a class="btn wa" id="wa" target="_blank" rel="noopener">💬 Send my colours on WhatsApp</a>
-          <button class="btn ghost" id="save">⬇ Save picture</button>
-        </div>
-        <p style="font-size:13.5px;color:var(--mut)">Screen colours look different from real paint. Check the shade card at the shop before buying.</p>
-      </div>
-    </div>
+   </div>
+   <p class="cs-h">Tap a surface to choose it</p>
+   <div class="cs-parts" id="parts"></div>
   </div>
-
-  <section class="panel shal">
-    <div style="flex:1;min-width:240px"><h3>Shalimar shades, tinted in our shop</h3>
-    <p style="margin:0;color:var(--mut)">Choose from Shalimar's 1,200+ shades on their shade card or colour combinations, tell us the shade name, and we will tint it on our Shalimar colour machine while you wait.</p></div>
-    <a class="btn gold" href="https://www.shalimarpaints.com/shades" target="_blank" rel="noopener">Shalimar shade card ↗</a>
-    <a class="btn navy" href="https://www.shalimarpaints.com/color-combinations" target="_blank" rel="noopener">Colour combinations ↗</a>
-  </section>
+  <div>
+   <p class="cs-h">Choose a colour</p>
+   <div class="cs-fam" id="fam"></div>
+   <div class="cs-sw" id="sw"></div>
+   <label class="cs-pick"><input type="color" id="custom" value="#f2c94c"><span>Or pick any colour</span></label>
+   <div class="cs-mine" id="mine"></div>
+   <div class="cs-acts">
+    <a class="btn wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.2 9.9 10 5.2 16 5.2s10.8 4.7 10.8 10.6S22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2.7 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg> Send my colours</a>
+    <button class="btn" type="button" id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save picture</button>
+   </div>
+   <p class="cs-note">Screen colours look different from real paint. Check the shade card at the shop before buying.</p>
+  </div>
+ </div>
+</div>
+<div class="cs-shal">
+ <div><span class="eyebrow">In the shop</span><h2>Shalimar shades, <span class="gold">tinted while you wait</span></h2>
+ <p>Choose from Shalimar’s 1,200+ shades on their shade card or colour combinations, tell us the shade name, and we tint it on our Shalimar colour machine.</p></div>
+ <div class="row-btns"><a class="btn solid" href="https://www.shalimarpaints.com/shades" target="_blank" rel="noopener">Shalimar shade card <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+ <a class="btn navy" href="https://www.shalimarpaints.com/color-combinations" target="_blank" rel="noopener">Colour combinations <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+ <a class="btn" href="/products/paints/shalimar/">See Shalimar paints</a></div>
+</div>
+</div></section>
 </main>
-<div class="toast" id="toast"></div>
-<footer><div class="in">
-  <div><b style="color:#fff">Manoj Hardware</b><br>01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital, Ujjain</div>
-  <div>📞 <a href="tel:+919229435381">+91 92294 35381</a> · <a href="https://wa.me/919229435381">WhatsApp</a></div>
+<div class="cs-toast" id="toast" role="status"></div>
+<footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="/" aria-label="Manoj Hardware – home"><img class="crest" src="/img/logo-dk-s.webp" width="90" height="48" alt=""><span><b>MANOJ HARDWARE</b><small>Est. 1997 · Ujjain</small></span></a>
+<p class="ftag">Your trusted hardware partner</p>
+<p style="margin:10px 0 0;max-width:24em">Paints, bath fittings, pipes, waterproofing and tools from India’s most trusted brands – with honest advice at the counter and shades tinted while you wait.</p></div>
+<div><h2 class="fh">Shop</h2><ul><li><a href="/products/paints/">Paints</a></li><li><a href="/products/sanitary/">Bath &amp; Sanitary</a></li><li><a href="/products/hardware/">Tools &amp; Hardware</a></li><li><a href="/products/pidilite/">Adhesives &amp; Waterproofing</a></li><li><a href="/colour/">Colour Studio</a></li><li><a href="/products/#help">Tell us your problem</a></li></ul></div>
+<div><h2 class="fh">Visit</h2><ul><li>01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital, Ujjain (MP)</li><li><a href="https://share.google/f7k8A4r72cHaI5VLV" target="_blank" rel="noopener">Get directions</a></li><li>Shalimar tinting machine in the shop</li></ul></div>
+<div><h2 class="fh">Contact</h2><ul><li><a href="tel:+919229435381">+91 92294 35381</a></li><li><a href="https://wa.me/919229435381" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:manojhardware@gmail.com">manojhardware@gmail.com</a></li><li><a href="https://www.instagram.com/manojhardware1997/" target="_blank" rel="noopener">Instagram @manojhardware1997</a></li></ul></div>
+</div>
+<div class="base"><span>© Manoj Hardware, Ujjain · Since 1997</span><span>Brand names and logos belong to their respective owners.</span></div>
 </div></footer>
-
+<a class="fab" href="https://wa.me/919229435381?text=Hi%20Manoj%20Hardware%2C%20" target="_blank" rel="noopener" aria-label="WhatsApp: chat with Manoj Hardware"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.2 9.9 10 5.2 16 5.2s10.8 4.7 10.8 10.6S22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2.7 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg><span>WhatsApp</span></a>
 <script type="module" src="/assets/search.js"></script><script type="module" src="/assets/list.js"></script>
+<script type="module" src="/assets/showcase.js"></script>
 <script type="module">
-import * as S from '/assets/sound.js';
-S.bindToggle(document.getElementById('snd'));
 const $ = s => document.querySelector(s);
 const WA = '919229435381';
 
@@ -204,13 +238,13 @@ function drawScene() {
   if (!part || !sc.parts[part]) part = Object.keys(sc.parts)[0];
   $('#scene').querySelectorAll('[data-part]').forEach(el => {
     el.setAttribute('fill', state[scene][el.dataset.part]);
-    el.addEventListener('click', () => { part = el.dataset.part; S.click(); paint(color); });
+    el.addEventListener('click', () => { part = el.dataset.part; paint(color); });
   });
   const pw = $('#parts'); pw.innerHTML = '';
   for (const k in sc.parts) {
-    const b = document.createElement('button'); b.className = 'part' + (k === part ? ' on' : '');
+    const b = document.createElement('button'); b.className = 'cs-part' + (k === part ? ' on' : '');
     b.innerHTML = `<i style="background:${state[scene][k]}"></i>${sc.parts[k]}`;
-    b.onclick = () => { part = k; S.click(); drawScene(); };
+    b.onclick = () => { part = k; drawScene(); };
     pw.append(b);
   }
   $('#scene').querySelectorAll(`[data-part="${part}"]`).forEach(e => e.classList.add('sel'));
@@ -219,7 +253,7 @@ function drawScene() {
 function paint(c) {
   color = c;
   if (scene === 'photo') { toast('Now tap a wall in your photo'); return; }
-  state[scene][part] = c; S.pop(); drawScene();
+  state[scene][part] = c; drawScene();
 }
 function paintMine() {
   const m = $('#mine');
@@ -233,12 +267,12 @@ function paintMine() {
 let fam = Object.keys(FAM)[0];
 function drawFam() {
   const f = $('#fam'); f.innerHTML = '';
-  for (const k in FAM) { const b = document.createElement('button'); b.textContent = k; b.className = k === fam ? 'on' : ''; b.onclick = () => { fam = k; S.click(); drawFam(); }; f.append(b); }
+  for (const k in FAM) { const b = document.createElement('button'); b.textContent = k; b.className = k === fam ? 'on' : ''; b.onclick = () => { fam = k; drawFam(); }; f.append(b); }
   const sw = $('#sw'); sw.innerHTML = '';
-  FAM[fam].forEach(([n, h], i) => { const b = document.createElement('button'); b.className = 's'; b.style.background = h; b.title = n; b.innerHTML = `<span>${n}</span>`; b.style.animation = `up .35s ${i * 40}ms both`; b.onclick = () => paint(h); sw.append(b); });
+  FAM[fam].forEach(([n, h], i) => { const b = document.createElement('button'); b.className = 'cs-s'; b.style.background = h; b.title = n; b.innerHTML = `<span>${n}</span>`; b.style.animation = `up .35s ${i * 40}ms both`; b.onclick = () => paint(h); sw.append(b); });
 }
 $('#custom').addEventListener('input', e => paint(e.target.value));
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.classList.remove('on')); t.classList.add('on'); scene = t.dataset.scene; part = null; S.whoosh(); drawScene(); });
+document.querySelectorAll('.cs-tab').forEach(t => t.onclick = () => { document.querySelectorAll('.cs-tab').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed','false'); }); t.classList.add('on'); t.setAttribute('aria-pressed','true'); scene = t.dataset.scene; part = null; drawScene(); });
 
 // --- photo mode: flood-fill the tapped wall, keeping light and shadow
 const cv = $('#cv'), g = cv.getContext('2d', { willReadFrequently: true });
@@ -250,7 +284,7 @@ $('#file').addEventListener('change', e => {
     cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
     g.drawImage(im, 0, 0, cv.width, cv.height);
     orig = g.getImageData(0, 0, cv.width, cv.height); hist = [];
-    $('#drop').style.display = 'none'; toast('Pick a colour, then tap a wall'); S.chime();
+    $('#drop').style.display = 'none'; $('#photoActs').hidden = false; toast('Pick a colour, then tap a wall');
   };
   im.src = URL.createObjectURL(f);
 });
@@ -276,14 +310,13 @@ cv.addEventListener('click', e => {
       if (near(i, n * 4) && seedOk(n * 4)) { seen[n] = 1; st.push(n); }
     }
   }
-  g.putImageData(cur, 0, 0); S.pop(); paintMine();
+  g.putImageData(cur, 0, 0); paintMine();
 });
-$('#undo').onclick = () => { if (hist.length) { g.putImageData(hist.pop(), 0, 0); S.click(); } };
-$('#reset').onclick = () => { if (orig) { g.putImageData(orig, 0, 0); hist = []; S.click(); } };
+$('#undo').onclick = () => { if (hist.length) { g.putImageData(hist.pop(), 0, 0); } };
+$('#reset').onclick = () => { if (orig) { g.putImageData(orig, 0, 0); hist = []; } };
 
 // save picture
 $('#save').onclick = async () => {
-  S.chime();
   let url;
   if (scene === 'photo') { if (!orig) return toast('Upload a photo first'); url = cv.toDataURL('image/jpeg', .9); }
   else {

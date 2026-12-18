@@ -1,3 +1,4 @@
+window.__rv = 1;
 // Brand showcase engine – used by every product page: paint brands (Asian Paints, Shalimar, British Paints),
 // the Paints landing page, Bath & Plumbing (Arygold, Aexolla, Florex) and Hardware (Builder + hardware store).
 // Finder, warranty chart, paint calculator, compare, product pop-up with photo gallery, Google Sheet "Show = No" switch.
@@ -66,7 +67,7 @@ const dlg = $('#dlg'), body = $('#dlgbody');
 let openId = null, lastFocus = null;
 function ring(years) {
   const r = 28, C = 2 * Math.PI * r, k = Math.min(1, years / MAXW);
-  return `<svg class="ring" viewBox="0 0 66 66" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8893a"/><stop offset=".5" stop-color="#f3d58a"/><stop offset="1" stop-color="#a87a2e"/></linearGradient></defs><circle class="bg" cx="33" cy="33" r="${r}"/><circle class="fg" cx="33" cy="33" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - k)}"/><text x="33" y="39" text-anchor="middle">${years}</text></svg>`;
+  return `<svg class="ring" viewBox="0 0 66 66" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A7230"/><stop offset=".5" stop-color="#D1A55A"/><stop offset="1" stop-color="#a87a2e"/></linearGradient></defs><circle class="bg" cx="33" cy="33" r="${r}"/><circle class="fg" cx="33" cy="33" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - k)}"/><text x="33" y="39" text-anchor="middle">${years}</text></svg>`;
 }
 function detailHTML(x) {
   const paint = !!(x.cov || x.warranty || x.tierName);

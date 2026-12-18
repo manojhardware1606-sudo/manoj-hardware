@@ -16,14 +16,19 @@ TEL = '+919229435381'
 ADDR = '01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital, Ujjain'
 MAPS = 'https://share.google/f7k8A4r72cHaI5VLV'
 INSTA = 'https://www.instagram.com/manojhardware1997/'
+EMAIL = 'manojhardware@gmail.com'
 CATS = ['paints', 'sanitary', 'hardware']
 e = lambda s: html.escape(str(s or ''), quote=True)
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">')
+# reveal-on-scroll safety: content is only hidden once JS is running, and shown anyway if scripts are slow
+RVJS = '<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove("js")},2500)</script>'
 WA_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wa_icon_path.txt')).read().strip()
 ICON_WA = f'<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="{WA_PATH}"/></svg>'
 ICON_TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>'
+LOGO = '<img class="crest" src="/img/logo-s.webp" width="90" height="48" alt="">'
+LOGO_DK = '<img class="crest" src="/img/logo-dk-s.webp" width="90" height="48" alt="">'
 CREST = ('<svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8893a"/><stop offset=".45" stop-color="#f3d58a"/><stop offset="1" stop-color="#a87a2e"/></linearGradient></defs>'
          '<circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#cg)" stroke-width="1.2"/><circle cx="24" cy="24" r="19" fill="none" stroke="url(#cg)" stroke-width=".6" opacity=".6"/>'
          '<text x="24" y="29.5" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="15" font-weight="600" fill="url(#cg)" letter-spacing="1">MH</text></svg>')
@@ -44,7 +49,7 @@ def howto(what='product'):
 
 
 DIALOG = ('<div class="dlg" id="dlg" aria-hidden="true"><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-label="Product details">'
-          '<button class="x" data-close aria-label="Close">×</button><div class="grip"></div><div id="dlgbody"></div></div></div>\n')
+          '<div class="dlg-bar"><div class="grip"></div><button class="x" data-close aria-label="Close">×</button></div><div id="dlgbody"></div></div></div>\n')
 
 
 def head(title, desc, path, extra='', og_img='/shop.webp'):
@@ -60,9 +65,10 @@ def head(title, desc, path, extra='', og_img='/shop.webp'):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{e(og_img if og_img.startswith('http') else SITE + og_img)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#001a38">
+<meta name="theme-color" content="#FAF7F2">
 <link rel="icon" href="/mark.webp">
 {FONTS}
+{RVJS}
 <link rel="stylesheet" href="/assets/lux.css">
 {extra}</head>
 '''
@@ -73,7 +79,7 @@ def header(active=''):
            ('/products/pidilite/', 'Pidilite', 'pidilite'), ('/colour/', 'Colour Studio', 'colour'), ('/#visit', 'Visit', 'visit')]
     links = ''.join(f'<a href="{h}"{" aria-current=page" if k == active else ""}>{t}</a>' for h, t, k in nav)
     return f'''<header class="hdr"><div class="wrap">
-<a class="brand" href="/">{CREST}<span><b>MANOJ HARDWARE</b><small>Ujjain</small></span></a>
+<a class="brand" href="/" aria-label="Manoj Hardware, Ujjain – home">{LOGO}<span><b>MANOJ HARDWARE</b><small>Est. 1997 · Ujjain</small></span></a>
 <nav id="nav" aria-label="Main">{links}</nav>
 <button class="sbtn" type="button" data-search aria-label="Search products">{ICON_SEARCH}<span>Search</span><kbd>/</kbd></button>
 <a class="btn call" href="tel:{TEL}" aria-label="Call the shop">{ICON_TEL}<span>Call</span></a>
@@ -85,13 +91,14 @@ def header(active=''):
 def footer():
     return f'''<footer class="ftr"><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="/">{CREST}<span><b>MANOJ HARDWARE</b><small>Ujjain</small></span></a>
-<p style="margin:22px 0 0;max-width:22em">Fine paints, bath fittings and hardware from India’s most trusted brands – with honest advice at the counter.</p></div>
-<div><h2 class="fh">Collections</h2><ul><li><a href="/products/paints/">The Paint Atelier</a></li><li><a href="/products/sanitary/">The Bath Collection</a></li><li><a href="/products/hardware/">The Builder’s Edit</a></li><li><a href="/products/pidilite/">Pidilite Adhesives &amp; Waterproofing</a></li><li><a href="/products/paints/asian-paints/">Asian Paints</a></li><li><a href="/products/paints/shalimar/">Shalimar Paints</a></li><li><a href="/products/paints/british-paints/">British Paints</a></li><li><a href="/colour/">Colour Studio</a></li></ul></div>
-<div><h2 class="fh">Visit</h2><ul><li>{e(ADDR)}</li><li><a href="{MAPS}" target="_blank" rel="noopener">Get directions</a></li></ul></div>
-<div><h2 class="fh">Contact</h2><ul><li><a href="tel:{TEL}">+91 92294 35381</a></li><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">Instagram @manojhardware1997</a></li></ul></div>
+<div><a class="brand" href="/" aria-label="Manoj Hardware – home">{LOGO_DK}<span><b>MANOJ HARDWARE</b><small>Est. 1997 · Ujjain</small></span></a>
+<p class="ftag">Your trusted hardware partner</p>
+<p style="margin:10px 0 0;max-width:24em">Paints, bath fittings, pipes, waterproofing and tools from India’s most trusted brands – with honest advice at the counter and shades tinted while you wait.</p></div>
+<div><h2 class="fh">Shop</h2><ul><li><a href="/products/paints/">Paints</a></li><li><a href="/products/sanitary/">Bath &amp; Sanitary</a></li><li><a href="/products/hardware/">Tools &amp; Hardware</a></li><li><a href="/products/pidilite/">Adhesives &amp; Waterproofing</a></li><li><a href="/colour/">Colour Studio</a></li><li><a href="/products/#help">Tell us your problem</a></li></ul></div>
+<div><h2 class="fh">Visit</h2><ul><li>{e(ADDR)} (MP)</li><li><a href="{MAPS}" target="_blank" rel="noopener">Get directions</a></li><li>Shalimar tinting machine in the shop</li></ul></div>
+<div><h2 class="fh">Contact</h2><ul><li><a href="tel:{TEL}">+91 92294 35381</a></li><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">Instagram @manojhardware1997</a></li></ul></div>
 </div>
-<div class="base"><span>© Manoj Hardware, Ujjain</span><span>Brand names belong to their respective owners.</span></div>
+<div class="base"><span>© Manoj Hardware, Ujjain · Since 1997</span><span>Brand names and logos belong to their respective owners.</span></div>
 </div></footer>
 <a class="fab" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, ')}" target="_blank" rel="noopener" aria-label="WhatsApp: chat with Manoj Hardware">{ICON_WA}<span>WhatsApp</span></a>
 ''' + SEARCH_JS
@@ -105,7 +112,8 @@ def ld(obj):
 
 
 STORE = {"@context": "https://schema.org", "@type": "HardwareStore", "name": "Manoj Hardware", "url": SITE + "/", "image": SITE + "/shop.webp",
-         "logo": SITE + "/mark.webp", "telephone": "+91-9229435381",
+         "logo": SITE + "/img/logo.webp", "telephone": "+91-9229435381", "email": "manojhardware@gmail.com", "foundingDate": "1997",
+         "slogan": "Your trusted hardware partner", "sameAs": ["https://www.instagram.com/manojhardware1997/"],
          "address": {"@type": "PostalAddress", "streetAddress": "01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital", "addressLocality": "Ujjain",
                      "addressRegion": "Madhya Pradesh", "addressCountry": "IN"}, "areaServed": "Ujjain"}
 
@@ -151,13 +159,13 @@ HELPER = '''<section class="sec helper" id="help"><div class="wrap">
 
 HOME_CSS = '''<style>
 .hero{position:relative;min-height:calc(100svh - 77px);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 40%,rgba(201,164,92,.18),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(201,164,92,.08),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 40%,var(--line),transparent 70%),radial-gradient(40% 50% at 10% 90%,rgba(201,164,92,.08),transparent 70%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,6vw,90px);align-items:center;padding-top:clamp(50px,8vw,90px);padding-bottom:clamp(60px,8vw,100px)}
 .hero h1{font-size:clamp(40px,7vw,96px);line-height:1.02;margin-top:26px;letter-spacing:.02em}
-.hero h1 em{font-family:var(--display);font-style:italic;font-weight:500;letter-spacing:0;display:block;font-size:.66em;margin-top:.14em;color:#efe6d0}
+.hero h1 em{font-family:var(--display);font-style:italic;font-weight:500;letter-spacing:0;display:block;font-size:.66em;margin-top:.14em;color:var(--ink)}
 .hero .row-btns{margin-top:40px}
 .hero .meta{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:44px;font-size:16.5px;color:var(--mute)}
-.hero .meta b{display:block;font:500 13px/1 var(--sans);letter-spacing:.19em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.hero .meta b{display:block;font:600 14px/1 var(--sans);letter-spacing:.19em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
 .arch{position:relative;justify-self:center;width:min(100%,440px)}
 .arch .frame{position:relative;aspect-ratio:3/4;border-radius:999px 999px 0 0;border:1px solid var(--gold);background:#001d40}
 .arch .frame>div{position:absolute;inset:12px;border-radius:999px 999px 0 0;overflow:hidden}
@@ -169,15 +177,15 @@ HOME_CSS = '''<style>
 .arch .badge span{font-size:15.5px;color:var(--mute)}
 @media(max-width:900px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr}.arch{width:min(80%,360px)}.arch .badge{left:-12px}}
 .mq{border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;background:#001d40}
-.mq .track{display:flex;align-items:center;gap:36px;width:max-content;animation:mq 50s linear infinite;font:500 clamp(15px,1.8vw,19px)/1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:#d8cfb9}
+.mq .track{display:flex;align-items:center;gap:36px;width:max-content;animation:mq 50s linear infinite;font:500 clamp(15px,1.8vw,19px)/1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
 .mq span{white-space:nowrap}
 .mq i{width:6px;height:6px;transform:rotate(45deg);background:var(--gold);flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
-.story .quote{font:italic 500 clamp(28px,3.6vw,44px)/1.25 var(--display);color:#efe6d0}
+.story .quote{font:italic 500 clamp(28px,3.6vw,44px)/1.25 var(--display);color:var(--ink)}
 .story .quote::before{content:"“";display:block;font-size:2.4em;line-height:.6;color:var(--gold)}
 .pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px}
-.pillars h3{font:500 24px/1.3 var(--display);letter-spacing:0;margin:10px 0 8px;color:#f3eee2}
+.pillars h3{font:500 24px/1.3 var(--display);letter-spacing:0;margin:10px 0 8px;color:var(--ink)}
 .pillars p{margin:0;color:var(--mute);font-size:17.5px}
 .pillars span{font:600 14.5px/1 var(--serif);color:var(--gold);letter-spacing:.19em}
 @media(max-width:900px){.story{grid-template-columns:1fr}}
@@ -186,17 +194,17 @@ HOME_CSS = '''<style>
 .gallery figure{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line)}
 .gallery img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
 .gallery figure:hover img{transform:scale(1.06);filter:none}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:500 13px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#e9dfc8}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:500 14px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#F7F2E8}
 @media(max-width:900px){.gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,62%);overflow-x:auto;scroll-snap-type:x mandatory}.gallery figure{scroll-snap-align:start}}
 .bwall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .bwall>div{border:1px solid var(--line);padding:30px}
-.bwall h3{font:500 13.5px/1 var(--sans);letter-spacing:.19em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
-.bwall ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font:500 22px/1.2 var(--display);color:#f0e8d6}
+.bwall h3{font:600 14px/1 var(--sans);letter-spacing:.19em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.bwall ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font:500 22px/1.2 var(--display);color:var(--ink)}
 @media(max-width:900px){.bwall{grid-template-columns:1fr}}
 .enq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,80px);align-items:start}
 @media(max-width:900px){.enq{grid-template-columns:1fr}}
 form{display:grid;gap:18px;border:1px solid var(--line);padding:clamp(22px,4vw,40px);background:var(--s1)}
-form label{display:grid;gap:8px;font:500 13.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+form label{display:grid;gap:8px;font:600 14px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
 form input,form select,form textarea{font:400 18px/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line2);padding:14px 16px;min-height:52px;width:100%;border-radius:var(--r);letter-spacing:0;text-transform:none}
 form textarea{min-height:110px;resize:vertical}
 form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -205,7 +213,7 @@ form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .acts{display:none;flex-wrap:wrap;gap:12px}.acts.on{display:flex}
 .nt{font-size:15.5px;color:var(--mute);min-height:1em}
 .visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,80px);align-items:center}
-.visit address{font:italic 500 clamp(26px,3.2vw,38px)/1.35 var(--display);color:#f0e8d6;margin:24px 0 0}
+.visit address{font:italic 500 clamp(26px,3.2vw,38px)/1.35 var(--display);color:var(--ink);margin:24px 0 0}
 .visit .ph{font:600 clamp(20px,2.4vw,26px)/1 var(--serif);letter-spacing:.1em;margin:26px 0 34px}
 .seal{justify-self:center;width:min(100%,340px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;position:relative}
 .seal::before{content:"";position:absolute;inset:18px;border:1px solid var(--gold);border-radius:50%}
@@ -301,7 +309,7 @@ def page_home():
 <address>01, Desai Nagar,<br>Near Shreeji Hospital,<br>Opp. Bima Hospital, Ujjain</address>
 <p class="ph"><span class="gold">+91 92294 35381</span></p>
 <div class="row-btns"><a class="btn solid" href="{MAPS}" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn" href="tel:{TEL}">{ICON_TEL}Call now</a><a class="btn" href="{INSTA}" target="_blank" rel="noopener">Instagram</a></div></div>
-<div class="seal" aria-hidden="true">{CREST.replace('class="crest" ', '').replace('id="cg"', 'id="cg2"').replace('url(#cg)', 'url(#cg2)')}</div>
+<div class="seal" aria-hidden="true"><img src="/img/logo.webp" width="450" height="243" alt="" loading="lazy"></div>
 </div></section>
 </main>
 <script>
@@ -807,13 +815,24 @@ def old_redirects():
     return len(old)
 
 
+def page_colour():
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'colour_app.html')).read()
+    css, rest = src.split('<!--APP-->\n'); app, js = rest.split('<!--JS-->\n')
+    app = app.replace('WHATSAPP_ICON', ICON_WA)
+    t = head('Colour Studio – try wall colours | Manoj Hardware, Ujjain',
+             'Try wall colours on a room or on a photo of your own home, then get the shade tinted on our Shalimar colour machine at Manoj Hardware, Ujjain.',
+             '/colour/', ld(STORE) + crumbs_ld([('Home', '/'), ('Colour Studio', '/colour/')]) + css)
+    t += '<body data-page="colour">\n' + header('colour') + app + footer() + SCRIPT + js + '</body>\n</html>\n'
+    write('colour/index.html', t)
+
+
 def main():
     pd = P('products')
     if os.path.isdir(pd):
         shutil.rmtree(pd)
     for B in PAINTS:
         page_paint_brand(B)
-    page_paints(); page_bath(); page_hardware(); page_pidilite(); page_hub(); page_home(); page_404()
+    page_paints(); page_bath(); page_hardware(); page_pidilite(); page_hub(); page_home(); page_404(); page_colour()
     n_old = old_redirects()
     idx = helper_index()
     urls = ['/', '/products/', '/products/paints/'] + [f'/products/paints/{B["key"]}/' for B in PAINTS] + ['/products/sanitary/', '/products/hardware/', '/products/pidilite/', '/colour/']
