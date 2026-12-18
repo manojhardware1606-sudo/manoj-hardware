@@ -656,7 +656,7 @@ def page_paints():
 
 
 # ------------------------------------------------------------------ bath & plumbing
-BATH = json.load(open(P('data/sanitary.json')))
+BATH = [S for S in json.load(open(P('data/sanitary.json'))) if S['key'] != 'florex']   # Florex: text mention only (catalogue photos not clear enough)
 for S in BATH:
     for x in S['items']:
         x['page'] = '/products/sanitary/'
@@ -669,7 +669,7 @@ for x in PID['items']:
 NOTE_PID = 'Product names, descriptions and pack photos are from Pidilite’s official website (pidilite.com). Uses are general guidance – ask us for the right product and pack size for your job.'
 BATH_TILE = {'arygold': ['ary-liva-o-h-shower', 'ary-royal-health-faucet', 'ary-square-vertical-jali'],
              'aexolla': ['aex-designer-wash-basin-with-pedestal', 'aex-ellen-range', 'aex-one-piece-closet'],
-             'florex': ['flx-ptmt-diamond-collection', 'flx-showers', 'flx-cpvc-pipes-fittings']}
+}
 
 
 def tile_imgs(items, ids):
@@ -696,18 +696,21 @@ def page_bath():
                  f'<nav class="subtabs" aria-label="{e(S["brand"])} sections">{sub}</nav>{shelves}</div></section>')
     data = dict(ranges=ranges, items=items, notes={S['brand']: NOTE_BATH for S in BATH})
     path = '/products/sanitary/'
-    t = head('The Bath Collection – Arygold, Aexolla & Florex | Manoj Hardware, Ujjain',
-             'Bath fittings, sanitaryware and pipes at Manoj Hardware, Ujjain: Arygold showers, health faucets and jalis; Aexolla taps, basins and closets; Florex pipes and PTMT taps. Tap any product to see where it is used.',
+    t = head('The Bath Collection – Arygold & Aexolla, plus Florex | Manoj Hardware, Ujjain',
+             'Bath fittings, sanitaryware and pipes at Manoj Hardware, Ujjain: Arygold showers, health faucets and jalis; Aexolla taps, basins and closets; we also deal in Florex. Tap any product to see where it is used.',
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Bath & Sanitary', path)]))
     t += '<body data-page="bath">\n' + header('sanitary')
     t += f'''<main>
 <section class="phero has-bg">{ph_bg("bathroom")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Bath &amp; Sanitary</div>
 <span class="eyebrow">Collection II</span><h1><span class="gold">The Bath Collection</span></h1>
-<p class="lede">Showers, taps, basins, closets, jalis and pipes from Arygold, Aexolla and Florex. Tap any picture to see every design, where it is used – and enquire in one tap.</p>
+<p class="lede">Showers, taps, basins, closets and jalis from Arygold and Aexolla – and we also deal in Florex. Tap any picture to see every design, where it is used – and enquire in one tap.</p>
 {howto('design')}</div></section>
-<nav class="tabs" aria-label="Brands"><div class="wrap">{"".join(f'<a href="#{S["key"]}">{e(S["brand"])}</a>' for S in BATH)}</div></nav>
+<nav class="tabs" aria-label="Brands"><div class="wrap">{"".join(f'<a href="#{S["key"]}">{e(S["brand"])}</a>' for S in BATH)}<a href="#florex">Florex</a></div></nav>
 <section class="sec"><div class="wrap"><div class="btiles">{tiles}</div></div></section>
 {segs}
+<section class="sec" id="florex" style="padding-top:0"><div class="wrap"><div class="flxband rv"><div><span class="eyebrow">We also deal with</span><h2><span class="gold">Florex</span></h2>
+<p>One of the best companies in this industry – PTMT taps and showers, flushing cisterns, bathroom accessories, and CPVC, uPVC, SWR and agriculture pipes and fittings. Ask us for the Florex range and we’ll share the designs.</p></div>
+<div class="row-btns"><a class="btn solid wa" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, please share the Florex range (taps, showers, pipes and fittings).')}" target="_blank" rel="noopener">{ICON_WA}Ask about Florex</a><a class="btn" href="/products/pipes/">Pipes &amp; Plumbing</a></div></div></div></section>
 <section class="sec" style="text-align:center"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Can’t see it?</span><h2>We stock <span class="gold">much more</span></h2>
 <p class="lede">These are the designs we show online. Send us a photo of what you need – we’ll find the matching model, size and finish.</p></div>
 <div class="row-btns rv" style="justify-content:center"><a class="btn solid" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, I am looking for a bath fitting. Please share details.')}" target="_blank" rel="noopener">{ICON_WA}Send a photo</a><a class="btn" href="tel:{TEL}">Call the shop</a></div>
@@ -785,7 +788,7 @@ PIPE_JOBS = [
      ['Share the bore depth, pump make and pump size – column pipes are chosen to match.', 'Screen (slotted) casing lets water in while keeping soil out.', 'Ask us about the right column-pipe grade before buying.'],
      ['pp-bore'], ['ast-borewell', 'fin-column', 'ast-casewell', 'fin-casing']),
     ('farm', 'Farm &amp; garden', 'Irrigation &amp; field lines', 'For pump-to-field lines and irrigation, use <b>agriculture pressure pipes</b> with their fittings.',
-     ['Tell us the pump size and the length of the line.', 'Garden pipes for watering plants are in our Florex range.'],
+     ['Tell us the pump size and the length of the line.', 'Ask us for garden pipes too.'],
      ['pp-agri'], ['ast-aquasafe', 'fin-agri']),
     ('tank', 'Water tank', 'Roof-top storage', 'For roof-top storage, choose a <b>multi-layer</b> water tank. Astral’s Cleo has 4 layers with an Anti-Viral Copper Shield, Vito has 3 layers and Sylo has 2.',
      ['Tell us how many people live in the house – we will suggest the right capacity.', 'Add a ball valve and a float valve for the inlet.'],
@@ -795,16 +798,10 @@ PIPE_JOBS = [
 PIPES = json.load(open(P('data/pipes.json')))
 for x in PIPES['items']:
     x['page'] = '/products/pipes/'
-FLX_PIPE = {'flx-cpvc-pipes-fittings': 'pp-hot', 'flx-upvc-pipes-fittings': 'pp-cold', 'flx-swr-pipes-fittings': 'pp-drain',
-            'flx-agriculture-pipes-fittings': 'pp-agri', 'flx-garden-pipes': 'pp-agri', 'flx-brass-fittings': 'pp-join', 'flx-solvent-cement': 'pp-join'}
 
 
 def pipe_items():
-    flx = {x['id']: x for S in BATH if S['key'] == 'florex' for x in S['items']}
     xs = list(PIPES['items'])
-    for i, r in FLX_PIPE.items():
-        if i in flx:
-            xs.append(dict(flx[i], range=r, page='/products/pipes/'))
     order = [r[0] for r in PIPES['ranges']]
     return sorted(xs, key=lambda x: (order.index(x['range']), {'Astral': 0, 'Finolex': 1}.get(x['brand'], 2)))
 
@@ -833,7 +830,7 @@ def page_pipes():
     fits = ''.join(f'<button class="opt" type="button" aria-pressed="false">{s}</button>' for s in ['Elbows', 'Tees', 'Sockets / couplers', 'Reducers', 'End caps', 'Threaded adaptors', 'Ball valves', 'Solvent cement', 'Clamps'])
     brands = ''.join(f'<button class="opt" type="button" aria-pressed="{str(b == "Any").lower()}">{b}</button>' for b in ['Any', 'Astral', 'Finolex', 'Florex', 'Infra.Market'])
     dl = ''.join(f'<button class="opt" type="button" aria-pressed="false">{b}</button>' for b in ['I will pick up', 'Deliver to my site'])
-    data = dict(ranges=ranges, items=items, notes={'Astral': PIPES['notes']['Astral'], 'Finolex': PIPES['notes']['Finolex'], 'Florex': NOTE_BATH})
+    data = dict(ranges=ranges, items=items, notes={'Astral': PIPES['notes']['Astral'], 'Finolex': PIPES['notes']['Finolex']})
     path = '/products/pipes/'
     t = head('Pipes & Plumbing – Astral, Finolex, Florex | Manoj Hardware, Ujjain',
              'Pipes and plumbing at Manoj Hardware, Ujjain: Astral and Finolex CPVC, uPVC, SWR drainage, borewell column and casing pipes, water tanks, valves and solvent cement, plus Florex and Infra.Market. Find the right pipe for hot water, cold water, drainage or borewell.',
@@ -853,7 +850,7 @@ def page_pipes():
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="brandrow">
 <div class="bc rv"><b>Astral</b><p>CPVC Pro, Aquarius, Drainmaster, Silencio, bore-well pipes and Cleo, Vito &amp; Sylo tanks.</p><a href="#pp-hot">See Astral pipes →</a></div>
 <div class="bc rv"><b>Finolex</b><p>CPVC, ASTM, SWR, column and casing pipes, agriculture pipes and solvent cements.</p><a href="#pp-bore">See Finolex pipes →</a></div>
-<div class="bc rv"><b>Florex</b><p>CPVC, uPVC, SWR and agriculture pipes, brass fittings and garden pipes.</p><a href="/products/sanitary/#florex">Florex taps &amp; more →</a></div>
+<div class="bc rv"><b>Florex</b><p>We also deal with Florex – one of the best companies in this industry – for CPVC, uPVC, SWR and agriculture pipes and fittings.</p><a href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, please share details of Florex pipes and fittings.')}" target="_blank" rel="noopener">Ask about Florex →</a></div>
 <div class="bc rv"><b>Infra.Market</b><p>We also stock Infra.Market pipes and fittings. Ask us for the range and sizes.</p><a href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, please share details of Infra.Market pipes and fittings.')}" target="_blank" rel="noopener">Ask on WhatsApp →</a></div>
 </div></div></section>
 {shelves}
@@ -1273,7 +1270,7 @@ def old_redirects():
         if o['categoryKey'] == 'paints':
             to = {'Asian Paints': '/products/paints/asian-paints/', 'Shalimar Paints': '/products/paints/shalimar/', 'British Paints': '/products/paints/british-paints/'}.get(o['brand'], '/products/paints/')
         elif o['categoryKey'] == 'sanitary':
-            to = '/products/sanitary/' + ({'Arygold': '#arygold', 'Aexolla': '#aexolla', 'Florex': '#florex'}.get(o['brand'], ''))
+            to = '/products/sanitary/' + ({'Arygold': '#arygold', 'Aexolla': '#aexolla', 'Florex': ''}.get(o['brand'], ''))
         else:
             to = '/products/hardware/'
         page_redirect(f'products/{o["id"]}/index.html', to)
