@@ -278,8 +278,7 @@ def shop_gallery():
         f = f'img/shop/{key}.webp'
         if os.path.exists(P(f)):
             out.append(f'<figure><img src="/{f}" alt="{title} at Manoj Hardware, Ujjain" loading="lazy"><figcaption>{title}</figcaption></figure>')
-        else:
-            out.append(f'<figure class="ph">{ICON_CAM}<b>{title}</b><span>Photo coming soon</span><small>{hint}</small></figure>')
+        # no placeholder boxes: a section only appears once real shop photos are in img/shop/ (see SHOT-LIST.md)
     return ''.join(out)
 
 
@@ -290,6 +289,8 @@ def page_home():
     names = [b for _, bs in brands for b in bs]
     mq = ''.join(f'<span>{b}</span><i></i>' for b in names)
     gal = shop_gallery()
+    gal_sec = ('<section class="sec" id="photos"><div class="wrap">\n<div class="sec-h rv"><span class="eyebrow">Inside the store</span><h2>A glimpse of <span class="gold">the shop</span></h2><p class="lede">Our counter, shelves and Shalimar tinting machine.</p></div>\n'
+               f'<div class="gallery" tabindex="0" aria-label="Shop photos">{gal}</div>\n</div></section>') if gal else ''
     bw = ''.join(f'<div><h3>{g}</h3><ul>{"".join(f"<li>{b}</li>" for b in bs)}</ul></div>' for g, bs in brands)
     t = head('Manoj Hardware, Ujjain – Fine Paints, Bath Fittings & Hardware',
              'Manoj Hardware, Desai Nagar, Ujjain: Asian Paints, Shalimar and British Paints; Arygold, Aexolla and Florex bath fittings, sanitaryware and pipes; Builder tools and everyday hardware. Call or WhatsApp +91 92294 35381.',
@@ -338,10 +339,7 @@ def page_home():
 <div><span>IV</span><h3>Homes and sites alike</h3><p>From a single fitting to a complete project order – call or WhatsApp us.</p></div>
 </div></div></section>
 
-<section class="sec" id="photos"><div class="wrap">
-<div class="sec-h rv"><span class="eyebrow">Inside the store</span><h2>A glimpse of <span class="gold">the shop</span></h2><p class="lede">Real photos of our counter, shelves and tinting machine are on their way.</p></div>
-<div class="gallery" tabindex="0" aria-label="Shop photos">{gal}</div>
-</div></section>
+{gal_sec}
 
 <section class="sec" id="brands" style="padding-top:0"><div class="wrap">
 <div class="sec-h rv"><span class="eyebrow">Our houses</span><h2>Brands we <span class="gold">proudly stock</span></h2></div>
@@ -655,20 +653,60 @@ def page_paints():
     write('products/paints/index.html', t)
 
 
+# ------------------------------------------------------------------ trimmed range (Dec 2026)
+# Products kept in the data but not shown: near-duplicates, trade/industrial items and weak photos.
+# Delete an id here to bring that product back.
+HIDE_ARY = {
+    'ary-liva-overhead-shower', 'ary-curve-overhead-shower', 'ary-maze-bend-shower', 'ary-liva-bend-shower', 'ary-square-bend-shower',
+    'ary-recto-overhead-shower', 'ary-star-overhead-shower', 'ary-square-melon-overhead-shower', 'ary-platina-overhead-shower',
+    'ary-slim-overhead-shower', 'ary-zoom-overhead-shower', 'ary-ary-health-faucet', 'ary-jaquar-fcp-health-faucet', 'ary-jet-conti-health-faucet',
+    'ary-classic-health-faucet', 'ary-sleek-health-faucet', 'ary-nozzle-health-faucet', 'ary-taper-health-faucet', 'ary-oscar-health-faucet',
+    'ary-dolphin-health-faucet', 'ary-eco-square-health-faucet', 'ary-eco-health-faucet', 'ary-square-health-faucet', 'ary-roman-hand-shower',
+    'ary-parko-hand-shower', 'ary-redlay-hand-shower', 'ary-tarim-cp-hand-shower', 'ary-plumber-hand-shower', 'ary-royal-hand-shower',
+    'ary-arya-pillar-cock', 'ary-prime-ptmt-taps', 'ary-square-s-s-wall-flange', 'ary-jaquar-wall-flange', 'ary-apollo-jali', 'ary-double-hole-jali',
+    'ary-fancy-jali', 'ary-classic-grating', 'ary-hinges-jali', 'ary-round-lock-jali', 'ary-square-lock-jali', 'ary-round-vertical-jali',
+    'ary-matka-abs-bottle-trap', 'ary-royal-bottle-trap', 'ary-sunflower-abs-bottle-trap', 'ary-mini-solo-bottle-trap-ss-pipe',
+    'ary-hindware-type-bottle-trap-brass-pipe', 'ary-bath-tub-over-flow-set', 'ary-connection-pipes', 'ary-coat-hooks',
+    'ary-toilet-seat-cover-hinges', 'ary-chrome-bottle-trap', 'ary-teflon-tape', 'ary-plumber-telephonic-shower', 'ary-bath-spout-9802',
+    'ary-bath-spout-9803', 'ary-bath-spout-9811', 'ary-arya-ptmt-taps', 'ary-royal-ptmt-taps', 'ary-round-cockroach-trap', 'ary-recto-cockroach-trap',
+    'ary-parko-wall-flange', 'ary-soap-dishes',
+}
+HIDE_HW = {
+    'b-red-cut-off-wheel', 'b-diamond-saw-blade-12-seg', 'b-diamond-blade-blue', 'b-turbo-diamond-blade', 'b-anchor-110-diamond-blade',
+    'b-super-samrat-hacksaw-blade', 'b-buffing-wheel', 'b-fiber-disc', 'b-pvc-backing-disc', 'b-anchor-aluminium-oxide-roll',
+    'b-silicon-carbide-paper', 'b-electro-coated-waterproof-paper', 'b-diamond-polishing-pads', 'b-stone-polishing-wheel', 'b-cumi-combination-stone',
+    'b-crimped-cup-brush', 'b-trishul-bits', 'b-s4-sds-bits', 'b-core-drill-bit', 'b-hole-saw-6pc', 'b-chuck-key', 'b-magnetic-nut-setter',
+    'b-magnetic-screw-bit-holder', 'b-wall-plug-35mm', 'b-ab-washer-l-nut-pana', 'b-angle-grinder-pana', 'b-pvc-disc-nut', 'b-paint-brush-444',
+    'b-jyoti-brush', 'b-paint-brush-half-inch', 'b-yellow-line-roller', 'b-masking-tape', 'b-rubber-mallet', 'b-crv-pliers', 'b-clear-level-pipe',
+    'b-rubber-gloves-laxmisafe', 'b-mini-gloves', 'b-fingertip-gloves', 'b-welding-holders', 'b-a2-ptfe-tape', 'b-centring-tape', 'b-binding-twines',
+    'j-phawda', 'j-plaster-foam', 'j-funner-karni', 'j-paint-brush-std', 'j-cover-block', 'j-grease-turpentine', 'j-bhawarkadi', 'j-gi-patti-fan-box',
+    'j-gate-patti', 'j-hacksaw', 'j-cutting-blades-wheels', 'j-flap-cup', 'j-pliers-cutters', 'j-hammers', 'j-measure-level', 'j-aluminium-rip',
+    'j-welding-safety', 'j-rubber-gloves-std', 'j-needle-misc',
+}
+HIDE_K2 = {
+    'k2-polycrete', 'k2-wm-proof', 'k2-elastomeric', 'k2-expel-swr', 'k2-uniprime', 'k2-conproof', 'k2-polyseal', 'k2-newfix', 'k2-ultrafix',
+    'k2-tilefix', 'k2-whitefix', 'k2-jaylastic-t', 'k2-epoxyfil-2k', 'k2-glitter', 'k2-tileoadd', 'k2-chromeclean', 'k2-soft-clean', 'k2-primecrete',
+    'k2-bitucoat', 'k2-metaprime', 'k2-japoxy-ec', 'k2-resibond-er', 'k2-resigrout', 'k2-grout-nsff',
+}
+HIDE = HIDE_ARY | HIDE_HW | HIDE_K2
+
 # ------------------------------------------------------------------ bath & plumbing
 BATH = [S for S in json.load(open(P('data/sanitary.json'))) if S['key'] != 'florex']   # Florex: text mention only (catalogue photos not clear enough)
 for S in BATH:
+    S['items'] = [x for x in S['items'] if x['id'] not in HIDE]
     for x in S['items']:
         x['page'] = '/products/sanitary/'
 HW = json.load(open(P('data/hardware.json')))
+HW['items'] = [x for x in HW['items'] if x['id'] not in HIDE]
 for x in HW['items']:
     x['page'] = '/products/hardware/'
 PID = json.load(open(P('data/pidilite.json')))
 K2 = json.load(open(P('data/k2.json')))
+K2['items'] = [x for x in K2['items'] if x['id'] not in HIDE]
 for x in PID['items']:
     x['page'] = '/products/fix-waterproof/'
 NOTE_PID = 'Product names, descriptions and pack photos are from Pidilite’s official website (pidilite.com). Uses are general guidance – ask us for the right product and pack size for your job.'
-BATH_TILE = {'arygold': ['ary-liva-o-h-shower', 'ary-royal-health-faucet', 'ary-square-vertical-jali'],
+BATH_TILE = {'arygold': ['ary-curve-bend-shower', 'ary-royal-health-faucet', 'ary-square-vertical-jali'],
              'aexolla': ['aex-designer-wash-basin-with-pedestal', 'aex-ellen-range', 'aex-one-piece-closet'],
 }
 
@@ -890,7 +928,7 @@ FIX_RANGES = [
     ['fw-leak', 'Fix pipe leaks', 'M-Seal putties, thread sealants, PTFE tape and solvent cements, plus K2 Insta Plug to stop running water.'],
     ['fw-wood', 'Wood & laminate gluing', 'Fevicol – the carpenter’s first choice for furniture, plywood, laminate, PVC and WPC.'],
     ['fw-tile', 'Tile & stone fixing', 'Tile adhesives, epoxy grout, stone fillers, tile tools and cleaners – from Roff, K2 and Araldite.'],
-    ['fw-build', 'Concrete, plaster & repair', 'K2 admixtures, wall putty, block adhesive, primers, epoxy coatings and repair grouts – for builders and renovations.'],
+    ['fw-build', 'Concrete, plaster & repair', 'K2 wall putty, block-fixing adhesive and anti-crack fibre – for new walls, plaster and renovations.'],
     ['fw-quick', 'Instant repairs', 'Fevikwik and Araldite – the quick fix at home and the strong, clear bond.'],
     ['fw-craft', 'Home, school & craft', 'Fevicol MR, Fevistik and Fevicryl – for school projects, crafts and hobbies.'],
 ]
@@ -1066,8 +1104,7 @@ def page_visit():
 <div class="vmap rv"><iframe title="Map: Manoj Hardware, Desai Nagar, Ujjain" src="https://www.google.com/maps?q={q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </div></section>
 {services_band()}
-<section class="sec" id="gallery" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Inside the shop</span><h2>See <span class="gold">the store</span></h2>
-<p class="lede">Real photos of our shop are on their way.</p></div><div class="gallery">{shop_gallery()}</div></div></section>
+{('<section class="sec" id="gallery" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Inside the shop</span><h2>See <span class="gold">the store</span></h2>' + '<p class="lede">Our counter, shelves and Shalimar tinting machine.</p></div><div class="gallery">' + shop_gallery() + '</div></div></section>') if shop_gallery() else ''}
 <section class="sec" style="text-align:center"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Before you come</span><h2>Send your <span class="gold">list first</span></h2>
 <p class="lede">WhatsApp us what you need – we’ll check stock and keep it ready at the counter.</p></div>
 <div class="row-btns rv" style="justify-content:center"><a class="btn solid wa" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, please keep these ready for me: ')}" target="_blank" rel="noopener">{ICON_WA}Send my list</a><a class="btn" href="/products/#help">Tell us your problem</a></div></div></section>
