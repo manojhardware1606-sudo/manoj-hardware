@@ -62,7 +62,7 @@ h2{font-size:clamp(30px,4.4vw,50px)}
 .hdr{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.9);box-shadow:0 1px 0 rgba(11,31,58,.04);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
 .hdr .wrap{display:flex;align-items:center;gap:26px;min-height:76px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
-.crest{height:42px;width:auto;flex:none}
+.crest{height:48px;width:auto;flex:none}
 .brand b{display:block;font:600 19px/1 var(--serif);letter-spacing:.1em;color:var(--ink)}
 .brand small{display:block;font:400 13px/1 var(--sans);letter-spacing:.26em;color:var(--gold);margin-top:7px;text-transform:uppercase}
 .hdr nav{margin-left:auto;display:flex;gap:26px}
@@ -80,7 +80,7 @@ h2{font-size:clamp(30px,4.4vw,50px)}
   .burger{display:grid;place-items:center}
   .hdr .call{display:none}
 }
-@media(max-width:520px){.hdr .brand{gap:10px}.hdr .crest{height:36px}.hdr .brand b{font-size:16px;line-height:1.1;max-width:9.5em}.hdr .brand small{font-size:13px;letter-spacing:.1em;margin-top:4px;white-space:nowrap}.hdr .wrap{gap:10px;padding:0 16px}.sbtn,.burger{width:44px;height:44px}}
+@media(max-width:520px){.hdr .brand{gap:10px}.hdr .crest{height:42px}.hdr .brand b{font-size:16px;line-height:1.1;max-width:9.5em}.hdr .brand small{font-size:13px;letter-spacing:.1em;margin-top:4px;white-space:nowrap}.hdr .wrap{gap:10px;padding:0 16px}.sbtn,.burger{width:44px;height:44px}}
 
 /* footer */
 .ftr{border-top:1px solid var(--line);background:#081830;padding:64px 0 34px;font-size:16.5px;color:var(--mute)}
@@ -318,4 +318,4 @@ input,select,textarea,button{font-family:var(--sans)}
 @media(max-width:520px){.hdr .lang{min-height:40px;padding:0 10px;font-size:14px}.hdr .lang[lang=hi]{font-size:15px}.hdr .wrap{gap:8px}}
 :lang(hi) .hdr nav a,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{letter-spacing:0;text-transform:none}
 @media(min-width:1100px){.hdr .sbtn{margin-left:0}}
-@media(max-width:400px){.hdr .brand b{font-size:14.5px;letter-spacing:.06em}.hdr .brand small{font-size:12px;letter-spacing:.06em}.hdr .crest{height:32px;width:auto}.hdr .sbtn,.hdr .burger{width:42px;height:42px}}
+@media(max-width:400px){.hdr .brand b{font-size:14.5px;letter-spacing:.06em}.hdr .brand small{font-size:12px;letter-spacing:.06em}.hdr .crest{height:36px;width:auto}.hdr .sbtn,.hdr .burger{width:42px;height:42px}}

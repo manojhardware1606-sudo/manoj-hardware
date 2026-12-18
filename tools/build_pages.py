@@ -29,8 +29,8 @@ RVJS = '<script>document.documentElement.classList.add("js");setTimeout(function
 WA_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wa_icon_path.txt')).read().strip()
 ICON_WA = f'<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="{WA_PATH}"/></svg>'
 ICON_TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>'
-LOGO = '<img class="crest" src="/img/logo-s.webp" width="90" height="48" alt="">'
-LOGO_DK = '<img class="crest" src="/img/logo-dk-s.webp" width="90" height="48" alt="">'
+LOGO = '<img class="crest" src="/img/logo-s.webp" width="96" height="50" alt="">'
+LOGO_DK = '<img class="crest" src="/img/logo-dk-s.webp" width="96" height="50" alt="">'
 CREST = ('<svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8893a"/><stop offset=".45" stop-color="#f3d58a"/><stop offset="1" stop-color="#a87a2e"/></linearGradient></defs>'
          '<circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#cg)" stroke-width="1.2"/><circle cx="24" cy="24" r="19" fill="none" stroke="url(#cg)" stroke-width=".6" opacity=".6"/>'
          '<text x="24" y="29.5" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="15" font-weight="600" fill="url(#cg)" letter-spacing="1">MH</text></svg>')
@@ -116,7 +116,7 @@ def ld(obj):
 
 
 STORE = {"@context": "https://schema.org", "@type": "HardwareStore", "name": "Manoj Hardware", "url": SITE + "/", "image": SITE + "/img/og.jpg",
-         "logo": SITE + "/img/logo.webp", "telephone": "+91-9229435381", "email": "manojhardware@gmail.com", "foundingDate": "1997",
+         "logo": SITE + "/img/logo-full.png", "telephone": "+91-9229435381", "email": "manojhardware@gmail.com", "foundingDate": "1997",
          "slogan": "Your trusted hardware partner", "sameAs": ["https://www.instagram.com/manojhardware1997/"],
          "address": {"@type": "PostalAddress", "streetAddress": "01, Desai Nagar, Near Shreeji Hospital, Opp. Bima Hospital", "addressLocality": "Ujjain",
                      "addressRegion": "Madhya Pradesh", "addressCountry": "IN"}, "areaServed": "Ujjain",
@@ -376,7 +376,7 @@ def page_home():
 <p class="ph"><span class="gold">+91 92294 35381</span></p>
 <p style="margin:6px 0 18px"><b>{HOURS}</b> · <span class="opennow" data-open-now style="margin:0">{HOURS}</span></p>
 <div class="row-btns"><a class="btn solid" href="{MAPS}" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn" href="tel:{TEL}">{ICON_TEL}Call now</a><a class="btn" href="/visit/">Hours, map &amp; services</a></div></div>
-<div class="seal" aria-hidden="true"><img src="/img/logo.webp" width="450" height="243" alt="" loading="lazy"></div>
+<div class="seal" aria-hidden="true"><img src="/img/logo-full.webp" width="450" height="297" alt="" loading="lazy"></div>
 </div></section>
 </main>
 <script>
