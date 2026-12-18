@@ -359,3 +359,12 @@ body.traying .fab{bottom:92px}
 .soon .eyebrow{color:#C9A24A}
 .soon-tag{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:12px 6px;border:1px solid #C9A24A;border-radius:999px;color:#E7C77A}
 @media(max-width:760px){.soon{grid-template-columns:1fr;padding:22px}.soon-tag{writing-mode:horizontal-tb;transform:none;justify-self:start;padding:5px 12px}}
+/* reviews band */
+.revband{text-align:center;background:var(--s1,#fff);border-top:1px solid var(--line)}
+.stars5{display:flex;justify-content:center;gap:8px}
+.stars5 svg,.rvw .st svg{width:34px;height:34px;fill:#C9A24A}
+.rvws{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;text-align:left;margin-top:8px}
+.rvw{margin:0;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--bg,#FAF7F2)}
+.rvw .st svg{width:18px;height:18px}
+.rvw blockquote{margin:12px 0 16px;font-size:1.02rem;line-height:1.6}
+.rvw figcaption{font-weight:600}.rvw figcaption small{display:block;font-weight:400;opacity:.7}

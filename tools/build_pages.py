@@ -35,9 +35,10 @@ CREST = ('<svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><defs><linea
          '<circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#cg)" stroke-width="1.2"/><circle cx="24" cy="24" r="19" fill="none" stroke="url(#cg)" stroke-width=".6" opacity=".6"/>'
          '<text x="24" y="29.5" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="15" font-weight="600" fill="url(#cg)" letter-spacing="1">MH</text></svg>')
 ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
-SEARCH_JS = '<script type="module" src="/assets/search.js"></script><script type="module" src="/assets/list.js"></script><script type="module" src="/assets/lang.js"></script>\n'
+GA4 = ''   # Google Analytics 4 measurement ID (G-XXXXXXXXXX); leave empty until the shop has one
+SEARCH_JS = '<script type="module" src="/assets/track.js' + (f'?ga={GA4}' if GA4 else '') + '"></script><script type="module" src="/assets/search.js"></script><script type="module" src="/assets/list.js"></script><script type="module" src="/assets/lang.js"></script>\n'
 BIGSEARCH = ('<form class="bigsearch" data-searchform role="search">' + ICON_SEARCH +
-             '<input type="search" name="q" placeholder="Search 450+ products – try “Fevicol”, “health faucet”, “nal”" aria-label="Search products">'
+             '<input type="search" name="q" placeholder="Search 300+ products – try “Fevicol”, “health faucet”, “nal”" aria-label="Search products">'
              '<button type="submit">Search</button></form>'
              '<div class="popq"><span>Popular:</span>' + ''.join(f'<button type="button" data-search="{q}">{t}</button>' for q, t in
              [('nal tapakna', 'Leaking tap'), ('chhat tapakna', 'Roof leakage'), ('Fevicol', 'Fevicol'), ('exterior paint', 'Exterior paint'),
@@ -282,6 +283,23 @@ def shop_gallery():
     return ''.join(out)
 
 
+REVIEWS = json.load(open(P('data/reviews.json')))   # real Google reviews only, copied with the reviewer's name as shown on Google
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>'
+
+
+def reviews_band():
+    cards = ''.join(f'<figure class="rvw rv"><div class="st" aria-label="{r["stars"]} out of 5 stars">{STAR * int(r["stars"])}</div><blockquote>{e(r["text"])}</blockquote>'
+                    f'<figcaption>{e(r["name"])}<small>Google review{(" · " + e(r["date"])) if r.get("date") else ""}</small></figcaption></figure>' for r in REVIEWS)
+    lede = ('What our customers say on Google.' if REVIEWS else
+            'Bought from us? A quick Google review helps other families in Ujjain find a shop they can trust – it takes a minute.')
+    return f"""<section class="sec revband" id="reviews"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Reviews</span><h2>Review us <span class="gold">on Google</span></h2><p class="lede">{lede}</p></div>
+{f'<div class="rvws">{cards}</div>' if cards else f'<div class="stars5 rv" aria-hidden="true">{STAR * 5}</div>'}
+<div class="row-btns rv" style="justify-content:center;margin-top:26px"><a class="btn solid" href="{MAPS}" target="_blank" rel="noopener" data-review="write">Write a Google review</a><a class="btn" href="{MAPS}" target="_blank" rel="noopener" data-review="read">Read our reviews</a></div>
+</div></section>
+"""
+
+
 def page_home():
     brands = [('Paint houses', ['Asian Paints', 'Shalimar Paints', 'British Paints']), ('Bath &amp; sanitary', ['Arygold', 'Aexolla', 'Florex']), ('Pipes &amp; plumbing', ['Astral', 'Finolex', 'Infra.Market']),
               ('Tools &amp; hardware', ['Builder', 'Cumi', 'Anchor', 'Surie Polex']),
@@ -368,6 +386,7 @@ def page_home():
 </div></section>
 
 {services_band()}
+{reviews_band()}
 <section class="sec" id="visit" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap visit">
 <div class="rv"><span class="eyebrow">Visit us</span><h2 style="margin-top:18px">Come see the <span class="gold">shop</span></h2>
 <address>01, Desai Nagar,<br>Near Shreeji Hospital,<br>Opp. Bima Hospital, Ujjain</address>
@@ -1104,6 +1123,7 @@ def page_visit():
 <div class="vmap rv"><iframe title="Map: Manoj Hardware, Desai Nagar, Ujjain" src="https://www.google.com/maps?q={q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </div></section>
 {services_band()}
+{reviews_band()}
 {('<section class="sec" id="gallery" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Inside the shop</span><h2>See <span class="gold">the store</span></h2>' + '<p class="lede">Our counter, shelves and Shalimar tinting machine.</p></div><div class="gallery">' + shop_gallery() + '</div></div></section>') if shop_gallery() else ''}
 <section class="sec" style="text-align:center"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Before you come</span><h2>Send your <span class="gold">list first</span></h2>
 <p class="lede">WhatsApp us what you need – we’ll check stock and keep it ready at the counter.</p></div>
