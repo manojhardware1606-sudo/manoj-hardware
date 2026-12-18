@@ -36,7 +36,7 @@ CREST = ('<svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><defs><linea
          '<text x="24" y="29.5" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="15" font-weight="600" fill="url(#cg)" letter-spacing="1">MH</text></svg>')
 ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 GA4 = ''   # Google Analytics 4 measurement ID (G-XXXXXXXXXX); leave empty until the shop has one
-SEARCH_JS = '<script type="module" src="/assets/track.js' + (f'?ga={GA4}' if GA4 else '') + '"></script><script type="module" src="/assets/search.js"></script><script type="module" src="/assets/list.js"></script><script type="module" src="/assets/lang.js"></script>\n'
+SEARCH_JS = '<script type="module" src="/assets/track.js' + (f'?ga={GA4}' if GA4 else '') + '"></script><script type="module" src="/assets/search.js"></script><script type="module" src="/assets/list.js"></script><script type="module" src="/assets/lang.js"></script><script type="module" src="/assets/cursor.js"></script>\n'
 BIGSEARCH = ('<form class="bigsearch" data-searchform role="search">' + ICON_SEARCH +
              '<input type="search" name="q" placeholder="Search 300+ products – try “Fevicol”, “health faucet”, “nal”" aria-label="Search products">'
              '<button type="submit">Search</button></form>'
@@ -1171,7 +1171,7 @@ GUIDES = [
       'Let the wall dry, scrape off salt and loose paint.',
       'Apply a damp-proof coat on the inside wall before repainting, or a waterproof coating outside.'],
      [('/products/fix-waterproof/#jobs', 'Open the job finder'), ('/products/fix-waterproof/#enquiry', 'Send us a photo')]),
-    ('terrace', 'Waterproof your terrace before the monsoon', 'exterior', 'Fix &amp; Waterproof',
+    ('terrace', 'Waterproof your terrace before the monsoon', 'repair', 'Fix &amp; Waterproof',
      'The best time to stop a roof leak is in dry weather.',
      ['Sweep and wash the terrace; remove moss and loose material.',
       'Fill cracks and gaps with a crack filler.',
@@ -1202,32 +1202,79 @@ GUIDES = [
 ]
 
 
+GFILT = {'Paints': 'paint', 'Fix &amp; Waterproof': 'water', 'Pipes &amp; Plumbing': 'plumb', 'Bath &amp; Sanitary': 'bath', 'Ideas': 'bath'}
+MYTHS = [('Painting over a damp wall will hide the damp.', 'myth', 'The patch comes back and the paint peels. Stop the water first, let the wall dry, then use a damp-proof coat.'),
+         ('More coats always give a better finish.', 'myth', 'Two coats are usual. Follow the coats the brand recommends – very thick layers can crack or peel.'),
+         ('Primer is an optional extra.', 'myth', 'Primer helps paint grip evenly and stops patchy colour – especially on new plaster and putty.'),
+         ('Cement is as good as tile adhesive.', 'myth', 'Tile adhesive gives a stronger bond with a thin bed – important for large vitrified tiles and tile-on-tile work.'),
+         ('All plastic pipes are the same.', 'myth', 'CPVC is made for hot water, uPVC for cold water and SWR pipes for drainage. Each needs its own solvent cement.'),
+         ('Terrace waterproofing is best done before the rains.', 'fact', 'Coatings need a dry surface to bond. Plan it for May and early June, before the monsoon arrives.')]
+SEASONS = [('Jan – Feb', 'Cool &amp; dry', 'Best weather for interior painting and woodwork – paint dries evenly and the smell clears fast.', '/products/paints/', 'Plan a repaint', [0, 1]),
+           ('Mar – Apr', 'Before the heat', 'Paint outside walls and fill cracks before peak summer sun.', '/products/paints/#finder', 'Exterior paints', [2, 3]),
+           ('May – Jun', 'Pre-monsoon', 'Waterproof the terrace, clear the rain-water outlets and seal cracks while it is dry.', '/products/fix-waterproof/#fw-roof', 'Roof coatings', [4, 5]),
+           ('Jul – Sep', 'Monsoon', 'Watch for damp patches and leaks – note where water comes in, and fix pipe leaks now.', '#g-damp', 'Dampness guide', [6, 7, 8]),
+           ('Oct – Nov', 'Festive season', 'Diwali repaint and home refresh. Pick shades early – we tint them while you wait.', '/colour/', 'Try colours', [9, 10]),
+           ('Dec', 'Year-end upgrades', 'Weddings and guests – a good time for new bath fittings and a kitchen refresh.', '/products/sanitary/', 'Bath fittings', [11])]
+QUIZ_ROOMS = ['Bedroom', 'Living room', 'Kids’ room', 'Kitchen', 'Bathroom', 'Outside wall']
+QUIZ_WANT = ['A soft, elegant look', 'Easy to wipe clean', 'Hiding small wall marks']
+
+
 def page_ideas():
     path = '/ideas/'
-    tiles = ''.join(f'<a class="gtile rv" href="#g-{k}"><div class="gi">{life(img, sizes="(max-width:700px) 92vw, 380px")}</div><div class="gt"><span class="eyebrow">{cat}</span><h2>{t}</h2><p>{lede}</p></div></a>'
-                    for k, t, img, cat, lede, steps, links in GUIDES)
-    arts = ''
-    for n, (k, t, img, cat, lede, steps, links) in enumerate(GUIDES):
-        arts += (f'<article class="gart rv{" flip" if n % 2 else ""}" id="g-{k}"><div class="ga-img">{life(img, sizes="(max-width:800px) 92vw, 520px")}</div>'
-                 f'<div class="ga-txt"><span class="eyebrow">{cat}</span><h2>{t}</h2><p class="lede" style="text-align:left;margin:10px 0 18px">{lede}</p>'
-                 f'<ol class="steps">{"".join(f"<li>{s}</li>" for s in steps)}</ol>'
-                 f'<div class="row-btns">{"".join(f"<a class={chr(34)}btn{" solid" if i == 0 else ""}{chr(34)} href={chr(34)}{u}{chr(34)}>{l}</a>" for i, (u, l) in enumerate(links))}</div></div></article>')
+    def mins(x): return max(1, round(len(re.sub('<[^>]+>', '', ' '.join([x[4]] + x[5])).split()) / 160))
+    chips = ''.join(f'<button class="opt" type="button" data-f="{k}" aria-pressed="{str(k == "all").lower()}">{l}</button>'
+                    for k, l in [('all', 'Everything'), ('paint', 'Painting'), ('water', 'Leaks &amp; damp'), ('plumb', 'Plumbing'), ('bath', 'Bath &amp; kitchen')])
+    cards = ''.join(f'<a class="ixc rv{" big" if n == 0 else ""}" href="#g-{k}" data-g="{k}" data-f="{GFILT[cat]}" data-cur="Read"><div class="ixi">{life(img, sizes="(max-width:700px) 92vw, " + ("760px" if n == 0 else "380px"))}'
+                    f'<span class="ixb">{len(steps)} steps · {mins((k, t, img, cat, lede, steps))}-min read</span></div><div class="ixt"><span class="eyebrow">{cat}</span><h2>{t}</h2><p>{lede}</p>'
+                    f'<span class="more">Open guide <i aria-hidden="true">→</i></span></div></a>' for n, (k, t, img, cat, lede, steps, links) in enumerate(GUIDES))
+    lib = ''.join(f'<article id="g-{k}" data-g="{k}" data-cat="{cat}" data-img="{img}"><h2>{t}</h2><p>{lede}</p><ol>{"".join(f"<li>{x}</li>" for x in steps)}</ol>'
+                  f'<p>{" · ".join(f"<a href={chr(34)}{u}{chr(34)}>{l}</a>" for u, l in links)}</p></article>' for k, t, img, cat, lede, steps, links in GUIDES)
+    rooms = ''.join(f'<button class="opt" type="button" data-v="{r}">{r}</button>' for r in QUIZ_ROOMS)
+    wants = ''.join(f'<button class="opt" type="button" data-v="{w}">{w}</button>' for w in QUIZ_WANT)
+    myths = ''.join(f'<button class="myth rv" type="button" aria-pressed="false" data-cur="Flip"><span class="mf"><small>Myth or fact?</small><b>“{q}”</b><i>Tap to find out</i></span>'
+                    f'<span class="mb {v}"><small>{v.title()}</small><b>{a}</b></span></button>' for q, v, a in MYTHS)
+    seas = ''.join(f'<div class="sz" data-m="{",".join(map(str, ms))}"><span class="szm">{m}</span><h3>{t}</h3><p>{d}</p><a href="{u}">{l} →</a></div>' for m, t, d, u, l, ms in SEASONS)
     t = head('Ideas & Guides – painting, waterproofing, pipes & bathrooms | Manoj Hardware, Ujjain',
-             'Simple guides from Manoj Hardware, Ujjain: how much paint you need, interior vs exterior paint, stopping dampness, waterproofing a terrace, choosing pipes and a bathroom fitting checklist.',
+             'Simple guides from Manoj Hardware, Ujjain: how much paint you need, matt or gloss, stopping dampness, waterproofing a terrace, choosing pipes, a bathroom fitting checklist, a paint-finish quiz and a season planner.',
              path, crumbs_ld([('Home', '/'), ('Ideas & Guides', path)]) + BRAND_CSS)
     t += '<body data-page="ideas">\n' + header('ideas')
-    t += f'''<main>
+    t += f"""<main>
 <section class="phero has-bg">{ph_bg("living")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Ideas &amp; Guides</div>
 <span class="eyebrow">Plain advice from our counter</span><h1><span class="gold">Ideas &amp; Guides</span></h1>
-<p class="lede">Painting a room, stopping a leak or planning a bathroom? Start here – simple steps, the right products, and a WhatsApp away if you get stuck.</p></div></section>
-<section class="sec"><div class="wrap"><div class="gtiles">{tiles}</div></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">{arts}</div></section>
-<section class="sec" style="text-align:center;background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Still not sure?</span><h2>Ask <span class="gold">the counter</span></h2>
+<p class="lede">Painting a room, stopping a leak or planning a bathroom? Pick a guide, tick off the steps, take the quiz – and we’re a WhatsApp away if you get stuck.</p>
+<div class="row-btns" style="margin-top:22px;justify-content:center"><a class="btn solid" href="#guides">Browse guides</a><a class="btn" href="#quiz">Take the finish quiz</a></div></div></section>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#guides">Guides</a><a href="#quiz">Finish quiz</a><a href="#myths">Myth or fact</a><a href="#seasons">Season planner</a><a href="#ask">Ask us</a></div></nav>
+<section class="sec" id="guides"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Step-by-step</span><h2>What are you <span class="gold">planning?</span></h2><p class="lede">Open a guide to get a checklist you can tick off – it remembers your progress on this phone.</p></div>
+<div class="ixf rv" role="group" aria-label="Filter guides">{chips}</div>
+<div class="ixgrid">{cards}</div>
+</div></section>
+<section class="sec ixquiz" id="quiz"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">60-second quiz</span><h2>Find your <span class="gold">perfect finish</span></h2><p class="lede">Three taps and we’ll tell you which paint finish suits your wall.</p></div>
+<div class="qz rv" data-quiz>
+<div class="qz-bar" aria-hidden="true"><i></i></div>
+<div class="qz-s" data-q="room"><span class="qz-n">1 / 3</span><h3>Which space are you painting?</h3><div class="qz-o">{rooms}</div></div>
+<div class="qz-s" data-q="want" hidden><span class="qz-n">2 / 3</span><h3>What matters most?</h3><div class="qz-o">{wants}</div></div>
+<div class="qz-s" data-q="new" hidden><span class="qz-n">3 / 3</span><h3>Is the wall freshly plastered or puttied?</h3><div class="qz-o"><button class="opt" type="button" data-v="yes">Yes, it’s new</button><button class="opt" type="button" data-v="no">No, it’s painted before</button></div></div>
+<div class="qz-r" hidden aria-live="polite"></div>
+</div></div></section>
+<section class="sec" id="myths"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Before you buy</span><h2>Myth or <span class="gold">fact?</span></h2><p class="lede">Six things we hear at the counter every week. Tap a card to flip it.</p></div>
+<div class="myths">{myths}</div></div></section>
+<section class="sec ixseas" id="seasons"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Ujjain season planner</span><h2>The right job, <span class="gold">at the right time</span></h2><p class="lede">Our weather decides when paint and waterproofing work best. This season is highlighted.</p></div>
+<div class="szs rv" tabindex="0" aria-label="Season planner" data-cur="Drag">{seas}</div></div></section>
+<section class="sec" id="ask" style="text-align:center;background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap"><div class="sec-h rv"><span class="eyebrow">Still not sure?</span><h2>Ask <span class="gold">the counter</span></h2>
 <p class="lede">Tell us what you’re working on – we’ve been helping Ujjain homes since 1997.</p></div>
 <div class="row-btns rv" style="justify-content:center"><a class="btn solid wa" href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, I need some advice: ')}" target="_blank" rel="noopener">{ICON_WA}Ask on WhatsApp</a><a class="btn" href="/products/#help">Tell us your problem</a></div></div></section>
+<div class="glib" hidden>{lib}</div>
+<dialog class="gdlg" id="gdlg" aria-labelledby="gdlg-t"><div class="gd-in"><button class="gd-x" type="button" aria-label="Close">×</button>
+<div class="gd-img"></div><div class="gd-b"><span class="eyebrow gd-cat"></span><h2 id="gdlg-t"></h2><p class="gd-lede"></p>
+<div class="gd-pr"><div class="gd-bar"><i></i></div><span class="gd-cnt"></span></div><ol class="gd-steps"></ol><div class="gd-links row-btns"></div>
+<div class="gd-f"><a class="btn solid wa gd-wa" target="_blank" rel="noopener">{ICON_WA}Send checklist on WhatsApp</a><span class="gd-nav"><button class="btn gd-prev" type="button">← Previous</button><button class="btn gd-next" type="button">Next guide →</button></span></div></div></div></dialog>
 </main>
-'''
-    t += footer() + SCRIPT + '</body>\n</html>\n'
+"""
+    t += footer() + SCRIPT + '<script type="module" src="/assets/ideas.js"></script>\n</body>\n</html>\n'
     write('ideas/index.html', t)
 
 

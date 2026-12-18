@@ -319,3 +319,18 @@ input,select,textarea,button{font-family:var(--sans)}
 :lang(hi) .hdr nav a,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{letter-spacing:0;text-transform:none}
 @media(min-width:1100px){.hdr .sbtn{margin-left:0}}
 @media(max-width:400px){.hdr .brand b{font-size:14.5px;letter-spacing:.06em}.hdr .brand small{font-size:12px;letter-spacing:.06em}.hdr .crest{height:36px;width:auto}.hdr .sbtn,.hdr .burger{width:42px;height:42px}}
+/* ---------------------------------------------------------------- cursor (mouse only, see assets/cursor.js) */
+.cur{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .25s}
+.cur.on{opacity:1}.cur.hide{opacity:0}
+.cur span{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(184,137,47,.85);border-radius:50%;display:grid;place-items:center;
+  font:700 0px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#1A1205;background:rgba(212,174,99,0);
+  transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),margin .35s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,font-size .2s,scale .2s}
+.cur.hot span{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(212,174,99,.14);border-color:rgba(184,137,47,.6)}
+.cur.lab span{width:78px;height:78px;margin:-39px 0 0 -39px;background:linear-gradient(135deg,#E2C27A,#B8892F);border-color:transparent;font-size:11.5px;box-shadow:0 10px 30px -8px rgba(11,31,58,.45)}
+.cur.down span{scale:.82}
+.has-cur .btn,.has-cur .hdr .lang,.has-cur .sbtn,.has-cur .burger{transition:background .3s,color .3s,box-shadow .3s,transform .3s,translate .25s cubic-bezier(.2,.7,.2,1)}
+.svc,.vcard{position:relative}
+.sc:before,.btile:before,.svc:before,.sz:before,.vcard:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(212,174,99,.15),transparent 60%)}
+.sc:hover:before,.btile:hover:before,.svc:hover:before,.sz:hover:before,.vcard:hover:before{opacity:1}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
