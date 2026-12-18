@@ -5,9 +5,11 @@ Writes: index.html (home), products/index.html (collections), products/paints/ (
 products/sanitary/, products/hardware/, redirect pages for old URLs, data/index.json (helper search), 404.html, sitemap.xml, robots.txt.
 No prices are ever written: the build stops if a price word appears in any page.
 """
-import json, os, re, shutil, html
+import json, os, re, shutil, html, sys
 from urllib.parse import quote
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hindi import add_hi
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 SITE = 'https://manoj-hardware.vercel.app'
@@ -33,7 +35,7 @@ CREST = ('<svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><defs><linea
          '<circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#cg)" stroke-width="1.2"/><circle cx="24" cy="24" r="19" fill="none" stroke="url(#cg)" stroke-width=".6" opacity=".6"/>'
          '<text x="24" y="29.5" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="15" font-weight="600" fill="url(#cg)" letter-spacing="1">MH</text></svg>')
 ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
-SEARCH_JS = '<script type="module" src="/assets/search.js"></script><script type="module" src="/assets/list.js"></script>\n'
+SEARCH_JS = '<script type="module" src="/assets/search.js"></script><script type="module" src="/assets/list.js"></script><script type="module" src="/assets/lang.js"></script>\n'
 BIGSEARCH = ('<form class="bigsearch" data-searchform role="search">' + ICON_SEARCH +
              '<input type="search" name="q" placeholder="Search 450+ products – try “Fevicol”, “health faucet”, “nal”" aria-label="Search products">'
              '<button type="submit">Search</button></form>'
@@ -82,6 +84,7 @@ def header(active=''):
     return f'''<header class="hdr"><div class="wrap">
 <a class="brand" href="/" aria-label="Manoj Hardware, Ujjain – home">{LOGO}<span><b>MANOJ HARDWARE</b><small>Est. 1997 · Ujjain</small></span></a>
 <nav id="nav" aria-label="Main">{links}</nav>
+<button class="lang" type="button" data-lang lang="hi" title="हिंदी में देखें" aria-pressed="false">हिंदी</button>
 <button class="sbtn" type="button" data-search aria-label="Search products">{ICON_SEARCH}<span>Search</span><kbd>/</kbd></button>
 <a class="btn call" href="tel:{TEL}" aria-label="Call the shop">{ICON_TEL}<span>Call</span></a>
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
@@ -129,6 +132,8 @@ def write(path, text):
     for w in re.findall(r'₹|\bMRP\b|M\.R\.P|\bDPL\b|\bprice[sd]?\b|\brates?\b|\bdiscount', text, re.I):
         raise SystemExit(f'price word "{w}" in {path}')
     os.makedirs(os.path.dirname(P(path)) or ROOT, exist_ok=True)
+    if path.endswith('.html') and 'data-lang' in text:
+        text = add_hi(text)
     open(P(path), 'w').write(text)
 
 

@@ -28,3 +28,13 @@ Resized and converted to WebP by us. Thank you to the photographers on Unsplash.
 | `img/life/pipes.webp` | Leaks & repairs tile | Unsplash | https://images.unsplash.com/photo-1607472586893-edb57bdc0e39 |
 | `img/life/carpenter.webp` | Hardware banner; Hardware collection tile | Unsplash | https://images.unsplash.com/photo-1589939705384-5185137a7f0f |
 | `img/life/repair.webp` | Pidilite banner | Unsplash | https://images.unsplash.com/photo-1504148455328-c376907d081c |
+
+## Pipes & Plumbing (added Dec 2026)
+
+Pack and product photos on `/products/pipes/` (`img/pipes/`) are the brands' own product images from
+astralpipes.com (Astral Pipes) and finolexpipes.com (Finolex Pipes), placed on a light studio background.
+Product names and descriptions are taken from the same official websites. Brand names belong to their owners.
+
+## Fix & Waterproof
+
+Uses the Pidilite pack photos (pidilite.com) plus Shalimar Paints and British Paints pack photos already on the site.

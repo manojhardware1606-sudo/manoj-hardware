@@ -1,0 +1,107 @@
+"""Hindi text for the English/Hindi switch. Keys are the exact inner HTML of headings, menu links, buttons and short ledes.
+build_pages.write() adds data-hi="…" to matching elements; assets/lang.js swaps them when Hindi is chosen."""
+import re, html
+
+G = '<span class="gold">'
+HI = {
+    # menu, header, footer
+    'Paints': 'पेंट', 'Bath &amp; Sanitary': 'बाथ और सैनिटरी', 'Pipes &amp; Plumbing': 'पाइप और प्लंबिंग', 'Fix &amp; Waterproof': 'रिपेयर और वॉटरप्रूफ़',
+    'Tools &amp; Hardware': 'टूल्स और हार्डवेयर', 'Colour Studio': 'कलर स्टूडियो', 'Ideas &amp; Guides': 'आइडिया और गाइड', 'Visit Us': 'दुकान पर आएँ',
+    'Shop': 'खरीदें', 'Visit': 'पता', 'Contact': 'संपर्क', 'Your trusted hardware partner': 'आपका भरोसेमंद हार्डवेयर साथी',
+    'Tell us your problem': 'अपनी समस्या बताएँ', 'Get directions': 'रास्ता देखें', 'WhatsApp us': 'WhatsApp करें',
+    'Shalimar tinting machine in the shop': 'दुकान में शालीमार टिंटिंग मशीन',
+    # home
+    G + 'Finishes worthy</span>': G + 'आपके सपनों के घर</span>',
+    'Everything for your home, ' + G + 'one address</span>': 'घर की हर ज़रूरत, ' + G + 'एक ही पते पर</span>',
+    'What are you ' + G + 'working on?</span>': 'आप क्या ' + G + 'बना रहे हैं?</span>',
+    'Luxury for your ' + G + 'walls</span>': 'आपकी दीवारों के लिए ' + G + 'बेहतरीन रंग</span>',
+    'A glimpse of ' + G + 'the shop</span>': 'हमारी ' + G + 'दुकान की झलक</span>',
+    'Brands we ' + G + 'proudly stock</span>': 'हमारे ' + G + 'भरोसेमंद ब्रांड</span>',
+    'Seepage? A leaking tap? ' + G + 'Rust on the gate?</span>': 'सीलन? टपकता नल? ' + G + 'गेट पर जंग?</span>',
+    'Request a ' + G + 'quote</span>': G + 'कोटेशन</span> माँगें',
+    'Come see the ' + G + 'shop</span>': G + 'दुकान</span> पर आइए',
+    'More than a ' + G + 'shop counter</span>': 'सिर्फ़ दुकान नहीं, ' + G + 'पूरी मदद</span>',
+    'Explore the collection': 'पूरा कलेक्शन देखें', 'Speak to us': 'हमसे बात करें', 'Explore': 'देखें',
+    'Living room': 'लिविंग रूम', 'Bedroom': 'बेडरूम', 'Outside walls': 'बाहरी दीवारें', 'Bathroom': 'बाथरूम', 'Kitchen': 'किचन', 'Leaks &amp; repairs': 'लीकेज और रिपेयर',
+    'Shades tinted while you wait': 'आपके सामने शेड तैयार', 'Home &amp; site delivery': 'घर और साइट पर डिलीवरी',
+    'Painter &amp; plumber referral': 'पेंटर और प्लंबर से संपर्क', 'Bulk &amp; project orders': 'बल्क और प्रोजेक्ट ऑर्डर',
+    'Open in Google Maps': 'Google Maps में खोलें', 'Hours, map &amp; services': 'समय, नक्शा और सेवाएँ',
+    # hub & categories
+    G + 'The Collection</span>': G + 'हमारा कलेक्शन</span>', 'Our ' + G + 'favourites</span>': 'हमारी ' + G + 'पसंद</span>',
+    'Tell us the ' + G + 'problem</span>': 'अपनी ' + G + 'समस्या बताएँ</span>', 'Tell us ' + G + 'the problem</span>': 'अपनी ' + G + 'समस्या बताएँ</span>',
+    G + 'The Paint Atelier</span>': G + 'पेंट कलेक्शन</span>', G + 'The Bath Collection</span>': G + 'बाथ कलेक्शन</span>',
+    G + 'The Builder’s Edit</span>': G + 'टूल्स और हार्डवेयर</span>', 'We stock ' + G + 'much more</span>': 'हमारे पास ' + G + 'और भी बहुत कुछ है</span>',
+    'Tell us the ' + G + 'job</span>': 'अपना ' + G + 'काम बताएँ</span>',
+    'Two questions. ' + G + 'Your perfect paint.</span>': 'दो सवाल, ' + G + 'आपका सही पेंट</span>',
+    'How much will ' + G + 'you need?</span>': 'आपको ' + G + 'कितना लगेगा?</span>',
+    'Any shade, ' + G + 'mixed while you wait</span>': 'कोई भी शेड, ' + G + 'आपके सामने तैयार</span>',
+    'Shalimar shades, ' + G + 'tinted while you wait</span>': 'शालीमार शेड, ' + G + 'आपके सामने तैयार</span>',
+    # pipes
+    G + 'Pipes &amp; Plumbing</span>': G + 'पाइप और प्लंबिंग</span>', 'Which pipe ' + G + 'do I need?</span>': 'मुझे ' + G + 'कौन-सा पाइप चाहिए?</span>',
+    'Send us your ' + G + 'pipe list</span>': 'अपनी ' + G + 'पाइप लिस्ट भेजें</span>',
+    'Which pipe do I need?': 'कौन-सा पाइप चाहिए?', 'Send a pipe list': 'पाइप लिस्ट भेजें',
+    'Hot &amp; cold water lines': 'गर्म और ठंडे पानी की लाइन', 'Cold water &amp; tank lines': 'ठंडा पानी और टंकी लाइन', 'Drainage &amp; SWR': 'ड्रेनेज और SWR',
+    'Borewell &amp; submersible': 'बोरवेल और सबमर्सिबल', 'Farm &amp; garden': 'खेत और बगीचा', 'Water tanks': 'पानी की टंकी', 'Valves &amp; solvent cement': 'वाल्व और सॉल्वेंट सीमेंट',
+    'Hot water': 'गर्म पानी', 'Cold water &amp; tank': 'ठंडा पानी और टंकी', 'Drainage': 'ड्रेनेज', 'Borewell': 'बोरवेल', 'Water tank': 'पानी की टंकी',
+    'Ask for this': 'इसके बारे में पूछें', 'Send on WhatsApp': 'WhatsApp पर भेजें', 'Or call the shop': 'या दुकान पर कॉल करें',
+    # fix & waterproof
+    G + 'Fix &amp; Waterproof</span>': G + 'रिपेयर और वॉटरप्रूफ़</span>', 'What’s ' + G + 'the job?</span>': 'आपको ' + G + 'क्या ठीक करना है?</span>',
+    'How much ' + G + 'waterproofing?</span>': 'कितना ' + G + 'वॉटरप्रूफ़िंग लगेगा?</span>',
+    'What’s the job?': 'क्या ठीक करना है?', 'How much do I need?': 'कितना लगेगा?',
+    'Stop roof &amp; terrace leakage': 'छत की लीकेज रोकें', 'Stop wall dampness &amp; seepage': 'दीवार की सीलन रोकें', 'Bathroom &amp; tank waterproofing': 'बाथरूम और टंकी वॉटरप्रूफ़िंग',
+    'Fix pipe leaks': 'पाइप लीकेज ठीक करें', 'Wood &amp; laminate gluing': 'लकड़ी और लैमिनेट चिपकाना', 'Tile &amp; stone fixing': 'टाइल और पत्थर लगाना', 'Instant repairs': 'तुरंत रिपेयर',
+    'Home, school &amp; craft': 'घर, स्कूल और क्राफ़्ट',
+    'Roof &amp; terrace leakage': 'छत की लीकेज', 'Wall dampness &amp; seepage': 'दीवार की सीलन', 'Pipe leaks': 'पाइप लीकेज',
+    'A crack, joint or patch': 'दरार, जोड़ या छोटा हिस्सा', 'A whole roof, wall or room': 'पूरी छत, दीवार या कमरा', 'Ask about this job': 'इस काम के बारे में पूछें',
+    # ideas & visit
+    G + 'Ideas &amp; Guides</span>': G + 'आइडिया और गाइड</span>', 'Ask ' + G + 'the counter</span>': G + 'हमसे</span> पूछें',
+    'How much paint do I need?': 'मुझे कितना पेंट चाहिए?', 'Interior or exterior paint?': 'अंदर का पेंट या बाहर का?', 'Matt, satin or gloss?': 'मैट, साटिन या ग्लॉस?',
+    'Repainting checklist': 'दोबारा पेंट करने की चेकलिस्ट', 'How to stop dampness on walls': 'दीवार की सीलन कैसे रोकें',
+    'Waterproof your terrace before the monsoon': 'बारिश से पहले छत वॉटरप्रूफ़ करें', 'Bathroom fitting checklist': 'बाथरूम फ़िटिंग चेकलिस्ट',
+    'Kitchen refresh on a budget': 'कम बजट में नया किचन',
+    G + 'Visit the shop</span>': G + 'दुकान पर आइए</span>', 'See ' + G + 'the store</span>': G + 'दुकान</span> देखें',
+    'Send your ' + G + 'list first</span>': 'पहले अपनी ' + G + 'लिस्ट भेजें</span>', 'Send my list': 'मेरी लिस्ट भेजें',
+    'Ask on WhatsApp': 'WhatsApp पर पूछें', 'Call the shop': 'दुकान पर कॉल करें', 'Send a photo': 'फ़ोटो भेजें',
+    # colour studio
+    G + 'Colour Studio</span>': G + 'कलर स्टूडियो</span>',
+}
+HI.update({
+    G + 'Finishes worthy</span><em>of the home you dream of.</em>': G + 'आपके सपनों के घर</span><em>के लिए बेहतरीन फ़िनिश।</em>',
+    'Signature paints, sculpted bath fittings and trusted building essentials – hand-picked from India’s finest brands, with honest advice at our counter.':
+        'बेहतरीन पेंट, सुंदर बाथ फ़िटिंग और भरोसेमंद बिल्डिंग सामान – भारत के सबसे अच्छे ब्रांड से चुने हुए, और हमारे काउंटर पर ईमानदार सलाह।',
+    'Paints, bath fittings, pipes, waterproofing and tools – shown beautifully, explained simply. Tap any product to see where it is used and enquire in one tap.':
+        'पेंट, बाथ फ़िटिंग, पाइप, वॉटरप्रूफ़िंग और टूल्स – आसान भाषा में। किसी भी प्रोडक्ट पर टैप करें, देखें वह कहाँ काम आता है, और एक टैप में पूछें।',
+    'Start with the room. We’ll show you the paints, fittings and fixes that suit it.': 'कमरा चुनें – हम उसके लिए सही पेंट, फ़िटिंग और रिपेयर सामान दिखाएँगे।',
+    'Paints, bath fittings, pipes, waterproofing and tools from the brands we trust – shown beautifully, explained simply.':
+        'भरोसेमंद ब्रांड के पेंट, बाथ फ़िटिंग, पाइप, वॉटरप्रूफ़िंग और टूल्स – आसान भाषा में।',
+    'Seepage on a wall, a dripping tap, rust on the gate? Describe it in your own words and we’ll suggest the right fix.':
+        'दीवार में सीलन, टपकता नल, गेट पर जंग? अपने शब्दों में लिखें – हम सही उपाय बताएँगे।',
+    'CPVC and uPVC water lines, SWR drainage, borewell column and casing pipes, water tanks, valves and solvent cement – from the brands plumbers trust. Not sure which pipe? Start with the guide below.':
+        'CPVC और uPVC पानी की लाइन, SWR ड्रेनेज, बोरवेल कॉलम और केसिंग पाइप, पानी की टंकी, वाल्व और सॉल्वेंट सीमेंट – प्लंबर के भरोसेमंद ब्रांड। कौन-सा पाइप लें, पता नहीं? नीचे दी गई गाइड से शुरू करें।',
+    'Pick the job. We’ll show the right type of pipe, the products to look at and what to tell us so you get the right sizes.':
+        'काम चुनें – हम सही पाइप, देखने लायक प्रोडक्ट और सही साइज़ के लिए क्या बताना है, यह दिखाएँगे।',
+    'Leaking roof? Damp wall? Dripping pipe? Loose tile? Tell us the job and we’ll show you exactly what fixes it – from the brands every mistri trusts.':
+        'छत टपक रही है? दीवार में सीलन? पाइप लीक? टाइल ढीली? काम बताइए – हम दिखाएँगे कि उसे क्या ठीक करेगा, हर मिस्त्री के भरोसेमंद ब्रांड से।',
+    '1 · Pick the problem. 2 · Tell us how big it is. We’ll show the products that fix it – tap any one for details or to compare.':
+        '1 · समस्या चुनें। 2 · बताएँ काम कितना बड़ा है। हम सही प्रोडक्ट दिखाएँगे – डिटेल या तुलना के लिए टैप करें।',
+    'Painting a room, stopping a leak or planning a bathroom? Start here – simple steps, the right products, and a WhatsApp away if you get stuck.':
+        'कमरा पेंट करना है, लीकेज रोकना है या बाथरूम बनाना है? यहाँ से शुरू करें – आसान स्टेप, सही प्रोडक्ट, और अटकें तो बस एक WhatsApp दूर।',
+    'Open every day · 9 AM – 9 PM. Come in for honest advice, see the products in person and get your shade tinted while you wait.':
+        'हर दिन खुला · सुबह 9 से रात 9 बजे तक। आइए, ईमानदार सलाह लें, प्रोडक्ट खुद देखें और अपना शेड सामने तैयार करवाएँ।',
+    'Open every day · 9 AM – 9 PM. Ask on WhatsApp or drop in – here’s what we do for you.':
+        'हर दिन खुला · सुबह 9 से रात 9 बजे तक। WhatsApp पर पूछें या दुकान पर आएँ – हम आपके लिए यह करते हैं।',
+    'Pick a wall, pick a colour and watch the room change. Or upload a photo of your own room or house and tap a wall to paint it. Then visit us – we tint your shade on our Shalimar colour machine while you wait.':
+        'दीवार चुनें, रंग चुनें और कमरा बदलता देखें। या अपने कमरे या घर की फ़ोटो डालें और दीवार पर टैप करके रंग देखें। फिर दुकान पर आएँ – हम शालीमार मशीन पर आपका शेड सामने तैयार करते हैं।',
+    'Three great paint houses under one roof – Asian Paints, Shalimar and British Paints. Choose a house to explore its full range, or let us find the right paint from each.':
+        'तीन बड़े पेंट ब्रांड एक ही छत के नीचे – एशियन पेंट्स, शालीमार और ब्रिटिश पेंट्स। ब्रांड चुनें या हमें आपके लिए सही पेंट ढूँढने दें।',
+    'Tell us what you are painting and what matters most – we’ll show the product we would recommend from each paint house.':
+        'बताइए क्या पेंट करना है और आपके लिए क्या ज़रूरी है – हम हर ब्रांड से सही प्रोडक्ट सुझाएँगे।',
+})
+TAGS = 'h1|h2|h3|a|button|p|span|small|b|li'
+_RX = [(re.compile(r'(<(' + TAGS + r')\b(?![^>]*data-hi)[^>]*)>(' + re.escape(k) + r')(</\2>)'), html.escape(v, quote=True)) for k, v in HI.items()]
+
+
+def add_hi(text):
+    for rx, v in _RX:
+        text = rx.sub(lambda m: f'{m.group(1)} data-hi="{v}">{m.group(3)}{m.group(4)}', text)
+    return text

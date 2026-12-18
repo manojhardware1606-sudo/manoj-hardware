@@ -329,3 +329,14 @@ document.addEventListener('click', async ev => {
     else { await navigator.clipboard.writeText(url); b.textContent = 'Link copied ✓'; setTimeout(() => b.textContent = 'Share', 2000); }
   } catch (e) {}
 });
+
+// ------------------------------------------------------------------ shorter pages on phones: long shelves show 4, then "Show all"
+if (matchMedia('(max-width:700px)').matches) {
+  $$('.sgrid.tight').forEach(g => {
+    const n = g.children.length; if (n <= 6) return;
+    g.classList.add('clip');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn more-btn'; b.textContent = `Show all ${n}`;
+    b.addEventListener('click', () => { g.classList.remove('clip'); b.remove(); });
+    g.after(b);
+  });
+}

@@ -84,3 +84,13 @@ Rebuild everything: `python3 tools/paints.py && python3 tools/sanitary.py && pyt
 - Fonts: Cinzel and Cormorant Garamond for headings, Manrope for text, with Noto Serif Devanagari and Mukta for Hindi (use `lang="hi"` or class `hi`).
 - Logo: the shop's MHW monogram, `img/logo.webp` (light backgrounds) and `img/logo-dk.webp` (dark).
 - Scroll animations only hide content once JavaScript runs, and show everything after 2.5 s if scripts are slow.
+
+## Stages 3–4 (Dec 2026)
+
+- Menu by customer need: Paints · Bath & Sanitary · Pipes & Plumbing · Fix & Waterproof · Tools & Hardware · Colour Studio · Ideas & Guides · Visit Us.
+- `tools/pipes.py` builds `data/pipes.json` and `img/pipes/` (Astral + Finolex). Page: `/products/pipes/` with the pipe guide and the WhatsApp enquiry helper (`assets/guide.js`).
+- `/products/fix-waterproof/` replaces `/products/pidilite/` (redirect keeps `#p=` deep links): job finder (job + size), compare, coverage calculator.
+- `/ideas/` (guides) and `/visit/` (hours 9 AM–9 PM daily, open-now badge, map, services).
+- English/Hindi switch: `tools/hindi.py` holds the Hindi text; `write()` adds `data-hi` attributes and `assets/lang.js` swaps them (choice saved in localStorage `mh-lang`).
+- On phones, long product shelves show 4 cards and a "Show all" button.
+- Still to come from the shop: real shop photos (`img/shop/<key>.webp`, see SHOT-LIST.md), MR. SEALER and K2 product details.
