@@ -16,7 +16,9 @@ const rank = x => x.rank ?? TR[x.tier] ?? 5;
 const RANGE = Object.fromEntries(DATA.ranges.map(r => [r[0], r[1]]));
 const MAXW = Math.max(10, ...ITEMS.map(x => x.warranty || 0));
 const label = x => x.brand === 'Hardware' ? x.name : `${x.name} (${x.brand})`;
-const waLink = x => `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Manoj Hardware, I'm interested in ${label(x)}. Please share details.`)}`;
+// every enquiry carries a link to the product's photo card, so WhatsApp shows the shop the exact product
+const photo = x => `\n\nProduct photo: https://manoj-hardware.vercel.app/p/${x.id}/`;
+const waLink = x => `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Manoj Hardware, I'm interested in ${label(x)}. Please share details.` + photo(x))}`;
 const note = x => (DATA.notes || {})[x.brand] || '';
 const cmp = new Set();
 const unitWord = (u, n) => u === 'kg' ? 'kg' : (n === 1 ? 'litre' : 'litres');
@@ -122,7 +124,7 @@ function openProduct(id, push = true) {
     im.src = g.src; im.width = g.w; im.height = g.h;
     $('#dcap', body).textContent = g.label || x.name;
     $$('.th', body).forEach(t => t.classList.toggle('on', t === b));
-    $('#dwa', body).href = `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Manoj Hardware, I'm interested in ${g.label && g.label !== x.name ? g.label + ' – ' : ''}${label(x)}. Please share details.`)}`;
+    $('#dwa', body).href = `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Manoj Hardware, I'm interested in ${g.label && g.label !== x.name ? g.label + ' – ' : ''}${label(x)}. Please share details.` + photo(x))}`;
   }));
   if (push) { const u = location.pathname + '#p=' + id; if (openId === null) history.pushState({ sp: id }, '', u); else history.replaceState({ sp: id }, '', u); }
   openId = id;
@@ -272,7 +274,7 @@ if (tray) {
       $('#cUnit').textContent = q ? `${unitWord(q.unit, 2)} · ${q.coats} coat${q.coats > 1 ? 's' : ''} · ${Math.round(area)} sq ft` : 'Enter your room size';
       const p = q ? packsFor(x, q.hi) : '';
       $('#cPacks').textContent = (p ? `Suggested packs: ${p}.` : '') + (q ? twoCoat(x, q) : '');
-      $('#cWa').href = q ? `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Manoj Hardware, I need ${label(x)} for about ${Math.round(area)} sq ft – roughly ${fmt(q.hi)} ${unitWord(q.unit, 2)}. Please share details.`)}` : waLink(x);
+      $('#cWa').href = q ? `https://wa.me/${WA}?text=${encodeURIComponent(`Hi Manoj Hardware, I need ${label(x)} for about ${Math.round(area)} sq ft – roughly ${fmt(q.hi)} ${unitWord(q.unit, 2)}. Please share details.` + photo(x))}` : waLink(x);
     }
     [sel, L, W, H, A, ceil].forEach(i => i.addEventListener('input', calc));
     calc();
@@ -323,7 +325,7 @@ window.addEventListener('hashchange', () => {
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('[data-share]'); if (!b) return;
   const x = BY.get(b.dataset.share); if (!x) return;
-  const url = location.origin + (x.page || location.pathname) + '#p=' + x.id, title = label(x) + ' – Manoj Hardware, Ujjain';
+  const url = location.origin + '/p/' + x.id + '/', title = label(x) + ' – Manoj Hardware, Ujjain';
   try {
     if (navigator.share) await navigator.share({ title, text: x.tagline || title, url });
     else { await navigator.clipboard.writeText(url); b.textContent = 'Link copied ✓'; setTimeout(() => b.textContent = 'Share', 2000); }

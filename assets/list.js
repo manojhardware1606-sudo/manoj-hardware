@@ -19,7 +19,7 @@ document.body.append(pill, box);
 
 function msg() {
   const note = box.querySelector('#mlnote').value.trim();
-  return 'Hi Manoj Hardware, please share details for these items:\n' + list.map((x, i) => `${i + 1}. ${x.name}`).join('\n') + (note ? `\nNote: ${note}` : '');
+  return 'Hi Manoj Hardware, please share details for these items:\n' + list.map((x, i) => `${i + 1}. ${x.name}\n   Photo: https://manoj-hardware.vercel.app/p/${x.id}/`).join('\n') + (note ? `\nNote: ${note}` : '');
 }
 function paint() {
   pill.hidden = !list.length;

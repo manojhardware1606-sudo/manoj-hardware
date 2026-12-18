@@ -1272,6 +1272,41 @@ def helper_index():
     return out
 
 
+def share_pages(idx):
+    """One tiny page per product at /p/<id>/ whose link preview carries the product photo, so a WhatsApp
+    enquiry shows the shop exactly which product the customer means. Visitors are sent on to the product."""
+    from PIL import Image
+    if os.path.isdir(P('p')):
+        shutil.rmtree(P('p'))
+    os.makedirs(P('img/wa'), exist_ok=True)
+    keep = set()
+    for x in idx:
+        i = x['id']; jpg = f'img/wa/{i}.jpg'; keep.add(f'{i}.jpg')
+        src = P(x['image'].lstrip('/'))
+        if not os.path.exists(P(jpg)) or os.path.getmtime(P(jpg)) < os.path.getmtime(src):
+            im = Image.open(src).convert('RGBA'); im.thumbnail((400, 400), Image.LANCZOS)
+            card = Image.new('RGBA', (800, 420), (250, 247, 242, 255))
+            card.alpha_composite(im, ((800 - im.width) // 2, (420 - im.height) // 2))
+            card.convert('RGB').save(P(jpg), quality=80, optimize=True)
+        name = html.escape(x['name'] + (f" ({x['brand']})" if x.get('brand') and x['brand'] not in x['name'] and x['brand'] != 'Hardware' else ''))
+        tag = html.escape(x.get('tagline', ''))
+        to = html.escape(x['url'])
+        write(f'p/{i}/index.html', f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{name} | Manoj Hardware, Ujjain</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{to.split('#')[0]}">
+<meta name="description" content="{tag}"><meta property="og:type" content="product"><meta property="og:site_name" content="Manoj Hardware, Ujjain">
+<meta property="og:title" content="{name}"><meta property="og:description" content="{tag}"><meta property="og:url" content="{SITE}/p/{i}/">
+<meta property="og:image" content="{SITE}/{jpg}"><meta property="og:image:width" content="800"><meta property="og:image:height" content="420">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/mark.webp">
+<style>body{{margin:0;font:18px/1.5 system-ui,sans-serif;background:#FAF7F2;color:#0B1F3A;text-align:center;padding:40px 20px}}img{{max-width:min(90vw,400px);height:auto}}a{{color:#8A6420}}</style>
+<script>location.replace("{to}")</script></head>
+<body><img src="/{jpg}" alt="{name}" width="800" height="420"><h1 style="font-size:22px">{name}</h1><p><a href="{to}">See this product at Manoj Hardware →</a></p></body></html>
+""")
+    for f in os.listdir(P('img/wa')):
+        if f not in keep:
+            os.remove(P('img/wa', f))
+
+
 def old_redirects():
     """The previous version had one page per product (/products/<id>/) and /shalimar/ – send them to the new homes."""
     page_redirect('shalimar/index.html', '/products/paints/shalimar/')
@@ -1312,6 +1347,7 @@ def main():
     page_paints(); page_bath(); page_hardware(); page_pipes(); page_fix(); page_visit(); page_ideas(); page_hub(); page_home(); page_404(); page_colour()
     n_old = old_redirects()
     idx = helper_index()
+    share_pages(idx)
     urls = ['/', '/products/', '/products/paints/'] + [f'/products/paints/{B["key"]}/' for B in PAINTS] + ['/products/sanitary/', '/products/hardware/', '/products/fix-waterproof/', '/products/pipes/', '/colour/', '/ideas/', '/visit/']
     open(P('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                      ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
