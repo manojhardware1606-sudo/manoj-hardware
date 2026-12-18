@@ -99,7 +99,7 @@ function detailHTML(x) {
       <button class="btn" type="button" data-addlist="${x.id}" data-name="${esc(label(x))}" data-img="${esc(x.image)}" data-url="${esc((x.page || location.pathname) + '#p=' + x.id)}">+ Add to my list</button>
       <button class="btn" type="button" data-share="${x.id}">Share</button>
       <a class="btn" href="tel:+919229435381">Call the shop</a>
-      ${paint && $('#tray') ? `<button class="btn" type="button" data-cmp="${x.id}" aria-pressed="${cmp.has(x.id)}">${cmp.has(x.id) ? 'Added to compare' : 'Add to compare'}</button>` : ''}
+      ${(paint || DATA.cmpAll) && $('#tray') ? `<button class="btn" type="button" data-cmp="${x.id}" aria-pressed="${cmp.has(x.id)}">${cmp.has(x.id) ? 'Added to compare' : 'Add to compare'}</button>` : ''}
       ${x.page && x.page !== location.pathname ? `<a class="btn" href="${x.page}">More from ${esc(brandShort)}</a>` : ''}
     </div>
     ${note(x) ? `<p class="fine">${esc(note(x))}</p>` : ''}
@@ -172,7 +172,7 @@ if (tray) {
     const xs = [...cmp].map(i => BY.get(i));
     const row = (h, f) => `<tr><th scope="row">${h}</th>${xs.map(x => `<td>${f(x) || '—'}</td>`).join('')}</tr>`;
     if (openId === null) lastFocus = document.activeElement;
-    body.innerHTML = `<span class="eyebrow">Side by side</span><h2 class="ttl" id="dlgtitle" style="font:600 clamp(26px,3.4vw,40px)/1.1 var(--serif);margin:14px 0 26px">Compare finishes</h2>
+    body.innerHTML = `<span class="eyebrow">Side by side</span><h2 class="ttl" id="dlgtitle" style="font:600 clamp(26px,3.4vw,40px)/1.1 var(--serif);margin:14px 0 26px">${esc(DATA.cmpTitle || 'Compare finishes')}</h2>
     <div class="ctwrap"><table class="ctab"><thead><tr><th></th>${xs.map(x => `<th scope="col"><img src="${x.image}" alt=""><b>${esc(x.name)}</b><span class="muted">${esc(x.brandShort || x.brand)}</span></th>`).join('')}</tr></thead><tbody>
     ${row('Range', x => esc(RANGE[x.range]) + (x.tierName ? `<br><span class="muted">${esc(x.tierName)}</span>` : ''))}
     ${row('Warranty', x => x.warranty ? `<span class="hl">${x.warranty} years</span>` : '')}

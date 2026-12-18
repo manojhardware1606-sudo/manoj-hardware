@@ -271,3 +271,43 @@ body.traying .fab{bottom:92px}
 .room .more{margin-top:auto;padding-top:10px;font:600 14px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between}
 @media(max-width:1000px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.rooms{grid-template-columns:1fr 1fr;gap:12px}.room .rt{padding:14px}.room p{display:none}.room h3{font-size:19px}.room .more{font-size:13px;letter-spacing:.06em}}
+
+/* ---------------- job guide + enquiry helper (pipes, fix & waterproof) ---------------- */
+.jg{max-width:1100px;margin:0 auto}
+.jg-tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.jg-t{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:104px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--s1);color:var(--ink);font:600 16px/1.25 var(--sans);text-align:left;cursor:pointer;box-shadow:var(--shadow);transition:.2s}
+.jg-t svg{width:30px;height:30px;color:var(--gold)}
+.jg-t small{font:400 14px/1.35 var(--sans);color:var(--mute)}
+.jg-t:hover{border-color:var(--line2)}
+.jg-t[aria-selected=true]{background:var(--navy);color:#F7F2E8;border-color:var(--navy)}
+.jg-t[aria-selected=true] svg{color:#D4AE63}.jg-t[aria-selected=true] small{color:#C9D1DC}
+.jg:not(.live) .jg-tabs{display:none}
+.jg-p{border:1px solid var(--line);border-radius:20px;background:var(--s1);box-shadow:var(--shadow);padding:clamp(20px,3.5vw,40px);margin-bottom:18px;scroll-margin-top:90px}
+.jg-p h3{font:600 clamp(24px,3vw,32px)/1.15 var(--display);margin:0 0 8px;color:var(--ink)}
+.jg-p .use{font-size:17.5px;color:var(--ink2);margin:0 0 14px;max-width:60em}
+.jg-p .use b{color:var(--ink)}
+.jg-p ul.tips{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:8px}
+.jg-p ul.tips li{position:relative;padding-left:26px;color:var(--ink2)}
+.jg-p ul.tips li:before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--gold-btn)}
+.jg-q{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.jg-q span{font:600 15px var(--sans);color:var(--ink);margin-right:4px}
+.jg-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:6px 0 20px}
+.jg-pick{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--s2);text-align:left;color:var(--ink);font:500 15.5px/1.3 var(--sans);cursor:pointer;min-height:76px}
+.jg-pick img{width:58px;height:58px;object-fit:contain;border-radius:10px;background:#fff;flex:none}
+.jg-pick small{display:block;font:400 13.5px/1.3 var(--sans);color:var(--mute);margin-top:2px}
+.jg-pick:hover{border-color:var(--line2)}
+.enq{text-align:left;max-width:980px;margin:0 auto;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);background:var(--s1);padding:clamp(20px,4vw,44px);display:grid;gap:20px;scroll-margin-top:90px}
+.enq .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.enq label,.enq .fl{display:grid;gap:8px;font:600 15px var(--sans);color:var(--ink)}
+.enq select,.enq input,.enq textarea{min-height:50px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);font:400 16.5px var(--sans);width:100%}
+.enq textarea{padding:12px 14px;min-height:84px;resize:vertical}
+.enq .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.enq .chips .opt{min-height:44px;padding:0 16px;font-size:15.5px}
+.enq .send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.enq-pv{white-space:pre-wrap;font:400 14.5px/1.5 var(--sans);color:var(--ink2);background:var(--s2);border:1px dashed var(--line2);border-radius:12px;padding:12px 14px;margin:0}
+.brandrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.brandrow .bc{border:1px solid var(--line);border-radius:16px;background:var(--s1);padding:20px;box-shadow:var(--shadow)}
+.brandrow .bc b{display:block;font:600 22px var(--display);color:var(--ink);margin-bottom:6px}
+.brandrow .bc p{margin:0;color:var(--ink2);font-size:15.5px}
+.brandrow .bc a{display:inline-block;margin-top:10px;font-weight:600;color:var(--gold)}
+@media (max-width:620px){.enq .two{grid-template-columns:1fr}.jg-tabs{grid-template-columns:1fr 1fr;gap:10px}.jg-t{min-height:96px;padding:14px}}

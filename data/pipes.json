@@ -1,0 +1,502 @@
+{
+ "key": "pipes",
+ "brand": "Pipes",
+ "ranges": [
+  [
+   "pp-hot",
+   "Hot & cold water lines",
+   "CPVC and PPR – for geyser lines, bathrooms and kitchens where hot water runs."
+  ],
+  [
+   "pp-cold",
+   "Cold water & tank lines",
+   "Lead-free uPVC – for overhead-tank lines, taps and drinking-water supply."
+  ],
+  [
+   "pp-drain",
+   "Drainage & SWR",
+   "Soil, waste and rain-water pipes – for toilets, bathrooms, kitchens and roof drains."
+  ],
+  [
+   "pp-bore",
+   "Borewell & submersible",
+   "Column pipes for submersible pumps and casing pipes for the bore."
+  ],
+  [
+   "pp-agri",
+   "Farm & garden",
+   "Pressure pipes for agriculture and irrigation lines."
+  ],
+  [
+   "pp-tank",
+   "Water tanks",
+   "Multi-layer roof tanks for clean, hygienic storage."
+  ],
+  [
+   "pp-join",
+   "Valves & solvent cement",
+   "Ball valves and the right solvent cement for each pipe."
+  ]
+ ],
+ "items": [
+  {
+   "id": "ast-cpvc-pro",
+   "name": "Astral CPVC Pro",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-hot",
+   "tagline": "CPVC hot & cold water plumbing system – Astral’s pipes and fittings for reliable, long-lasting plumbing.",
+   "features": [
+    "Made for hot and cold water",
+    "Pipes with matching fittings and brass-threaded adaptors"
+   ],
+   "best": [
+    "Geyser and solar-heater lines",
+    "Bathroom and kitchen concealed plumbing",
+    "Whole-house water supply in new homes"
+   ],
+   "image": "/img/pipes/ast-cpvc-pro.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "ast-hytherm-ppr",
+   "name": "Astral Hytherm PPR",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-hot",
+   "tagline": "Hytherm PPR – a hot & cold water plumbing system with heat-fused joints.",
+   "features": [
+    "PPR pipes and fittings for hot and cold water"
+   ],
+   "best": [
+    "Hot and cold water lines in homes",
+    "Projects that prefer fusion-welded joints"
+   ],
+   "image": "/img/pipes/ast-hytherm-ppr.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "fin-cpvc",
+   "name": "Finolex CPVC Pipes & Fittings",
+   "brand": "Finolex",
+   "brandShort": "Finolex",
+   "range": "pp-hot",
+   "tagline": "Finolex’s premium CPVC range – perfect for hot and cold water, and made to withstand higher temperatures than other plastic piping.",
+   "features": [
+    "Manufactured using lead-free compounds",
+    "UV stabilised",
+    "Leak-proof joints, free from corrosion",
+    "Certified by BIS, CIPET and CFTRI"
+   ],
+   "best": [
+    "Homes, high-rise buildings and hotels",
+    "Hospitals, schools and institutes",
+    "Hot water from geysers and solar heaters"
+   ],
+   "image": "/img/pipes/fin-cpvc.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#c8102e"
+  },
+  {
+   "id": "ast-aquarius",
+   "name": "Astral Aquarius uPVC",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-cold",
+   "tagline": "Lead-free uPVC piping for potable (drinking) water.",
+   "features": [
+    "Lead-free",
+    "Fire resistant and chemical resistant",
+    "Easy to install"
+   ],
+   "best": [
+    "Overhead tank to taps",
+    "Cold water lines in homes and shops",
+    "Drinking-water supply lines"
+   ],
+   "image": "/img/pipes/ast-aquarius.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "fin-astm",
+   "name": "Finolex ASTM Pipes & Fittings",
+   "brand": "Finolex",
+   "brandShort": "Finolex",
+   "range": "pp-cold",
+   "tagline": "Finolex ASTM pipes – made with high-grade raw material for carrying and distributing water in homes.",
+   "features": [
+    "Pipes with a full set of fittings"
+   ],
+   "best": [
+    "Cold water supply in homes",
+    "Tank lines and taps"
+   ],
+   "image": "/img/pipes/fin-astm.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#c8102e"
+  },
+  {
+   "id": "ast-drainmaster",
+   "name": "Astral Drainmaster SWR",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-drain",
+   "tagline": "Superior PVC SWR drainage system – for efficient waste disposal without blockage or leaks.",
+   "features": [
+    "Soil, waste and rain-water (SWR) pipes and fittings"
+   ],
+   "best": [
+    "Toilet and bathroom drainage",
+    "Kitchen waste lines",
+    "Rain-water down pipes"
+   ],
+   "image": "/img/pipes/ast-drainmaster.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "ast-drain-pro",
+   "name": "Astral Drain Pro SWR",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-drain",
+   "tagline": "Advanced PP SWR system with 3-layer technology – designed for efficient waste management in homes and buildings.",
+   "features": [
+    "3-layer technology",
+    "Designed to be durable and leak-proof"
+   ],
+   "best": [
+    "Residential and commercial drainage",
+    "Multi-storey building stacks"
+   ],
+   "image": "/img/pipes/ast-drain-pro.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "ast-silencio",
+   "name": "Astral Silencio Low-Noise",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-drain",
+   "tagline": "High-density, low-noise PP drainage – enjoy a quieter home.",
+   "features": [
+    "Noise-reducing drainage pipes",
+    "Easy installation"
+   ],
+   "best": [
+    "Bedrooms and living areas near drain stacks",
+    "Apartments and hotels"
+   ],
+   "image": "/img/pipes/ast-silencio.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "fin-swr",
+   "name": "Finolex SWR Pipes & Fittings",
+   "brand": "Finolex",
+   "brandShort": "Finolex",
+   "range": "pp-drain",
+   "tagline": "Finolex SWR pipes and fittings – made for efficient removal of waste in the drainage system.",
+   "features": [
+    "High-grade raw material"
+   ],
+   "best": [
+    "Toilet, bathroom and kitchen drainage",
+    "Rain-water pipes"
+   ],
+   "image": "/img/pipes/fin-swr.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#c8102e"
+  },
+  {
+   "id": "ast-borewell",
+   "name": "Astral Bore-well Column Pipes",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-bore",
+   "tagline": "Lead-free uPVC column pipes for submersible pumps.",
+   "features": [
+    "Lead-free and free from heavy metals – for pure, safe water"
+   ],
+   "best": [
+    "Lowering a submersible pump into the bore",
+    "Homes, farms and buildings with a borewell"
+   ],
+   "image": "/img/pipes/ast-borewell.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "ast-casewell",
+   "name": "Astral Case-Well Casing Pipes",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-bore",
+   "tagline": "uPVC casing pipes for borewells, in plain and screen (slotted) types.",
+   "features": [
+    "Plain and screen/slotted types",
+    "Used for casing in ground-water percolation"
+   ],
+   "best": [
+    "Lining a new borewell",
+    "Keeping soil and stones out of the bore"
+   ],
+   "image": "/img/pipes/ast-casewell.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "fin-column",
+   "name": "Finolex Column Pipes",
+   "brand": "Finolex",
+   "brandShort": "Finolex",
+   "range": "pp-bore",
+   "tagline": "PVC-U column pipes for drawing water from bore wells.",
+   "features": [
+    "Lead-free compound",
+    "Made on advanced CNC machines"
+   ],
+   "best": [
+    "Submersible pump installations",
+    "Home and farm borewells"
+   ],
+   "image": "/img/pipes/fin-column.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#c8102e"
+  },
+  {
+   "id": "fin-casing",
+   "name": "Finolex Casing Pipes",
+   "brand": "Finolex",
+   "brandShort": "Finolex",
+   "range": "pp-bore",
+   "tagline": "Casing and ribbed screen pipes from a special lead-free PVC-U compound.",
+   "features": [
+    "Ideal for hard, salty, sandy or chemically aggressive water"
+   ],
+   "best": [
+    "Lining a new borewell"
+   ],
+   "image": "/img/pipes/fin-casing.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#c8102e"
+  },
+  {
+   "id": "ast-aquasafe",
+   "name": "Astral Aquasafe",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-agri",
+   "tagline": "Lead-free uPVC pressure piping system for agriculture.",
+   "features": [
+    "Leak-proof performance, high strength and long-lasting"
+   ],
+   "best": [
+    "Irrigation main lines",
+    "Farm water supply from pump to field"
+   ],
+   "image": "/img/pipes/ast-aquasafe.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "fin-agri",
+   "name": "Finolex Agriculture Pipes",
+   "brand": "Finolex",
+   "brandShort": "Finolex",
+   "range": "pp-agri",
+   "tagline": "An extensive range of PVC-U pressure pipes and fittings designed for agriculture.",
+   "features": [
+    "Pipes with matching fittings"
+   ],
+   "best": [
+    "Irrigation and farm water lines"
+   ],
+   "image": "/img/pipes/fin-agri.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#c8102e"
+  },
+  {
+   "id": "ast-cleo",
+   "name": "Astral Cleo 4-Layer Tank",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-tank",
+   "tagline": "4-layer water tank with Anti-Viral Copper Shield – UV protection and a food-grade inner layer.",
+   "features": [
+    "4 layers",
+    "Anti-Viral Copper Shield",
+    "UV protection and food-grade inner layer",
+    "Available in multiple sizes"
+   ],
+   "best": [
+    "Roof-top tanks for homes",
+    "Hygienic drinking-water storage"
+   ],
+   "image": "/img/pipes/ast-cleo.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "ast-vito",
+   "name": "Astral Vito 3-Layer Tank",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-tank",
+   "tagline": "3-layer water tank with Anti-Viral Copper Shield for hygienic, safe storage.",
+   "features": [
+    "3 layers",
+    "Anti-Viral Copper Shield"
+   ],
+   "best": [
+    "Roof-top tanks for homes"
+   ],
+   "image": "/img/pipes/ast-vito.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "ast-sylo",
+   "name": "Astral Sylo 2-Layer Tank",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-tank",
+   "tagline": "2-layer roto-moulded water tank – strong construction for long-lasting use.",
+   "features": [
+    "2 layers, roto-moulded"
+   ],
+   "best": [
+    "Everyday home water storage"
+   ],
+   "image": "/img/pipes/ast-sylo.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "ast-ball-valve",
+   "name": "Astral Ball Valves",
+   "brand": "Astral",
+   "brandShort": "Astral",
+   "range": "pp-join",
+   "tagline": "Thermoplastic true-union ball valves for reliable shut-off.",
+   "features": [
+    "Corrosion-resistant",
+    "Easy to install"
+   ],
+   "best": [
+    "Main shut-off on tank and pump lines",
+    "Isolating a section of plumbing for repair"
+   ],
+   "image": "/img/pipes/ast-ball-valve.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#0b5aa6"
+  },
+  {
+   "id": "fin-cpvc-cement",
+   "name": "Finolex CPVC Solvent Cement",
+   "brand": "Finolex",
+   "brandShort": "Finolex",
+   "range": "pp-join",
+   "tagline": "Orange heavy-bodied solvent cement for CPVC hot & cold water pipes.",
+   "features": [
+    "Made under licence from Invogue Labs Inc., USA"
+   ],
+   "best": [
+    "Joining CPVC pipes and fittings"
+   ],
+   "image": "/img/pipes/fin-cpvc-cement.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#c8102e"
+  },
+  {
+   "id": "fin-pvcu-cement",
+   "name": "Finolex PVC-U Solvent Cement",
+   "brand": "Finolex",
+   "brandShort": "Finolex",
+   "range": "pp-join",
+   "tagline": "Clear, medium-bodied solvent cement for PVC-U plumbing up to 50 mm.",
+   "features": [
+    "Clear, medium bodied",
+    "Heavy-duty version for pipes above 50 mm"
+   ],
+   "best": [
+    "Joining uPVC water-line pipes and fittings"
+   ],
+   "image": "/img/pipes/fin-pvcu-cement.webp",
+   "w": 1000,
+   "h": 1000,
+   "gallery": [],
+   "stage": "studio",
+   "accent": "#c8102e"
+  }
+ ],
+ "notes": {
+  "Astral": "Product names and descriptions are from Astral Pipes’ official website (astralpipes.com).",
+  "Finolex": "Product names and descriptions are from Finolex Pipes’ official website (finolexpipes.com)."
+ }
+}
