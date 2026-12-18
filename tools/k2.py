@@ -1,16 +1,16 @@
-"""K2 (Konkem Industries) range for the Fix & Waterproof page: product names, uses and pack photos
-taken from the K2 product list the shop received. Only names, uses and photos are used – no prices,
+"""K2 (Konkem Industries) range for the Fix & Waterproof page: product names, uses taken from the K2 product list the shop received;
+pack photos from K2's official website (konkem.com). Only names, uses and photos are used – no prices,
 pack rates or tax figures. Writes data/k2.json and img/k2/*.webp."""
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'imgkit'))
-from studio import studio, big
+from studio import from_rgba, big
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 SRC = P('data/sources/k2')
 OUT = P('img/k2'); os.makedirs(OUT, exist_ok=True)
 
-NOTE = 'K2 product names, uses and pack photos are from the K2 (Konkem Industries) product list. Uses are general guidance – ask us for the right product for your job.'
+NOTE = 'K2 product names and uses are from the K2 (Konkem Industries) product list; pack photos are from K2’s official website, konkem.com. Uses are general guidance – ask us for the right product for your job.'
 
 # id, range (Fix & Waterproof shelf), name, source image, tagline, features, best-for
 ITEMS = [
@@ -122,7 +122,7 @@ PHOTO = {'k2-tile-tools'}  # in-use photo, not a pack: keep the scene, just squa
 def main():
     items = []
     for i, r, name, img, tag, feat, best in ITEMS:
-        src = os.path.join(SRC, img + '.png')
+        src = os.path.join(SRC, 'web', i + '.png')  # official pack shot from konkem.com
         out = os.path.join(OUT, i + '.webp')
         if not os.path.exists(out):
             if i in PHOTO:
@@ -130,7 +130,7 @@ def main():
                 im = im.crop(((im.width - s) // 2, (im.height - s) // 2, (im.width + s) // 2, (im.height + s) // 2)).resize((1000, 1000))
                 im.save(out, quality=82)
             else:
-                studio(src, out, 1000, 1000, fill=0.78)
+                from_rgba(src, out, 1000, 1000, fill=0.78)
         items.append(dict(id=i, name=name, brand='K2', brandShort='K2', range=r, tagline=tag, features=feat, best=best,
                           image=f'/img/k2/{i}.webp', w=1000, h=1000, gallery=[], stage='studio', accent='#0d5c63'))
         print(i)

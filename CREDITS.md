@@ -41,4 +41,4 @@ Uses the Pidilite pack photos (pidilite.com) plus Shalimar Paints and British Pa
 
 ## K2 (Fix & Waterproof)
 
-K2 (Konkem Industries) product names, uses and pack photos come from the K2 product list supplied to the shop. Photos were upscaled and placed on the site's studio backdrop (tools/k2.py). Only names, uses and photos are used.
+K2 (Konkem Industries) product names and uses come from the K2 product list supplied to the shop. Pack photos are the official ones from K2's website, konkem.com, placed on the site's studio backdrop (tools/k2.py). No prices are used.

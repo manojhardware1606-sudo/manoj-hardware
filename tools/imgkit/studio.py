@@ -125,6 +125,27 @@ def cutout(path, model='rrdb'):
 
 def studio(path, out, W=1200, H=1200, fill=0.74, model='rrdb', base_y=0.86):
     im, m = cutout(path, model)
+    return compose(im, m, out, W, H, fill, base_y)
+
+
+def from_rgba(path, out, W=1200, H=1200, fill=0.74, model='rrdb', base_y=0.86):
+    """Official pack shot that already has a transparent background: upscale it and place it on the studio backdrop."""
+    src = Image.open(path).convert('RGBA')
+    a = src.getchannel('A'); bb = a.point(lambda v: 255 if v > 8 else 0).getbbox()
+    p = 6; bb = (max(0, bb[0] - p), max(0, bb[1] - p), min(src.width, bb[2] + p), min(src.height, bb[3] + p))
+    src = src.crop(bb); a = src.getchannel('A')
+    flat_ = Image.new('RGB', src.size, 'white'); flat_.paste(src, mask=a)
+    key = hashlib.md5((path + model + 'rgba').encode()).hexdigest()[:16]
+    c = os.path.join(CACHE, key + '.png')
+    if os.path.exists(c):
+        im = Image.open(c).convert('RGB')
+    else:
+        im = upscale(flat_, model); im.save(c)
+    m = a.resize(im.size, Image.LANCZOS)
+    return compose(im, m, out, W, H, fill, base_y)
+
+
+def compose(im, m, out, W=1200, H=1200, fill=0.74, base_y=0.86):
     bb = m.point(lambda v: 255 if v > 40 else 0).getbbox()
     if not bb: return None
     im, m = im.crop(bb), m.crop(bb)
