@@ -252,3 +252,22 @@ body.traying .fab{bottom:92px}
 /* readable minimums: badges and labels never below 14px */
 .sc .count,.tierchip,.ribbon,.stats span,.seg-h .n small,.calc label,.mini label,.tile span{font-size:14px}
 .cs-s span{font-size:14px;bottom:-22px}
+/* collection tiles with lifestyle photos + product chips */
+.btile .im.lifeim{height:auto;aspect-ratio:16/10;padding:0;display:block;background:#0B1F3A}
+.btile .im.lifeim>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;filter:none;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.btile:hover .im.lifeim>img{transform:scale(1.04)}
+.chips3{position:absolute;left:14px;bottom:14px;display:flex;gap:8px}
+.chips3 img,.btile .im .chips3 img:nth-child(2){position:static;width:64px!important;height:64px!important;max-width:none!important;max-height:none!important;object-fit:contain;background:#fff;border-radius:12px;padding:6px;box-shadow:0 8px 18px -6px rgba(11,31,58,.45);filter:none;mix-blend-mode:normal}
+/* room tiles on the home page */
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.room{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--s1);border:1px solid var(--line);border-radius:var(--rc);overflow:hidden;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.room:hover{transform:translateY(-4px);box-shadow:var(--shadow-hi)}
+.room .ri{aspect-ratio:4/3;overflow:hidden}
+.room .ri img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.room:hover .ri img{transform:scale(1.05)}
+.room .rt{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.room h3{font-size:clamp(22px,2.2vw,26px)}
+.room p{margin:0;color:var(--mute);font-size:16.5px;line-height:1.5}
+.room .more{margin-top:auto;padding-top:10px;font:600 14px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between}
+@media(max-width:1000px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.rooms{grid-template-columns:1fr 1fr;gap:12px}.room .rt{padding:14px}.room p{display:none}.room h3{font-size:19px}.room .more{font-size:13px;letter-spacing:.06em}}

@@ -11,5 +11,20 @@
 - `img/logo*.webp`: the Manoj Hardware MHW monogram.
 
 ## Lifestyle photos
-None yet. Every lifestyle photo added to the site must be free for commercial use (for example the Unsplash or
-Pexels licence) and is listed here with its photographer and source link.
+All from Unsplash, used under the Unsplash License (free for commercial use, no permission needed:
+https://unsplash.com/license). Only free images (images.unsplash.com) are used – never Unsplash+.
+Resized and converted to WebP by us. Thank you to the photographers on Unsplash.
+
+| File | Where it is used | Source | Original |
+|------|------------------|--------|----------|
+| `img/life/living.webp` | Home – Living room tile; Collections banner | Unsplash | https://images.unsplash.com/photo-1600210492486-724fe5c67fb0 |
+| `img/life/bedroom-accent.webp` | Paints banner; Paint collection tile | Unsplash | https://images.unsplash.com/photo-1616594039964-ae9021a400a0 |
+| `img/life/bedroom-sage.webp` | Bedroom tile; Colour Studio banner | Unsplash | https://images.unsplash.com/photo-1615874959474-d609969a20ed |
+| `img/life/exterior.webp` | Outside walls tile | Unsplash | https://images.unsplash.com/photo-1600585154340-be6161a56a0c |
+| `img/life/bathroom.webp` | Bath banner; Bathroom tile | Unsplash | https://images.unsplash.com/photo-1584622650111-993a426fbf0a |
+| `img/life/bathroom-white.webp` | Bath collection tile | Unsplash | https://images.unsplash.com/photo-1620626011761-996317b8d101 |
+| `img/life/kitchen.webp` | Kitchen tile | Unsplash | https://images.unsplash.com/photo-1556911220-bff31c812dba |
+| `img/life/painter.webp` | Adhesives & waterproofing collection tile | Unsplash | https://images.unsplash.com/photo-1562259949-e8e7689d7828 |
+| `img/life/pipes.webp` | Leaks & repairs tile | Unsplash | https://images.unsplash.com/photo-1607472586893-edb57bdc0e39 |
+| `img/life/carpenter.webp` | Hardware banner; Hardware collection tile | Unsplash | https://images.unsplash.com/photo-1589939705384-5185137a7f0f |
+| `img/life/repair.webp` | Pidilite banner | Unsplash | https://images.unsplash.com/photo-1504148455328-c376907d081c |

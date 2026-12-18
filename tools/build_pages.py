@@ -228,6 +228,33 @@ form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 '''
 
 
+LIFE = json.load(open(P('data/life.json')))
+
+
+def life(k, alt='', sizes='100vw', lazy=True):
+    m = LIFE[k]
+    return (f'<img src="/img/life/{k}.sm.webp" srcset="/img/life/{k}.sm.webp 800w, /img/life/{k}.webp 1600w" sizes="{sizes}" '
+            f'alt="{alt}" width="{m["w"]}" height="{m["h"]}"{" loading=lazy" if lazy else " fetchpriority=high"} decoding="async">')
+
+
+def ph_bg(k):
+    return f'<div class="ph-bg" aria-hidden="true">{life(k, lazy=False)}</div>'
+
+
+ROOMS = [('living', 'Living room', 'Warm, washable finishes and the right sheen for every wall.', '/colour/', 'Try colours'),
+         ('bedroom-sage', 'Bedroom', 'Calm shades, low-odour emulsions and an accent wall that feels yours.', '/products/paints/', 'Find a paint'),
+         ('exterior', 'Outside walls', 'Weather-proof exterior paints that stay bright through the monsoon.', '/products/paints/shalimar/#finder', 'Exterior paints'),
+         ('bathroom', 'Bathroom', 'Showers, taps, basins and closets – chrome that lasts.', '/products/sanitary/', 'Bath fittings'),
+         ('kitchen', 'Kitchen', 'Sink taps, wall mixers and fittings for a kitchen that works hard.', '/products/sanitary/', 'Kitchen taps'),
+         ('pipes', 'Leaks &amp; repairs', 'Roof leaks, damp walls, dripping joints – fixed with the right product.', '/products/pidilite/', 'Fix a problem')]
+
+
+def room_tiles():
+    return '<div class="rooms">' + ''.join(
+        f'<a class="room rv" href="{u}"><div class="ri">{life(k, sizes="(max-width:700px) 92vw, (max-width:1100px) 46vw, 400px")}</div>'
+        f'<div class="rt"><h3>{t}</h3><p>{d}</p><span class="more">{c} <i aria-hidden="true">→</i></span></div></a>' for k, t, d, u, c in ROOMS) + '</div>'
+
+
 SHOTS = [('storefront', 'Storefront &amp; signboard', 'The shop from across the road, signboard readable'),
          ('tinting', 'Shalimar tinting machine', 'The machine mixing a shade, a tin under the nozzle'),
          ('counter', 'At the counter', 'The counter with a customer being helped'),
@@ -280,6 +307,12 @@ def page_home():
 <div class="sec-h rv"><span class="eyebrow">The Collections</span><h2>Four worlds, <span class="gold">one address</span></h2>
 <p class="lede">Paints, bath fittings and tools – shown beautifully, explained simply. Tap any product to see where it is used and enquire in one tap.</p></div>
 {collection_tiles()}
+</div></section>
+
+<section class="sec" id="rooms" style="padding-top:0"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Room by room</span><h2>What are you <span class="gold">working on?</span></h2>
+<p class="lede">Start with the room. We’ll show you the paints, fittings and fixes that suit it.</p></div>
+{room_tiles()}
 </div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap">
@@ -599,7 +632,7 @@ def page_paints():
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Paints', path)]))
     t += '<body data-page="paints">\n' + header('paints')
     t += f'''<main>
-<section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Paints</div>
+<section class="phero has-bg">{ph_bg("bedroom-accent")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Paints</div>
 <span class="eyebrow">Collection I</span><h1><span class="gold">The Paint Atelier</span></h1>
 <p class="lede">Three great paint houses under one roof – Asian Paints, Shalimar and British Paints. Choose a house to explore its full range, or let us find the right paint from each.</p>
 <div class="row-btns" style="justify-content:center;margin-top:30px"><a class="btn solid" href="#finder">Find my paint</a><a class="btn" href="#calculator">Paint calculator</a></div></div></section>
@@ -659,7 +692,7 @@ def page_bath():
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Bath & Plumbing', path)]))
     t += '<body data-page="bath">\n' + header('sanitary')
     t += f'''<main>
-<section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Bath &amp; Plumbing</div>
+<section class="phero has-bg">{ph_bg("bathroom")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Bath &amp; Plumbing</div>
 <span class="eyebrow">Collection II</span><h1><span class="gold">The Bath Collection</span></h1>
 <p class="lede">Showers, taps, basins, closets, jalis and pipes from Arygold, Aexolla and Florex. Tap any picture to see every design, where it is used – and enquire in one tap.</p>
 {howto('design')}</div></section>
@@ -691,7 +724,7 @@ def page_hardware():
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Hardware', path)]))
     t += '<body data-page="hardware">\n' + header('hardware')
     t += f'''<main>
-<section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Hardware</div>
+<section class="phero has-bg">{ph_bg("carpenter")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Hardware</div>
 <span class="eyebrow">Collection III</span><h1><span class="gold">The Builder’s Edit</span></h1>
 <p class="lede">{nb} Builder 2026 tools and abrasives, plus the everyday hardware every home and site needs. Tap any product to see what it does and where it is used.</p>
 {howto('tool')}</div></section>
@@ -730,7 +763,7 @@ def page_pidilite():
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Pidilite', path)]), og_img=items[0]['image'])
     t += '<body data-page="pidilite">\n' + header('pidilite')
     t += f"""<main>
-<section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Pidilite</div>
+<section class="phero has-bg">{ph_bg("repair")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Pidilite</div>
 <span class="eyebrow">Collection IV · Adhesives, sealants &amp; waterproofing</span><h1><span class="gold">The Pidilite Range</span></h1>
 <p class="lede">Fevicol, Fevikwik, M-Seal, Dr. Fixit, Roff and Araldite – {len(items)} products that join, seal, fix and waterproof. Not sure which one? Each card tells you exactly what it is for.</p>
 {howto()}</div></section>
@@ -760,8 +793,9 @@ def collection_tiles(h='h3'):
             'hardware': tile_imgs(HW['items'], ['b-flap-disc', 'b-hole-saw-11pc', 'b-magnetic-spirit-level']),
             'pidilite': tile_imgs(PID['items'], ['pid-fevicol-sh', 'pid-mseal-phataphat', 'pid-drfixit-lw-plus'])}
     out = []
+    photo = {'paints': 'bedroom-accent', 'sanitary': 'bathroom-white', 'hardware': 'carpenter', 'pidilite': 'painter'}
     for c, title, num, short, st in COLLS:
-        out.append(f'<a class="btile rv" href="/products/{c}/"><div class="im {st if st in ("light", "studio") else ""}"{" style=background:#001229" if st == "poster" else ""}>{imgs[c]}</div>'
+        out.append(f'<a class="btile life rv" href="/products/{c}/"><div class="im lifeim">{life(photo[c], sizes="(max-width:700px) 92vw, 600px")}<div class="chips3">{imgs[c]}</div></div>'
                    f'<div class="bt"><span class="eyebrow">Collection {num}</span><{h}>{e(title)}</{h}><p>{e(short)}</p><span class="more">Explore <i aria-hidden="true">→</i></span></div></a>')
     return '<div class="btiles four">' + ''.join(out) + '</div>'
 
@@ -795,7 +829,7 @@ def page_hub():
              'Explore the collection at Manoj Hardware, Ujjain: Asian Paints, Shalimar and British Paints; Arygold, Aexolla and Florex bath fittings; Builder tools and everyday hardware.',
              '/products/', crumbs_ld([('Home', '/'), ('Collections', '/products/')]) + BRAND_CSS)
     t += '<body data-page="hub">\n' + header('')
-    t += ('<main><section class="phero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Collections</div>'
+    t += ('<main><section class="phero has-bg">' + ph_bg('living') + '<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Collections</div>'
           '<span class="eyebrow">Curated in Ujjain</span><h1><span class="gold">The Collection</span></h1>'
           '<p class="lede">Paints, bath fittings, tools and Pidilite adhesives from the brands we trust – shown beautifully, explained simply.</p>' + BIGSEARCH + '</div></section>'
           f'<section class="sec"><div class="wrap">{collection_tiles("h2")}</div></section>'
