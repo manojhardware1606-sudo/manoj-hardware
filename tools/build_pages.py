@@ -28,7 +28,7 @@ CREST = ('<svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><defs><linea
          '<circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#cg)" stroke-width="1.2"/><circle cx="24" cy="24" r="19" fill="none" stroke="url(#cg)" stroke-width=".6" opacity=".6"/>'
          '<text x="24" y="29.5" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="15" font-weight="600" fill="url(#cg)" letter-spacing="1">MH</text></svg>')
 ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
-SEARCH_JS = '<script type="module" src="/assets/search.js"></script>\n'
+SEARCH_JS = '<script type="module" src="/assets/search.js"></script><script type="module" src="/assets/list.js"></script>\n'
 BIGSEARCH = ('<form class="bigsearch" data-searchform role="search">' + ICON_SEARCH +
              '<input type="search" name="q" placeholder="Search 450+ products – try “Fevicol”, “health faucet”, “nal”" aria-label="Search products">'
              '<button type="submit">Search</button></form>'

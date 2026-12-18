@@ -95,6 +95,8 @@ function detailHTML(x) {
     ${x.packs && x.packs.length ? `<h3>${paint ? 'Pack sizes' : 'Available in'}</h3><div class="sizes">${x.packs.map(p => `<span>${esc(p)}</span>`).join('')}</div>` : ''}
     <div class="ctas" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)">
       <a class="btn solid" id="dwa" href="${waLink(x)}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      <button class="btn" type="button" data-addlist="${x.id}" data-name="${esc(label(x))}" data-img="${esc(x.image)}" data-url="${esc((x.page || location.pathname) + '#p=' + x.id)}">+ Add to my list</button>
+      <button class="btn" type="button" data-share="${x.id}">Share</button>
       <a class="btn" href="tel:+919229435381">Call the shop</a>
       ${paint && $('#tray') ? `<button class="btn" type="button" data-cmp="${x.id}" aria-pressed="${cmp.has(x.id)}">${cmp.has(x.id) ? 'Added to compare' : 'Add to compare'}</button>` : ''}
       ${x.page && x.page !== location.pathname ? `<a class="btn" href="${x.page}">More from ${esc(brandShort)}</a>` : ''}
@@ -315,4 +317,14 @@ window.addEventListener('hashchange', () => {
   if (!location.hash.startsWith('#p=')) return;
   const id = decodeURIComponent(location.hash.slice(3));
   if (BY.has(id)) { history.replaceState(null, '', location.pathname); openProduct(id); }
+});
+
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-share]'); if (!b) return;
+  const x = BY.get(b.dataset.share); if (!x) return;
+  const url = location.origin + (x.page || location.pathname) + '#p=' + x.id, title = label(x) + ' – Manoj Hardware, Ujjain';
+  try {
+    if (navigator.share) await navigator.share({ title, text: x.tagline || title, url });
+    else { await navigator.clipboard.writeText(url); b.textContent = 'Link copied ✓'; setTimeout(() => b.textContent = 'Share', 2000); }
+  } catch (e) {}
 });

@@ -32,10 +32,33 @@ def big(path, model='rrdb', minside=900):
     return out
 
 
-def mask_white(im, thr=250):
+def strip_lines(fg):
+    """Remove thin straight catalogue rules/frames (horizontal or vertical), even where they touch the product."""
+    H, W = fg.shape; k = max(5, int(min(H, W) * 0.014))
+    hrun = ndimage.binary_opening(fg, structure=np.ones((1, int(W * 0.22)), bool))   # long horizontal runs
+    vrun = ndimage.binary_opening(fg, structure=np.ones((int(H * 0.22), 1), bool))   # long vertical runs
+    thick_v = ndimage.binary_opening(fg, structure=np.ones((k, 1), bool))           # vertically thick body
+    thick_h = ndimage.binary_opening(fg, structure=np.ones((1, k), bool))           # horizontally thick body
+    line = (hrun & ~thick_v) | (vrun & ~thick_h)
+    line = ndimage.binary_dilation(line, iterations=2) & fg
+    fg = fg & ~line
+    # drop specks left behind
+    lab, n = ndimage.label(fg)
+    if n:
+        sizes = ndimage.sum(fg, lab, range(1, n + 1)); keep = np.zeros(n + 1, bool); keep[1:] = sizes >= sizes.max() * 0.004
+        fg = keep[lab]
+    return fg
+
+
+def mask_white(im, thr=246, lines=False):
     """Background = near-white pixels connected to the border."""
     a = np.asarray(im, np.int16)
-    white = (a.min(axis=2) >= thr) & ((a.max(axis=2) - a.min(axis=2)) < 8)
+    mn = a.min(axis=2)
+    border = np.concatenate([mn[:4].ravel(), mn[-4:].ravel(), mn[:, :4].ravel(), mn[:, -4:].ravel()])
+    bgv = np.percentile(border, 40)
+    if 200 < bgv < thr + 4:
+        thr = int(bgv - 7)   # off-white catalogue page
+    white = (mn >= thr) & ((a.max(axis=2) - mn) < 16)
     lab, n = ndimage.label(white)
     border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     bg = np.isin(lab, list(border))
@@ -51,7 +74,13 @@ def mask_white(im, thr=250):
             bh, bw = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
             if (bw > 0.45 * W or bh > 0.45 * H) and sizes[i - 1] / (bh * bw) < 0.05:
                 keep[i] = False  # catalogue frame / rule line
+            elif (bw > 0.2 * W and bh < 0.015 * H) or (bh > 0.2 * H and bw < 0.015 * W):
+                keep[i] = False  # long thin rule line
+            elif lines and bw > 0.25 * W and bh < 0.05 * H and sizes[i - 1] / (bh * bw) > 0.55:
+                keep[i] = False  # flat catalogue bar under the product
+        # rule lines touching an object: clear near-empty rows/columns at the outer edges
         fg = keep[lab2]
+        if lines: fg = strip_lines(fg)
     fg = ndimage.binary_fill_holes(fg) if False else fg
     m = Image.fromarray((fg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.1))
     # soft alpha: also let near-white edge pixels fade (anti-alias halo removal)
@@ -85,9 +114,13 @@ def cutout(path, model='rrdb'):
             if os.path.exists(c): big_rgb = Image.open(c).convert('RGB')
             else: big_rgb = upscale(rgb, model if max(src.size) < 420 else 'srvgg'); big_rgb.save(c)
             a = a.resize(big_rgb.size, Image.LANCZOS); rgb = big_rgb
+        if os.path.basename(path).startswith(('JIL', 'FLX')):
+            keep = strip_lines(np.asarray(a) > 40)
+            a = ImageChops.multiply(a, Image.fromarray((keep * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1)))
         return rgb, a
     im = big(path, model)
-    return im, mask_white(im)
+    b = os.path.basename(path)
+    return im, mask_white(im, lines=b.startswith(('JIL', 'FLX')))
 
 
 def studio(path, out, W=1200, H=1200, fill=0.74, model='rrdb', base_y=0.86):
