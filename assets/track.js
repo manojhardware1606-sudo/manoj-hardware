@@ -29,3 +29,4 @@ document.addEventListener('submit', ev => {
   const q = ev.target.closest('[data-searchform]')?.querySelector('input[name=q]')?.value.trim();
   if (q) send('search', { search_term: q.slice(0, 80) });
 }, { capture: true });
+window.mhTrack = send;

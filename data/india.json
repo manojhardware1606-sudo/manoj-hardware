@@ -1,0 +1,1014 @@
+[
+ {
+  "key": "jaipur",
+  "name": "Jaipur",
+  "title": "The Pink City",
+  "line": "Where heritage paints every shade.",
+  "img": "/img/shalimar/india/jaipur.webp",
+  "shades": [
+   [
+    "SE-303",
+    "Rich",
+    "#ba474e"
+   ],
+   [
+    "SI-726",
+    "Cupied",
+    "#b74e53"
+   ],
+   [
+    "SI-733",
+    "Dreams",
+    "#ed948e"
+   ],
+   [
+    "SE-227",
+    "Mist",
+    "#ee9597"
+   ],
+   [
+    "SI-732",
+    "Desert",
+    "#ceb4a3"
+   ],
+   [
+    "SI-767",
+    "Linen",
+    "#f1aca7"
+   ],
+   [
+    "SI-740",
+    "Esseed",
+    "#f7bbbd"
+   ],
+   [
+    "SE-320",
+    "Rose",
+    "#f8bdbf"
+   ],
+   [
+    "SE-300",
+    "Palace",
+    "#efcfc0"
+   ],
+   [
+    "SE-218",
+    "Hush",
+    "#f8e2d5"
+   ]
+  ]
+ },
+ {
+  "key": "mysuru",
+  "name": "Mysuru",
+  "title": "City of Timeless Royalty",
+  "line": "Where tradition wears every colour.",
+  "img": "/img/shalimar/india/mysuru.webp",
+  "shades": [
+   [
+    "SE-244",
+    "Son",
+    "#8e3b45"
+   ],
+   [
+    "SE-327",
+    "Terracotta",
+    "#924c42"
+   ],
+   [
+    "SI-726",
+    "Cupied",
+    "#b74e53"
+   ],
+   [
+    "SI-795",
+    "Red Dust",
+    "#e27345"
+   ],
+   [
+    "SI-791",
+    "Punch",
+    "#de9a5d"
+   ],
+   [
+    "SI-808",
+    "Shell",
+    "#efb03f"
+   ],
+   [
+    "SE-251",
+    "Dute",
+    "#f7d9a7"
+   ],
+   [
+    "SI-786",
+    "Pink",
+    "#f1dac8"
+   ],
+   [
+    "SE-235",
+    "Autumm",
+    "#f2e7b9"
+   ]
+  ]
+ },
+ {
+  "key": "amritsar",
+  "name": "Amritsar",
+  "title": "City of Golden Legacy",
+  "line": "Where devotion shines in every colour.",
+  "img": "/img/shalimar/india/amritsar.webp",
+  "shades": [
+   [
+    "SE-240",
+    "Ming",
+    "#924b47"
+   ],
+   [
+    "SI-733",
+    "Dreams",
+    "#ed948e"
+   ],
+   [
+    "SI-715",
+    "Buck",
+    "#a9ca57"
+   ],
+   [
+    "SE-310",
+    "Yellow",
+    "#e7b576"
+   ],
+   [
+    "SE-253",
+    "Crush",
+    "#fcbb6b"
+   ],
+   [
+    "SI-718",
+    "Sandalwood",
+    "#f8cc2d"
+   ],
+   [
+    "SE-314",
+    "Shake",
+    "#fcc573"
+   ],
+   [
+    "SE-210",
+    "Cream",
+    "#e7cd9a"
+   ],
+   [
+    "SI-786",
+    "Pink",
+    "#f1dac8"
+   ]
+  ]
+ },
+ {
+  "key": "varanasi",
+  "name": "Varanasi",
+  "title": "The Eternal City of Sacred Colours",
+  "line": "Where every sunrise paints a new story.",
+  "img": "/img/shalimar/india/varanasi.webp",
+  "shades": [
+   [
+    "SI-711",
+    "Blue Water",
+    "#05717d"
+   ],
+   [
+    "SE-240",
+    "Ming",
+    "#924b47"
+   ],
+   [
+    "SE-275",
+    "Mehendi",
+    "#576f55"
+   ],
+   [
+    "SI-819",
+    "Sun Red",
+    "#ee7141"
+   ],
+   [
+    "SE-211",
+    "Dawn",
+    "#e57641"
+   ],
+   [
+    "SE-289",
+    "Indian",
+    "#b5977f"
+   ],
+   [
+    "SI-809",
+    "Orangey",
+    "#fbb965"
+   ],
+   [
+    "SI-821",
+    "Sunsed",
+    "#fbc379"
+   ],
+   [
+    "SE-225",
+    "Art",
+    "#fbd2a4"
+   ]
+  ]
+ },
+ {
+  "key": "ahmedabad",
+  "name": "Ahmedabad",
+  "title": "City of Timeless Threads",
+  "line": "Where every thread holds a story.",
+  "img": "/img/shalimar/india/ahmedabad.webp",
+  "shades": [
+   [
+    "SE-263",
+    "Blue",
+    "#304860"
+   ],
+   [
+    "SI-711",
+    "Blue Water",
+    "#05717d"
+   ],
+   [
+    "SI-726",
+    "Cupied",
+    "#b74e53"
+   ],
+   [
+    "SE-326",
+    "Brown Rock",
+    "#a76b53"
+   ],
+   [
+    "SE-304",
+    "Rustic",
+    "#c39283"
+   ],
+   [
+    "SI-733",
+    "Dreams",
+    "#ed948e"
+   ],
+   [
+    "SE-217",
+    "Pice",
+    "#e9d0bc"
+   ],
+   [
+    "SI-799",
+    "Rock",
+    "#f0cdba"
+   ],
+   [
+    "SE-215",
+    "Shack",
+    "#ecd3bf"
+   ],
+   [
+    "SI-751",
+    "Glory",
+    "#eddbcd"
+   ]
+  ]
+ },
+ {
+  "key": "bhuj",
+  "name": "Bhuj",
+  "title": "The Land of Living Embroidery",
+  "line": "Where heritage is woven into every stitch.",
+  "img": "/img/shalimar/india/bhuj.webp",
+  "shades": [
+   [
+    "SE-244",
+    "Son",
+    "#8e3b45"
+   ],
+   [
+    "SI-795",
+    "Red Dust",
+    "#e27345"
+   ],
+   [
+    "SE-211",
+    "Dawn",
+    "#e57641"
+   ],
+   [
+    "SE-316",
+    "Appeal",
+    "#f8a41e"
+   ],
+   [
+    "SI-809",
+    "Orangey",
+    "#fbb965"
+   ],
+   [
+    "SI-718",
+    "Sandalwood",
+    "#f8cc2d"
+   ],
+   [
+    "SE-313",
+    "Burnished",
+    "#f8c667"
+   ],
+   [
+    "SI-719",
+    "Clay",
+    "#f6d995"
+   ],
+   [
+    "SE-293",
+    "Mari",
+    "#f9d9b3"
+   ],
+   [
+    "SI-800",
+    "Rocks",
+    "#e9eae4"
+   ]
+  ]
+ },
+ {
+  "key": "kolkata",
+  "name": "Kolkata",
+  "title": "City of Joy",
+  "line": "Where timeless heritage meets vibrant living.",
+  "img": "/img/shalimar/india/kolkata.webp",
+  "shades": [
+   [
+    "SI-791",
+    "Punch",
+    "#de9a5d"
+   ],
+   [
+    "SE-268",
+    "Sultry",
+    "#b8b87c"
+   ],
+   [
+    "SI-718",
+    "Sandalwood",
+    "#f8cc2d"
+   ],
+   [
+    "SI-724",
+    "Minty",
+    "#e2dbcb"
+   ],
+   [
+    "SI-786",
+    "Pink",
+    "#f1dac8"
+   ],
+   [
+    "SI-810",
+    "Skim",
+    "#eee7df"
+   ],
+   [
+    "SE-329",
+    "Sky",
+    "#e9eae4"
+   ],
+   [
+    "SE-284",
+    "Angel",
+    "#f2ead7"
+   ],
+   [
+    "SE-208",
+    "Rain",
+    "#f6efe7"
+   ]
+  ]
+ },
+ {
+  "key": "goa",
+  "name": "Goa",
+  "title": "City of Seaside Serenity",
+  "line": "Where serenity lives in every hue.",
+  "img": "/img/shalimar/india/goa.webp",
+  "shades": [
+   [
+    "SE-264",
+    "Twilight",
+    "#2e5590"
+   ],
+   [
+    "SE-237",
+    "Soothing",
+    "#4581bd"
+   ],
+   [
+    "SE-308",
+    "Surf",
+    "#81cbb2"
+   ],
+   [
+    "SE-313",
+    "Burnished",
+    "#f8c667"
+   ],
+   [
+    "SI-821",
+    "Sunsed",
+    "#fbc379"
+   ],
+   [
+    "SI-758",
+    "Iris",
+    "#efcaad"
+   ],
+   [
+    "SI-799",
+    "Rock",
+    "#f0cdba"
+   ],
+   [
+    "SI-786",
+    "Pink",
+    "#f1dac8"
+   ],
+   [
+    "SI-810",
+    "Skim",
+    "#eee7df"
+   ],
+   [
+    "SE-208",
+    "Rain",
+    "#f6efe7"
+   ]
+  ]
+ },
+ {
+  "key": "kochi",
+  "name": "Kochi",
+  "title": "The Fragrance of Nature",
+  "line": "Where spice trails meet tropical living.",
+  "img": "/img/shalimar/india/kochi.webp",
+  "shades": [
+   [
+    "SE-241",
+    "Moody",
+    "#704944"
+   ],
+   [
+    "SE-272",
+    "Dark",
+    "#5a7749"
+   ],
+   [
+    "SI-726",
+    "Cupied",
+    "#b74e53"
+   ],
+   [
+    "SE-239",
+    "Tropical",
+    "#968a7c"
+   ],
+   [
+    "SI-791",
+    "Punch",
+    "#de9a5d"
+   ],
+   [
+    "SE-268",
+    "Sultry",
+    "#b8b87c"
+   ],
+   [
+    "SI-715",
+    "Buck",
+    "#a9ca57"
+   ],
+   [
+    "SI-705",
+    "Ocean Tint",
+    "#e4cc8e"
+   ],
+   [
+    "SE-204",
+    "Dreamy",
+    "#fbd2a4"
+   ],
+   [
+    "SI-703",
+    "Allied",
+    "#e4e7ba"
+   ]
+  ]
+ },
+ {
+  "key": "dibrugarh",
+  "name": "Dibrugarh",
+  "title": "Tea City of India",
+  "line": "Where nature flourishes through every landscape.",
+  "img": "/img/shalimar/india/dibrugarh.webp",
+  "shades": [
+   [
+    "SE-269",
+    "Santro",
+    "#3d7051"
+   ],
+   [
+    "SE-272",
+    "Dark",
+    "#5a7749"
+   ],
+   [
+    "SI-801",
+    "Root",
+    "#899660"
+   ],
+   [
+    "SE-328",
+    "Italian",
+    "#cec67b"
+   ],
+   [
+    "SE-228",
+    "Paddy",
+    "#abdaca"
+   ],
+   [
+    "SE-312",
+    "Raff",
+    "#f3c58e"
+   ],
+   [
+    "SE-322",
+    "Esence",
+    "#f3c2a4"
+   ],
+   [
+    "SI-782",
+    "Peace",
+    "#dbcec5"
+   ],
+   [
+    "SI-721",
+    "Confed",
+    "#c6e0b0"
+   ],
+   [
+    "SE-248",
+    "Whisper",
+    "#d3e4d2"
+   ],
+   [
+    "SI-703",
+    "Allied",
+    "#e4e7ba"
+   ]
+  ]
+ },
+ {
+  "key": "sundarbans",
+  "name": "Sundarbans",
+  "title": "Land of Living Mangroves",
+  "line": "Where the wild and the calm live in harmony.",
+  "img": "/img/shalimar/india/sundarbans.webp",
+  "shades": [
+   [
+    "SE-264",
+    "Twilight",
+    "#2e5590"
+   ],
+   [
+    "SE-269",
+    "Santro",
+    "#3d7051"
+   ],
+   [
+    "SE-325",
+    "Roast",
+    "#9a734c"
+   ],
+   [
+    "SE-277",
+    "Vivid",
+    "#7d874b"
+   ],
+   [
+    "SI-808",
+    "Shell",
+    "#efb03f"
+   ],
+   [
+    "SI-721",
+    "Confed",
+    "#c6e0b0"
+   ],
+   [
+    "SI-799",
+    "Rock",
+    "#f0cdba"
+   ],
+   [
+    "SI-780",
+    "Palona",
+    "#eed4bb"
+   ],
+   [
+    "SI-786",
+    "Pink",
+    "#f1dac8"
+   ],
+   [
+    "SE-284",
+    "Angel",
+    "#f2ead7"
+   ]
+  ]
+ },
+ {
+  "key": "mahabaleshwar",
+  "name": "Mahabaleshwar",
+  "title": "Nature’s Finest Palette",
+  "line": "The colours of mist, mountains and strawberries.",
+  "img": "/img/shalimar/india/mahabaleshwar.webp",
+  "shades": [
+   [
+    "SE-244",
+    "Son",
+    "#8e3b45"
+   ],
+   [
+    "SE-303",
+    "Rich",
+    "#ba474e"
+   ],
+   [
+    "SI-726",
+    "Cupied",
+    "#b74e53"
+   ],
+   [
+    "SE-277",
+    "Vivid",
+    "#7d874b"
+   ],
+   [
+    "SI-801",
+    "Root",
+    "#899660"
+   ],
+   [
+    "SI-819",
+    "Sun Red",
+    "#ee7141"
+   ],
+   [
+    "SE-227",
+    "Mist",
+    "#ee9597"
+   ],
+   [
+    "SI-756",
+    "Innode",
+    "#eddad6"
+   ],
+   [
+    "SI-712",
+    "Blush",
+    "#f4d8d4"
+   ]
+  ]
+ },
+ {
+  "key": "srinagar",
+  "name": "Srinagar",
+  "title": "Paradise on Earth",
+  "line": "Where nature paints every shade.",
+  "img": "/img/shalimar/india/srinagar.webp",
+  "shades": [
+   [
+    "SE-240",
+    "Ming",
+    "#924b47"
+   ],
+   [
+    "SI-726",
+    "Cupied",
+    "#b74e53"
+   ],
+   [
+    "SI-795",
+    "Red Dust",
+    "#e27345"
+   ],
+   [
+    "SI-791",
+    "Punch",
+    "#de9a5d"
+   ],
+   [
+    "SE-323",
+    "Silk",
+    "#eda27a"
+   ],
+   [
+    "SE-301",
+    "Pigeon",
+    "#88c7d8"
+   ],
+   [
+    "SI-808",
+    "Shell",
+    "#efb03f"
+   ],
+   [
+    "SE-321",
+    "Milk",
+    "#f1bf8c"
+   ],
+   [
+    "SI-786",
+    "Pink",
+    "#f1dac8"
+   ],
+   [
+    "SE-329",
+    "Sky",
+    "#e9eae4"
+   ]
+  ]
+ },
+ {
+  "key": "nalanda",
+  "name": "Nalanda",
+  "title": "The Eternal University of Knowledge",
+  "line": "Echoes of history, colours for tomorrow.",
+  "img": "/img/shalimar/india/nalanda.webp",
+  "shades": [
+   [
+    "SE-244",
+    "Son",
+    "#8e3b45"
+   ],
+   [
+    "SE-303",
+    "Rich",
+    "#ba474e"
+   ],
+   [
+    "SI-726",
+    "Cupied",
+    "#b74e53"
+   ],
+   [
+    "SI-795",
+    "Red Dust",
+    "#e27345"
+   ],
+   [
+    "SE-321",
+    "Milk",
+    "#f1bf8c"
+   ],
+   [
+    "SI-812",
+    "Sunsed",
+    "#fbc379"
+   ]
+  ]
+ },
+ {
+  "key": "hampi",
+  "name": "Hampi",
+  "title": "Land of Stone Heritage",
+  "line": "Where history echoes through every monument.",
+  "img": "/img/shalimar/india/hampi.webp",
+  "shades": [
+   [
+    "SE-326",
+    "Brown Rock",
+    "#a76b53"
+   ],
+   [
+    "SI-795",
+    "Red Dust",
+    "#e27345"
+   ],
+   [
+    "SE-202",
+    "Silver Grey",
+    "#9a9e9f"
+   ],
+   [
+    "SE-289",
+    "Indian",
+    "#b5977f"
+   ],
+   [
+    "SE-219",
+    "Silver Clif",
+    "#d39684"
+   ],
+   [
+    "SI-791",
+    "Punch",
+    "#de9a5d"
+   ],
+   [
+    "SE-229",
+    "Smoke",
+    "#a9acb1"
+   ],
+   [
+    "SI-821",
+    "Sunsed",
+    "#fbc379"
+   ],
+   [
+    "SI-786",
+    "Pink",
+    "#f1dac8"
+   ]
+  ]
+ },
+ {
+  "key": "khajuraho",
+  "name": "Khajuraho",
+  "title": "Land of Eternal Stone Art",
+  "line": "Where every stone tells a story.",
+  "img": "/img/shalimar/india/khajuraho.webp",
+  "shades": [
+   [
+    "SI-782",
+    "Peace",
+    "#dbcec5"
+   ],
+   [
+    "SE-300",
+    "Palace",
+    "#efcfc0"
+   ],
+   [
+    "SI-780",
+    "Palona",
+    "#eed4bb"
+   ],
+   [
+    "SI-716",
+    "Cameo",
+    "#d8e3b8"
+   ],
+   [
+    "SI-751",
+    "Glory",
+    "#eddbcd"
+   ],
+   [
+    "SE-235",
+    "Autumm",
+    "#f2e7b9"
+   ],
+   [
+    "SI-815",
+    "Spiced",
+    "#ece6d8"
+   ],
+   [
+    "SE-218",
+    "Hush",
+    "#f8e2d5"
+   ],
+   [
+    "SE-208",
+    "Rain",
+    "#f6efe7"
+   ]
+  ]
+ },
+ {
+  "key": "kohima",
+  "name": "Kohima",
+  "title": "Land of Tribal Traditions",
+  "line": "Where tradition is woven into every landscape.",
+  "img": "/img/shalimar/india/kohima.webp",
+  "shades": [
+   [
+    "SE-240",
+    "Ming",
+    "#924b47"
+   ],
+   [
+    "SE-303",
+    "Rich",
+    "#ba474e"
+   ],
+   [
+    "SI-726",
+    "Cupied",
+    "#b74e53"
+   ],
+   [
+    "SE-325",
+    "Roast",
+    "#9a734c"
+   ],
+   [
+    "SI-732",
+    "Desert",
+    "#ceb4a3"
+   ],
+   [
+    "SI-782",
+    "Peace",
+    "#dbcec5"
+   ],
+   [
+    "SI-724",
+    "Minty",
+    "#e2dbcb"
+   ],
+   [
+    "SI-815",
+    "Spiced",
+    "#ece6d8"
+   ],
+   [
+    "SE-318",
+    "Bud",
+    "#f8e2d5"
+   ],
+   [
+    "SI-768",
+    "Love",
+    "#f0e8db"
+   ],
+   [
+    "SE-208",
+    "Rain",
+    "#f6efe7"
+   ]
+  ]
+ },
+ {
+  "key": "andaman",
+  "name": "Andaman &amp; Nicobar",
+  "title": "Nature’s Tropical Legacy",
+  "line": "Where island life glows in every colour.",
+  "img": "/img/shalimar/india/andaman.webp",
+  "shades": [
+   [
+    "SE-269",
+    "Santro",
+    "#3d7051"
+   ],
+   [
+    "SE-272",
+    "Dark",
+    "#5a7749"
+   ],
+   [
+    "SI-801",
+    "Root",
+    "#899660"
+   ],
+   [
+    "SI-795",
+    "Red Dust",
+    "#e27345"
+   ],
+   [
+    "SE-268",
+    "Sultry",
+    "#b8b87c"
+   ],
+   [
+    "SE-310",
+    "Yellow",
+    "#e7b576"
+   ],
+   [
+    "SI-728",
+    "Dawned",
+    "#e5dac6"
+   ],
+   [
+    "SE-261",
+    "Coral",
+    "#f6e2c7"
+   ],
+   [
+    "SE-329",
+    "Sky",
+    "#e9eae4"
+   ]
+  ]
+ }
+]

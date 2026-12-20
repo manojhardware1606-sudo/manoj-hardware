@@ -171,7 +171,7 @@ function toggleCmp(id) {
 if (tray) {
   $('.clr', tray).addEventListener('click', () => [...cmp].forEach(toggleCmp));
   $('#cmpgo', tray).addEventListener('click', () => {
-    const xs = [...cmp].map(i => BY.get(i));
+    const xs = [...cmp].map(i => BY.get(i)).sort((a, b) => (b.brand === "Shalimar Paints") - (a.brand === "Shalimar Paints"));   // Shalimar always first in a comparison
     const row = (h, f) => `<tr><th scope="row">${h}</th>${xs.map(x => `<td>${f(x) || '—'}</td>`).join('')}</tr>`;
     if (openId === null) lastFocus = document.activeElement;
     body.innerHTML = `<span class="eyebrow">Side by side</span><h2 class="ttl" id="dlgtitle" style="font:600 clamp(26px,3.4vw,40px)/1.1 var(--serif);margin:14px 0 26px">${esc(DATA.cmpTitle || 'Compare finishes')}</h2>
@@ -193,19 +193,30 @@ if (tray) {
 }
 
 // ------------------------------------------------------------------ finder
+// Two taps: what you are painting (range + words that make a product a better fit) and what matters most.
+// Results: the best match first with more choices; on the Paints landing, Shalimar comes first, then the other houses.
 { const fres = $('#fres');
   if (fres) {
     const F = { where: null, want: null };
-    const WHERE = { inside: 'interior', outside: 'exterior', roof: 'waterproofing', wood: 'wood', metal: 'enamel' };
     const SKIP = new Set(DATA.skip || []);
+    const W = {};
+    $$('.opt[data-q="where"]').forEach(b => { W[b.dataset.v] = { range: b.dataset.range, boost: b.dataset.boost || '' }; });
+    const txt = x => `${x.name} ${x.tagline || ''} ${(x.features || []).join(' ')} ${x.tierName || ''}`;
+    const WANTRX = { clean: /stain|wash|wipe|scrub|clean|teflon|lotus/i, health: /voc|odou?r|smell|anti-?viral|anti-?bacterial|fragrance|silver/i };
     const pick = xs0 => {
-      let xs = xs0.filter(x => x.range === WHERE[F.where] && !SKIP.has(x.id) && !/primer|putty|thinner|filler|sealer/i.test(x.tierName + ' ' + x.name));
+      const w = W[F.where]; if (!w) return [];
+      const strict = w.boost.startsWith('!'), rx = w.boost ? new RegExp(w.boost.replace(/^!/, ''), 'i') : null;
+      let xs = xs0.filter(x => !SKIP.has(x.id) && !/primer|putty|thinner|filler|sealer|stainer|brush|sand ?paper|spray/i.test(x.tierName + ' ' + x.name));
+      xs = strict ? xs.filter(x => rx.test(txt(x))) : xs.filter(x => x.range === w.range);
       if (!xs.length) return [];
       const vmin = Math.max(...xs.map(rank)) >= 3 ? (DATA.valueRank ?? 2) : 1;
+      const fit = x => (rx && !strict && rx.test(txt(x)) ? 0 : 1);
       const key = {
-        finish: x => [rank(x), -(x.warranty || 0)],
-        protect: x => [-(x.warranty || 0), rank(x)],
-        value: x => [rank(x) >= vmin ? 0 : 1, -(x.warranty || 0), rank(x)],
+        finish: x => [fit(x), rank(x), -(x.warranty || 0)],
+        protect: x => [fit(x), -(x.warranty || 0), rank(x)],
+        value: x => [fit(x), rank(x) >= vmin ? 0 : 1, -(x.warranty || 0), rank(x)],
+        clean: x => [WANTRX.clean.test(txt(x)) ? 0 : 1, fit(x), rank(x)],
+        health: x => [WANTRX.health.test(txt(x)) ? 0 : 1, fit(x), rank(x)],
       }[F.want];
       return [...xs].sort((a, b) => { const A = key(a), B = key(b); for (let i = 0; i < A.length; i++) if (A[i] !== B[i]) return A[i] - B[i]; return 0; });
     };
@@ -216,22 +227,26 @@ if (tray) {
       x.features.filter(f => !/warranty/i.test(f)).slice(0, 3).forEach(f => w.push(f));
       return w;
     };
+    const mini = (x, tag) => `<button type="button" class="fmini" data-open="${x.id}" style="--a:${x.accent}"><img src="${x.image}" alt="" loading="lazy"><span>${tag ? `<small>${esc(tag)}</small>` : ''}<b>${esc(x.name)}</b><em>${esc(x.tagline)}</em></span></button>`;
+    const big = (x, label) => `<div class="match" style="--a:${x.accent}"><div class="pic"><img src="${x.image}" alt="${esc(x.brandShort || x.brand)} ${esc(x.name)}"></div>
+          <div><span class="eyebrow">${label}</span><h4>${esc(x.name)}</h4><p class="tagline" style="font:italic 500 22px/1.3 var(--display);color:var(--gold-hi);margin:10px 0 0">${esc(x.tagline)}</p>
+          <ul class="why">${why(x).map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+          <div class="row-btns"><button class="btn solid" type="button" data-open="${x.id}">See full details</button><a class="btn" href="${waLink(x)}" target="_blank" rel="noopener">Ask about it</a></div></div></div>`;
     const run = () => {
       if (!F.where || !F.want) return;
-      if (DATA.multi) {   // Paints landing: best pick from each paint house
-        const picks = DATA.brands.map(b => [b, pick(ITEMS.filter(x => x.brand === b[0]))[0]]).filter(p => p[1]);
-        fres.innerHTML = `<p class="eyebrow" style="text-align:center;margin-bottom:22px">Our pick from each paint house</p><div class="picks">${picks.map(([b, x]) => `<div class="pick" style="--a:${x.accent}"><button type="button" class="pic" data-open="${x.id}" aria-label="${esc(x.name)} – details"><img src="${x.image}" alt="" loading="lazy"></button>
-          <span class="br">${esc(b[1])}</span><h4>${esc(x.name)}</h4><p class="tg">${esc(x.tagline)}</p><ul class="why">${why(x).slice(0, 3).map(w => `<li>${esc(w)}</li>`).join('')}</ul>
-          <div class="row-btns"><button class="btn solid" type="button" data-open="${x.id}">Details</button><a class="btn" href="${x.page}">All ${esc(b[1])}</a></div></div>`).join('')}</div>`;
+      let html = '';
+      if (DATA.multi) {   // Paints landing: Shalimar first, then the other houses
+        const [lead, ...rest] = DATA.brands;
+        const L = pick(ITEMS.filter(x => x.brand === lead[0]));
+        if (L[0]) html += big(L[0], `Our first recommendation · ${lead[1]}`);
+        if (L.length > 1) html += `<p class="fsub">More ${esc(lead[1])} choices</p><div class="fminis">${L.slice(1, 4).map(x => mini(x)).join('')}</div>`;
+        const others = rest.map(b => [b, pick(ITEMS.filter(x => x.brand === b[0]))[0]]).filter(p => p[1]);
+        if (others.length) html += `<p class="fsub">Also from our other paint houses</p><div class="fminis">${others.map(([b, x]) => mini(x, b[1])).join('')}</div>`;
       } else {
-        const xs = pick(ITEMS); const x = xs[0]; if (!x) { fres.innerHTML = '<p>Ask us at the counter – we will suggest the right product.</p>'; fres.classList.add('on'); return; }
-        const alts = xs.slice(1, 3);
-        fres.innerHTML = `<div class="match" style="--a:${x.accent}"><div class="pic"><img src="${x.image}" alt="${esc(x.brandShort || x.brand)} ${esc(x.name)}"></div>
-          <div><span class="eyebrow">Our recommendation</span><h4>${esc(x.name)}</h4><p class="tagline" style="font:italic 500 22px/1.3 var(--display);color:var(--gold-hi);margin:10px 0 0">${esc(x.tagline)}</p>
-          <ul class="why">${why(x).map(w => `<li>${esc(w)}</li>`).join('')}</ul>
-          <div class="row-btns"><button class="btn solid" type="button" data-open="${x.id}">See full details</button><a class="btn" href="${waLink(x)}" target="_blank" rel="noopener">Ask about it</a></div>
-          ${alts.length ? `<div class="alts">Also consider: ${alts.map(a => `<button type="button" data-open="${a.id}">${esc(a.name)}</button>`).join('')}</div>` : ''}</div></div>`;
+        const xs = pick(ITEMS);
+        if (xs[0]) html = big(xs[0], 'Our recommendation') + (xs.length > 1 ? `<p class="fsub">More choices</p><div class="fminis">${xs.slice(1, 5).map(x => mini(x)).join('')}</div>` : '');
       }
+      fres.innerHTML = html || `<p style="text-align:center">Ask us at the counter or on <a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a> – we will suggest the right product for this job.</p>`;
       fres.classList.add('on');
     };
     $$('.opt[data-q]').forEach(b => b.addEventListener('click', () => {

@@ -43,10 +43,16 @@
 .cs-fam{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .cs-fam button{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:0 13px;font:500 15px var(--sans);cursor:pointer;background:var(--s2);color:var(--ink2)}
 .cs-fam button.on{background:var(--gold-btn);color:var(--on-gold);border-color:transparent;font-weight:700}
-.cs-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;row-gap:28px}
+.cs-in{margin:0 0 16px;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(200,70,63,.08),rgba(47,109,176,.08));border:1px solid var(--line)}
+.cs-in b{display:block;font:700 13px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.cs-in .cs-fam{flex-wrap:nowrap;overflow-x:auto;margin:0;padding-bottom:4px;scrollbar-width:thin}
+.cs-in .cs-fam button{flex:none}
+.cs-s small{display:block;font-size:11px;opacity:.8}
+.cs-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;row-gap:40px;margin-bottom:44px}
 .cs-s{border:0;border-radius:12px;aspect-ratio:1;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(11,31,58,.1);transition:transform .15s}
 .cs-s:hover{transform:scale(1.06)}
-.cs-s span{position:absolute;left:0;right:0;bottom:-22px;font:500 14px var(--sans);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.cs-s span{position:absolute;left:-4px;right:-4px;top:calc(100% + 4px);font:500 13.5px/1.15 var(--sans);color:var(--ink2);text-align:center;overflow:hidden;max-height:2.4em}
+.cs-s span small{display:block;font:700 11px/1.2 var(--sans);color:var(--gold);letter-spacing:.04em}
 .cs-pick{display:flex;gap:10px;align-items:center;margin:26px 0 14px;font-size:16px;cursor:pointer}
 .cs-pick input[type=color]{width:54px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
 .cs-mine{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:16px;color:var(--ink2)}
@@ -114,6 +120,7 @@
   </div>
   <div>
    <p class="cs-h">Choose a colour</p>
+   <div class="cs-in"><b>Shalimar · Colours of India</b><div class="cs-fam" id="famIn"></div></div>
    <div class="cs-fam" id="fam"></div>
    <div class="cs-sw" id="sw"></div>
    <label class="cs-pick"><input type="color" id="custom" value="#f2c94c"><span>Or pick any colour</span></label>
@@ -136,6 +143,7 @@
 </div></section>
 </main>
 <div class="cs-toast" id="toast" role="status"></div>
+<script type="application/json" id="indiadata">[{"key":"jaipur","name":"Jaipur","title":"The Pink City","line":"Where heritage paints every shade.","img":"/img/shalimar/india/jaipur.webp","shades":[["SE-303","Rich","#ba474e"],["SI-726","Cupied","#b74e53"],["SI-733","Dreams","#ed948e"],["SE-227","Mist","#ee9597"],["SI-732","Desert","#ceb4a3"],["SI-767","Linen","#f1aca7"],["SI-740","Esseed","#f7bbbd"],["SE-320","Rose","#f8bdbf"],["SE-300","Palace","#efcfc0"],["SE-218","Hush","#f8e2d5"]]},{"key":"mysuru","name":"Mysuru","title":"City of Timeless Royalty","line":"Where tradition wears every colour.","img":"/img/shalimar/india/mysuru.webp","shades":[["SE-244","Son","#8e3b45"],["SE-327","Terracotta","#924c42"],["SI-726","Cupied","#b74e53"],["SI-795","Red Dust","#e27345"],["SI-791","Punch","#de9a5d"],["SI-808","Shell","#efb03f"],["SE-251","Dute","#f7d9a7"],["SI-786","Pink","#f1dac8"],["SE-235","Autumm","#f2e7b9"]]},{"key":"amritsar","name":"Amritsar","title":"City of Golden Legacy","line":"Where devotion shines in every colour.","img":"/img/shalimar/india/amritsar.webp","shades":[["SE-240","Ming","#924b47"],["SI-733","Dreams","#ed948e"],["SI-715","Buck","#a9ca57"],["SE-310","Yellow","#e7b576"],["SE-253","Crush","#fcbb6b"],["SI-718","Sandalwood","#f8cc2d"],["SE-314","Shake","#fcc573"],["SE-210","Cream","#e7cd9a"],["SI-786","Pink","#f1dac8"]]},{"key":"varanasi","name":"Varanasi","title":"The Eternal City of Sacred Colours","line":"Where every sunrise paints a new story.","img":"/img/shalimar/india/varanasi.webp","shades":[["SI-711","Blue Water","#05717d"],["SE-240","Ming","#924b47"],["SE-275","Mehendi","#576f55"],["SI-819","Sun Red","#ee7141"],["SE-211","Dawn","#e57641"],["SE-289","Indian","#b5977f"],["SI-809","Orangey","#fbb965"],["SI-821","Sunsed","#fbc379"],["SE-225","Art","#fbd2a4"]]},{"key":"ahmedabad","name":"Ahmedabad","title":"City of Timeless Threads","line":"Where every thread holds a story.","img":"/img/shalimar/india/ahmedabad.webp","shades":[["SE-263","Blue","#304860"],["SI-711","Blue Water","#05717d"],["SI-726","Cupied","#b74e53"],["SE-326","Brown Rock","#a76b53"],["SE-304","Rustic","#c39283"],["SI-733","Dreams","#ed948e"],["SE-217","Pice","#e9d0bc"],["SI-799","Rock","#f0cdba"],["SE-215","Shack","#ecd3bf"],["SI-751","Glory","#eddbcd"]]},{"key":"bhuj","name":"Bhuj","title":"The Land of Living Embroidery","line":"Where heritage is woven into every stitch.","img":"/img/shalimar/india/bhuj.webp","shades":[["SE-244","Son","#8e3b45"],["SI-795","Red Dust","#e27345"],["SE-211","Dawn","#e57641"],["SE-316","Appeal","#f8a41e"],["SI-809","Orangey","#fbb965"],["SI-718","Sandalwood","#f8cc2d"],["SE-313","Burnished","#f8c667"],["SI-719","Clay","#f6d995"],["SE-293","Mari","#f9d9b3"],["SI-800","Rocks","#e9eae4"]]},{"key":"kolkata","name":"Kolkata","title":"City of Joy","line":"Where timeless heritage meets vibrant living.","img":"/img/shalimar/india/kolkata.webp","shades":[["SI-791","Punch","#de9a5d"],["SE-268","Sultry","#b8b87c"],["SI-718","Sandalwood","#f8cc2d"],["SI-724","Minty","#e2dbcb"],["SI-786","Pink","#f1dac8"],["SI-810","Skim","#eee7df"],["SE-329","Sky","#e9eae4"],["SE-284","Angel","#f2ead7"],["SE-208","Rain","#f6efe7"]]},{"key":"goa","name":"Goa","title":"City of Seaside Serenity","line":"Where serenity lives in every hue.","img":"/img/shalimar/india/goa.webp","shades":[["SE-264","Twilight","#2e5590"],["SE-237","Soothing","#4581bd"],["SE-308","Surf","#81cbb2"],["SE-313","Burnished","#f8c667"],["SI-821","Sunsed","#fbc379"],["SI-758","Iris","#efcaad"],["SI-799","Rock","#f0cdba"],["SI-786","Pink","#f1dac8"],["SI-810","Skim","#eee7df"],["SE-208","Rain","#f6efe7"]]},{"key":"kochi","name":"Kochi","title":"The Fragrance of Nature","line":"Where spice trails meet tropical living.","img":"/img/shalimar/india/kochi.webp","shades":[["SE-241","Moody","#704944"],["SE-272","Dark","#5a7749"],["SI-726","Cupied","#b74e53"],["SE-239","Tropical","#968a7c"],["SI-791","Punch","#de9a5d"],["SE-268","Sultry","#b8b87c"],["SI-715","Buck","#a9ca57"],["SI-705","Ocean Tint","#e4cc8e"],["SE-204","Dreamy","#fbd2a4"],["SI-703","Allied","#e4e7ba"]]},{"key":"dibrugarh","name":"Dibrugarh","title":"Tea City of India","line":"Where nature flourishes through every landscape.","img":"/img/shalimar/india/dibrugarh.webp","shades":[["SE-269","Santro","#3d7051"],["SE-272","Dark","#5a7749"],["SI-801","Root","#899660"],["SE-328","Italian","#cec67b"],["SE-228","Paddy","#abdaca"],["SE-312","Raff","#f3c58e"],["SE-322","Esence","#f3c2a4"],["SI-782","Peace","#dbcec5"],["SI-721","Confed","#c6e0b0"],["SE-248","Whisper","#d3e4d2"],["SI-703","Allied","#e4e7ba"]]},{"key":"sundarbans","name":"Sundarbans","title":"Land of Living Mangroves","line":"Where the wild and the calm live in harmony.","img":"/img/shalimar/india/sundarbans.webp","shades":[["SE-264","Twilight","#2e5590"],["SE-269","Santro","#3d7051"],["SE-325","Roast","#9a734c"],["SE-277","Vivid","#7d874b"],["SI-808","Shell","#efb03f"],["SI-721","Confed","#c6e0b0"],["SI-799","Rock","#f0cdba"],["SI-780","Palona","#eed4bb"],["SI-786","Pink","#f1dac8"],["SE-284","Angel","#f2ead7"]]},{"key":"mahabaleshwar","name":"Mahabaleshwar","title":"Nature’s Finest Palette","line":"The colours of mist, mountains and strawberries.","img":"/img/shalimar/india/mahabaleshwar.webp","shades":[["SE-244","Son","#8e3b45"],["SE-303","Rich","#ba474e"],["SI-726","Cupied","#b74e53"],["SE-277","Vivid","#7d874b"],["SI-801","Root","#899660"],["SI-819","Sun Red","#ee7141"],["SE-227","Mist","#ee9597"],["SI-756","Innode","#eddad6"],["SI-712","Blush","#f4d8d4"]]},{"key":"srinagar","name":"Srinagar","title":"Paradise on Earth","line":"Where nature paints every shade.","img":"/img/shalimar/india/srinagar.webp","shades":[["SE-240","Ming","#924b47"],["SI-726","Cupied","#b74e53"],["SI-795","Red Dust","#e27345"],["SI-791","Punch","#de9a5d"],["SE-323","Silk","#eda27a"],["SE-301","Pigeon","#88c7d8"],["SI-808","Shell","#efb03f"],["SE-321","Milk","#f1bf8c"],["SI-786","Pink","#f1dac8"],["SE-329","Sky","#e9eae4"]]},{"key":"nalanda","name":"Nalanda","title":"The Eternal University of Knowledge","line":"Echoes of history, colours for tomorrow.","img":"/img/shalimar/india/nalanda.webp","shades":[["SE-244","Son","#8e3b45"],["SE-303","Rich","#ba474e"],["SI-726","Cupied","#b74e53"],["SI-795","Red Dust","#e27345"],["SE-321","Milk","#f1bf8c"],["SI-812","Sunsed","#fbc379"]]},{"key":"hampi","name":"Hampi","title":"Land of Stone Heritage","line":"Where history echoes through every monument.","img":"/img/shalimar/india/hampi.webp","shades":[["SE-326","Brown Rock","#a76b53"],["SI-795","Red Dust","#e27345"],["SE-202","Silver Grey","#9a9e9f"],["SE-289","Indian","#b5977f"],["SE-219","Silver Clif","#d39684"],["SI-791","Punch","#de9a5d"],["SE-229","Smoke","#a9acb1"],["SI-821","Sunsed","#fbc379"],["SI-786","Pink","#f1dac8"]]},{"key":"khajuraho","name":"Khajuraho","title":"Land of Eternal Stone Art","line":"Where every stone tells a story.","img":"/img/shalimar/india/khajuraho.webp","shades":[["SI-782","Peace","#dbcec5"],["SE-300","Palace","#efcfc0"],["SI-780","Palona","#eed4bb"],["SI-716","Cameo","#d8e3b8"],["SI-751","Glory","#eddbcd"],["SE-235","Autumm","#f2e7b9"],["SI-815","Spiced","#ece6d8"],["SE-218","Hush","#f8e2d5"],["SE-208","Rain","#f6efe7"]]},{"key":"kohima","name":"Kohima","title":"Land of Tribal Traditions","line":"Where tradition is woven into every landscape.","img":"/img/shalimar/india/kohima.webp","shades":[["SE-240","Ming","#924b47"],["SE-303","Rich","#ba474e"],["SI-726","Cupied","#b74e53"],["SE-325","Roast","#9a734c"],["SI-732","Desert","#ceb4a3"],["SI-782","Peace","#dbcec5"],["SI-724","Minty","#e2dbcb"],["SI-815","Spiced","#ece6d8"],["SE-318","Bud","#f8e2d5"],["SI-768","Love","#f0e8db"],["SE-208","Rain","#f6efe7"]]},{"key":"andaman","name":"Andaman &amp; Nicobar","title":"Nature’s Tropical Legacy","line":"Where island life glows in every colour.","img":"/img/shalimar/india/andaman.webp","shades":[["SE-269","Santro","#3d7051"],["SE-272","Dark","#5a7749"],["SI-801","Root","#899660"],["SI-795","Red Dust","#e27345"],["SE-268","Sultry","#b8b87c"],["SE-310","Yellow","#e7b576"],["SI-728","Dawned","#e5dac6"],["SE-261","Coral","#f6e2c7"],["SE-329","Sky","#e9eae4"]]}]</script>
 <footer class="ftr"><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="/" aria-label="Manoj Hardware – home"><img class="crest" src="/img/logo-dk-s.webp" width="96" height="50" alt=""><span><b>MANOJ HARDWARE</b><small>Est. 1997 · Ujjain</small></span></a>
@@ -148,7 +156,7 @@
 <div class="base"><span>© Manoj Hardware, Ujjain · Since 1997</span><span>Brand names and logos belong to their respective owners.</span></div>
 </div></footer>
 <a class="fab" href="https://wa.me/919229435381?text=Hi%20Manoj%20Hardware%2C%20" target="_blank" rel="noopener" aria-label="WhatsApp: chat with Manoj Hardware"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.2 9.9 10 5.2 16 5.2s10.8 4.7 10.8 10.6S22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2.7 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg><span>WhatsApp</span></a>
-<script type="module" src="/assets/track.js"></script><script type="module" src="/assets/search.js"></script><script type="module" src="/assets/list.js"></script><script type="module" src="/assets/lang.js"></script><script type="module" src="/assets/cursor.js"></script>
+<script type="module" src="/assets/track.js"></script><script type="module" src="/assets/search.js"></script><script type="module" src="/assets/list.js"></script><script type="module" src="/assets/lang.js"></script><script type="module" src="/assets/cursor.js"></script><script type="module" src="/assets/quote.js"></script>
 <script type="module" src="/assets/showcase.js"></script>
 <script type="module">
 const $ = s => document.querySelector(s);
@@ -268,12 +276,19 @@ function paintMine() {
 }
 
 // families + swatches
-let fam = Object.keys(FAM)[0];
+// Real Shalimar shades with their codes, from Shalimar's Colors of India brochure (embedded by the build)
+const SHI = JSON.parse(document.getElementById('indiadata')?.textContent || '[]');
+const INF = {};
+SHI.forEach(c => { INF['SH ' + c.key] = { label: c.name.replace('&amp;', '&'), sw: c.shades.map(([code, n, h]) => [n + ' ' + code, h]) }; });
+for (const k in INF) FAM[k] = INF[k].sw;
+let fam = Object.keys(INF)[0] || Object.keys(FAM)[0];
 function drawFam() {
   const f = $('#fam'); f.innerHTML = '';
-  for (const k in FAM) { const b = document.createElement('button'); b.textContent = k; b.className = k === fam ? 'on' : ''; b.onclick = () => { fam = k; drawFam(); }; f.append(b); }
+  const fi = $('#famIn'); fi.innerHTML = '';
+  for (const k in FAM) { const b = document.createElement('button'); b.textContent = INF[k] ? INF[k].label : k; b.className = k === fam ? 'on' : ''; b.onclick = () => { fam = k; drawFam(); }; (INF[k] ? fi : f).append(b); }
+  fi.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   const sw = $('#sw'); sw.innerHTML = '';
-  FAM[fam].forEach(([n, h], i) => { const b = document.createElement('button'); b.className = 'cs-s'; b.style.background = h; b.title = n; b.innerHTML = `<span>${n}</span>`; b.style.animation = `up .35s ${i * 40}ms both`; b.onclick = () => paint(h); sw.append(b); });
+  FAM[fam].forEach(([n, h], i) => { const b = document.createElement('button'); b.className = 'cs-s'; b.style.background = h; b.title = n; b.innerHTML = `<span>${n.replace(/ (S[IE]-\d+)$/, '<small>$1</small>')}</span>`; b.style.animation = `up .35s ${i * 40}ms both`; b.onclick = () => paint(h); sw.append(b); });
 }
 $('#custom').addEventListener('input', e => paint(e.target.value));
 document.querySelectorAll('.cs-tab').forEach(t => t.onclick = () => { document.querySelectorAll('.cs-tab').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed','false'); }); t.classList.add('on'); t.setAttribute('aria-pressed','true'); scene = t.dataset.scene; part = null; drawScene(); });
@@ -332,6 +347,14 @@ $('#save').onclick = async () => {
   const a = document.createElement('a'); a.href = url; a.download = 'manoj-hardware-colours.jpg'; a.click();
 };
 
+// opened from a Shalimar shade elsewhere on the site: /colour/?hex=%23aabbcc&name=Rich%20SE-303
+{ const q = new URLSearchParams(location.search), hx = q.get('hex');
+  if (hx && /^#[0-9a-f]{6}$/i.test(hx)) {
+    const nm = q.get('name');
+    if (nm) FAM['Your shade'] = [[nm, hx]];
+    for (const k in INF) if (INF[k].sw.some(([, h]) => h.toLowerCase() === hx.toLowerCase())) fam = k;
+    color = hx; state[scene][Object.keys(SCENES[scene].parts)[0]] = hx;
+  } }
 drawFam(); drawScene();
 </script>
 </body>

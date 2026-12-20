@@ -76,7 +76,7 @@ function search(q) {
   for (const x of IDX) {
     let tot = 0, hit = 0;
     for (const alts of groups) { const s = scoreOne(x, alts); if (s) { hit++; tot += s; } }
-    if (hit) out.push([x, tot + (hit === groups.length ? 100 : 0) + (norm(x.name).startsWith(groups[0][0]) ? 4 : 0)]);
+    if (hit) out.push([x, tot + (hit === groups.length ? 100 : 0) + (norm(x.name).startsWith(groups[0][0]) ? 4 : 0) + (x.brand === 'Shalimar Paints' ? 3 : 0)]);   // Shalimar first among equal paint matches
   }
   out.sort((a, b) => b[1] - a[1]);
   const full = out.filter(o => o[1] >= 100);
@@ -85,7 +85,7 @@ function search(q) {
 
 function searchAny(terms) { // products that best match a problem's keywords (any of them)
   const groups = terms.map(t => [norm(t)]);
-  return IDX.map(x => [x, groups.reduce((a, g) => a + scoreOne(x, g), 0)]).filter(o => o[1] >= 6)
+  return IDX.map(x => [x, groups.reduce((a, g) => a + scoreOne(x, g), 0)]).filter(o => o[1] >= 6).map(o => [o[0], o[1] + (o[0].brand === 'Shalimar Paints' ? 3 : 0)])
     .sort((a, b) => b[1] - a[1]).slice(0, 12).map(o => o[0]);
 }
 
