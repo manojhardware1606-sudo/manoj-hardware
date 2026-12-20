@@ -457,3 +457,4 @@ html.qopen{overflow:hidden}
 .qpanel form.qadd{padding:0;margin:0;border:0;background:none;box-shadow:none;max-width:none}
 .qlist li{grid-template-columns:auto 112px 1fr auto}
 @media(max-width:560px){.qlist li{grid-template-columns:auto 1fr auto}}
+[data-theme=dark] .tabs .on{background:rgba(212,174,99,.14);color:var(--gold-hi)}

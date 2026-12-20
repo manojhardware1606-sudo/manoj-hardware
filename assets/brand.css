@@ -849,3 +849,8 @@ html.gd-lock{overflow:hidden}
 .fold[open]>summary em::after{transform:rotate(45deg)}
 .fold[open]>summary{border-bottom:1px solid var(--line)}
 .fold>.sgrid{padding:18px;animation:up .4s both}
+
+/* hero canvases: water (bath) and sparks (tools) */
+.fxhost{position:relative;isolation:isolate}
+.fxc{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.fxhost>.wrap{position:relative;z-index:2}

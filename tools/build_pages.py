@@ -967,6 +967,29 @@ def tile_imgs(items, ids):
     xs = [by[i] for i in ids if i in by] or items[:3]
     return ''.join(f'<img src="{x["image"]}" alt="" width="{x["w"]}" height="{x["h"]}" loading="lazy">' for x in xs[:3])
 
+FX_JS = '<script type="module" src="/assets/fx.js"></script>\n'
+BATH_SPIN = [('showers', 'Showers', '#3BA6C9', ('ary-showers', 'ary-telephonic')), ('health', 'Health faucets', '#2E7C78', ('ary-health',)),
+             ('taps', 'Taps &amp; spouts', '#C49A3A', ('ary-taps', 'aex-taps')), ('basins', 'Basins &amp; closets', '#5B4BA8', ('aex-basins', 'aex-sanitary')),
+             ('drains', 'Jalis, drains &amp; accessories', '#8A5A35', ('ary-drain', 'ary-access', 'aex-more'))]
+
+
+def bath_spin(items):
+    tabs, panels, n = '', '', 0
+    for k, t, c, rs in BATH_SPIN:
+        xs = [x for x in items if x['range'] in rs][:14]
+        if len(xs) < 3:
+            continue
+        tabs += f'<button type="button" role="tab" data-spin="{k}" aria-selected="{str(n == 0).lower()}" style="--sw:{c}"><i></i>{t}</button>'
+        panels += f'<div data-spin-panel="{k}"{" hidden" if n else ""}><div class="grid sgrid" data-ring="bath">{"".join(gcard(x, tag=False) for x in xs)}</div></div>'
+        n += 1
+    return f'''<section class="sec spin" id="spin"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Spin the bathroom</span><h2>Turn the wheel, <span class="gold">find your fitting</span></h2>
+<p class="lede">Pick what you are shopping for, then spin through every design from Arygold and Aexolla. Tap the front piece to see all its designs and where it fits.</p></div>
+<div class="spin-tabs rv" role="tablist" aria-label="Fitting type" data-spin-tabs>{tabs}</div>
+{panels}
+</div></section>
+'''
+
 
 def page_bath():
     items, ranges = [], []
@@ -991,12 +1014,13 @@ def page_bath():
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Bath & Sanitary', path)]))
     t += '<body data-page="bath">\n' + header('sanitary')
     t += f'''<main>
-<section class="phero has-bg">{ph_bg("bathroom")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Bath &amp; Sanitary</div>
+<section class="phero has-bg fxhost">{ph_bg("bathroom")}<canvas class="fxc waterfx" aria-hidden="true"></canvas><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Bath &amp; Sanitary</div>
 <span class="eyebrow">Collection II</span><h1><span class="gold">The Bath Collection</span></h1>
 <p class="lede">Showers, taps, basins, closets and jalis from Arygold and Aexolla – and we also deal in Florex. Tap any picture to see every design, where it is used – and enquire in one tap.</p>
 {howto('design')}</div></section>
 <nav class="tabs" aria-label="Brands"><div class="wrap">{"".join(f'<a href="#{S["key"]}">{e(S["brand"])}</a>' for S in BATH)}<a href="#florex">Florex</a></div></nav>
 <section class="sec"><div class="wrap"><div class="btiles">{tiles}</div></div></section>
+{bath_spin(items)}
 {segs}
 <section class="sec" id="florex" style="padding-top:0"><div class="wrap"><div class="flxband rv"><div><span class="eyebrow">We also deal with</span><h2><span class="gold">Florex</span></h2>
 <p>One of the best companies in this industry – PTMT taps and showers, flushing cisterns, bathroom accessories, and CPVC, uPVC, SWR and agriculture pipes and fittings. Ask us for the Florex range and we’ll share the designs.</p></div>
@@ -1007,14 +1031,14 @@ def page_bath():
 <p class="wnote" style="max-width:52em;margin:40px auto 0">{e(NOTE_BATH)} Arygold, Aexolla and Florex are trademarks of their owners.</p></div></section>
 </main>
 {embed(data)}'''
-    t += DIALOG + footer() + BRAND_JS + RING_JS + '</body>\n</html>\n'
+    t += DIALOG + footer() + BRAND_JS + RING_JS + FX_JS + '</body>\n</html>\n'
     write('products/sanitary/index.html', t)
 
 
 def page_hardware():
     items, ranges = HW['items'], HW['ranges']
     nb = sum(1 for x in items if x['brand'] == 'Builder')
-    shelves = ''.join(f'<section class="group" id="{k}"><div class="wrap"><div class="group-h rv"><h2>{e(t)}</h2><p>{e(l)}</p></div><div class="sgrid tight">'
+    shelves = ''.join(f'<section class="group" id="{k}"><div class="wrap"><div class="group-h rv"><h2>{e(t)}</h2><p>{e(l)}</p></div><div class="sgrid tight" data-ring="bath">'
                       f'{"".join(gcard(x) for x in items if x["range"] == k)}</div></div></section>' for k, t, l in ranges)
     tabs = ''.join(f'<a href="#{k}">{e(t)}</a>' for k, t, _ in ranges)
     by = {x['id']: x for x in items}
@@ -1026,7 +1050,7 @@ def page_hardware():
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Tools & Hardware', path)]))
     t += '<body data-page="hardware">\n' + header('hardware')
     t += f'''<main>
-<section class="phero has-bg">{ph_bg("carpenter")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Tools &amp; Hardware</div>
+<section class="phero has-bg fxhost">{ph_bg("carpenter")}<canvas class="fxc sparkfx" aria-hidden="true"></canvas><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Tools &amp; Hardware</div>
 <span class="eyebrow">Collection III</span><h1><span class="gold">The Builder’s Edit</span></h1>
 <p class="lede">{nb} Builder 2026 tools and abrasives, plus the everyday hardware every home and site needs. Tap any product to see what it does and where it is used.</p>
 {howto('tool')}</div></section>
@@ -1040,7 +1064,7 @@ def page_hardware():
 <p class="wnote" style="max-width:52em;margin:40px auto 0">{e(NOTE_HW)} Builder product pictures are from the Builder Catalogue 2026. Brand names belong to their owners.</p></div></section>
 </main>
 {embed(data)}'''
-    t += DIALOG + footer() + BRAND_JS + '</body>\n</html>\n'
+    t += DIALOG + footer() + BRAND_JS + RING_JS + FX_JS + '</body>\n</html>\n'
     write('products/hardware/index.html', t)
 
 
