@@ -25,11 +25,18 @@ e = lambda s: html.escape(str(s or ''), quote=True)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">')
 # reveal-on-scroll safety: content is only hidden once JS is running, and shown anyway if scripts are slow
+BOOT = ('<script>(function(d){try{var t=localStorage.getItem("mh-theme");if(t==="dark")d.dataset.theme="dark";'
+        'var q=location.search,s=sessionStorage;if((!s.getItem("mh-intro")&&!navigator.webdriver&&location.hash.indexOf("#p=")&&!/nointro/.test(q))||/[?&]intro/.test(q)){'
+        's.setItem("mh-intro","1");d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},matchMedia("(prefers-reduced-motion: reduce)").matches?1500:3400)}}catch(e){}})(document.documentElement)</script>')
+INTRO = ('<div class="intro-ov" aria-hidden="true" onclick="document.documentElement.classList.remove(\'intro\')"><i class="io-top"></i><i class="io-bot"></i>'
+         '<div class="io-c"><div class="io-logo"><img src="/img/logo-intro.webp" width="600" height="396" alt=""></div><i class="io-line"></i>'
+         '<span class="io-t">Your trusted hardware partner · Since 1997</span></div></div>\n')
 RVJS = '<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove("js")},2500)</script>'
 WA_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wa_icon_path.txt')).read().strip()
 ICON_WA = f'<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="{WA_PATH}"/></svg>'
 ICON_TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>'
-LOGO = '<img class="crest" src="/img/logo-s.webp" width="96" height="50" alt="">'
+LOGO = ('<img class="crest lt" src="/img/logo-s.webp" width="96" height="50" alt="">'
+        '<img class="crest dk" src="/img/logo-dk-s.webp" width="96" height="50" alt="" loading="lazy">')
 LOGO_DK = '<img class="crest" src="/img/logo-dk-s.webp" width="96" height="50" alt="">'
 CREST = ('<svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8893a"/><stop offset=".45" stop-color="#f3d58a"/><stop offset="1" stop-color="#a87a2e"/></linearGradient></defs>'
          '<circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#cg)" stroke-width="1.2"/><circle cx="24" cy="24" r="19" fill="none" stroke="url(#cg)" stroke-width=".6" opacity=".6"/>'
@@ -70,6 +77,7 @@ def head(title, desc, path, extra='', og_img='/img/og.jpg'):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="icon" href="/mark.webp">
+{BOOT}
 {FONTS}
 {RVJS}
 <link rel="stylesheet" href="/assets/lux.css">
@@ -80,11 +88,12 @@ def head(title, desc, path, extra='', og_img='/img/og.jpg'):
 def header(active=''):
     nav = [('/products/paints/', 'Paints', 'paints'), ('/products/sanitary/', 'Bath &amp; Sanitary', 'sanitary'), ('/products/pipes/', 'Pipes &amp; Plumbing', 'pipes'),
            ('/products/fix-waterproof/', 'Fix &amp; Waterproof', 'fix'), ('/products/hardware/', 'Tools &amp; Hardware', 'hardware'), ('/colour/', 'Colour Studio', 'colour'),
-           ('/ideas/', 'Ideas &amp; Guides', 'ideas'), ('/visit/', 'Visit Us', 'visit')]
+           ('/ideas/', 'Ideas &amp; Guides', 'ideas'), ('/pros/', 'Find a Pro', 'pros'), ('/visit/', 'Visit Us', 'visit')]
     links = ''.join(f'<a href="{h}"{" aria-current=page" if k == active else ""}>{t}</a>' for h, t, k in nav)
-    return f'''<header class="hdr"><div class="wrap">
+    return INTRO + f'''<header class="hdr"><div class="wrap">
 <a class="brand" href="/" aria-label="Manoj Hardware, Ujjain – home">{LOGO}<span><b>MANOJ HARDWARE</b><small>Est. 1997 · Ujjain</small></span></a>
-<nav id="nav" aria-label="Main">{links}</nav>
+<nav id="nav" aria-label="Main">{links}<button class="theme-m" type="button" data-theme-toggle aria-pressed="false"><span class="t-dk">Dark mode</span><span class="t-lt">Light mode</span></button></nav>
+<button class="theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 <button class="lang" type="button" data-lang lang="hi" title="हिंदी में देखें" aria-pressed="false">हिंदी</button>
 <button class="sbtn" type="button" data-search aria-label="Search products">{ICON_SEARCH}<span>Search</span><kbd>/</kbd></button>
 <a class="btn call" href="tel:{TEL}" aria-label="Call the shop">{ICON_TEL}<span>Call</span></a>
@@ -99,7 +108,7 @@ def footer():
 <div><a class="brand" href="/" aria-label="Manoj Hardware – home">{LOGO_DK}<span><b>MANOJ HARDWARE</b><small>Est. 1997 · Ujjain</small></span></a>
 <p class="ftag">Your trusted hardware partner</p>
 <p style="margin:10px 0 0;max-width:24em">Paints, bath fittings, pipes, waterproofing and tools from India’s most trusted brands – with honest advice at the counter and shades tinted while you wait.</p></div>
-<div><h2 class="fh">Shop</h2><ul><li><a href="/products/paints/">Paints</a></li><li><a href="/products/sanitary/">Bath &amp; Sanitary</a></li><li><a href="/products/pipes/">Pipes &amp; Plumbing</a></li><li><a href="/products/fix-waterproof/">Fix &amp; Waterproof</a></li><li><a href="/products/hardware/">Tools &amp; Hardware</a></li><li><a href="/colour/">Colour Studio</a></li><li><a href="/ideas/">Ideas &amp; Guides</a></li><li><a href="/products/#help">Tell us your problem</a></li></ul></div>
+<div><h2 class="fh">Shop</h2><ul><li><a href="/products/paints/">Paints</a></li><li><a href="/products/sanitary/">Bath &amp; Sanitary</a></li><li><a href="/products/pipes/">Pipes &amp; Plumbing</a></li><li><a href="/products/fix-waterproof/">Fix &amp; Waterproof</a></li><li><a href="/products/hardware/">Tools &amp; Hardware</a></li><li><a href="/colour/">Colour Studio</a></li><li><a href="/ideas/">Ideas &amp; Guides</a></li><li><a href="/pros/">Find a Pro</a></li><li><a href="/products/#help">Tell us your problem</a></li></ul></div>
 <div><h2 class="fh">Visit</h2><ul><li>{e(ADDR)} (MP)</li><li><a href="{MAPS}" target="_blank" rel="noopener">Get directions</a></li><li>Shalimar tinting machine in the shop</li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="tel:{TEL}">+91 92294 35381</a></li><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">Instagram @manojhardware1997</a></li></ul></div>
 </div>
@@ -426,6 +435,9 @@ def page_404():
 
 BRAND_CSS = '<link rel="stylesheet" href="/assets/brand.css">\n'
 BRAND_JS = '<script type="module" src="/assets/brand.js"></script>\n'
+RING_JS = '<script type="module" src="/assets/ring.js"></script>\n'
+PAINTFX = '<canvas class="paintfx" aria-hidden="true"></canvas>'
+PAINTFX_JS = '<script type="module" src="/assets/paintfx.js"></script>\n'
 SH_ICON = {
     'shield': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg>',
     'drop': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>',
@@ -568,7 +580,7 @@ def page_paint_brand(B):
     path = f'/products/paints/{B["key"]}/'
     rsecs = ''.join(
         f'<section class="group" id="r-{k}"><div class="wrap"><div class="group-h rv"><h2>{e(n)}</h2><p>{e(l)}</p></div>'
-        f'<div class="grid sgrid">{"".join(paint_card(x) for x in items if x["range"] == k)}</div></div></section>' for k, n, l in ranges)
+        f'<div class="grid sgrid" data-ring="paint">{"".join(paint_card(x) for x in items if x["range"] == k)}</div></div></section>' for k, n, l in ranges)
     tabs = ''.join(f'<a href="#r-{k}">{e(n)}</a>' for k, n, _ in ranges)
     wr = [(k, n) for k, n, _ in ranges if sum(1 for x in items if x['range'] == k and x.get('warranty')) >= 2]
     nwar = sum(1 for x in items if x.get('warranty'))
@@ -601,7 +613,7 @@ def page_paint_brand(B):
              BRAND_CSS + crumbs_ld([('Home', '/'), ('Paints', '/products/paints/'), (B['brand'], path)]) + ldj, og_img=by[B['hero'][1]]['image'])
     t += '<body data-page="brand">\n' + header('paints')
     t += f'''<main>
-<section class="sh-hero"><div class="wrap">
+<section class="sh-hero paintfx-host">{PAINTFX}<div class="wrap">
 <div><div class="crumbs"><a href="/">Home</a><span>/</span><a href="/products/paints/">Paints</a><span>/</span>{e(B["short"])}</div>
 <span class="eyebrow" style="margin-top:26px">Authorised stockist · Ujjain</span>
 <h1><span class="gold">{e(B["title"])}</span><em>{e(B["em"])}</em></h1>
@@ -621,7 +633,7 @@ def page_paint_brand(B):
 </div></section>
 </main>
 {TRAY}{embed(data)}'''
-    t += DIALOG + footer() + BRAND_JS + '</body>\n</html>\n'
+    t += DIALOG + footer() + BRAND_JS + RING_JS + PAINTFX_JS + '</body>\n</html>\n'
     for w in re.findall(r'token|coupon|loyalty|\bpoints?\b', t, re.I):
         raise SystemExit(f'trade word "{w}" in {path}')
     write(path.strip('/') + '/index.html', t)
@@ -635,6 +647,30 @@ def paint_tiles(h='h3'):
         out.append(f'<a class="btile rv" href="/products/paints/{B["key"]}/"><div class="im">{im}</div><div class="bt"><span class="eyebrow">{len(by)} products</span>'
                    f'<{h}>{e(B["brand"])}</{h}><p>{e(B["tile"])}</p><span class="more">Explore {e(B["short"])} <i aria-hidden="true">→</i></span></div></a>')
     return '<div class="btiles">' + ''.join(out) + '</div>'
+
+
+SPIN = [('interior', 'Interior', '#C9776B'), ('exterior', 'Exterior', '#3F87A6'), ('waterproofing', 'Waterproofing', '#2E7C78'),
+        ('enamel', 'Enamel &amp; Metal', '#C49A3A'), ('wood', 'Wood', '#8A5A35')]
+
+
+def spin_section():
+    tabs, panels = '', ''
+    for i, (k, t, c) in enumerate(SPIN):
+        xs = []
+        for B in PAINTS:
+            xs += [x for x in PD[B['key']]['items'] if x['range'] == k][:4]
+        # mix the houses so the wheel alternates between them
+        order = sorted(range(len(xs)), key=lambda j: [x['brand'] for x in xs[:j]].count(xs[j]['brand']))
+        xs = [xs[j] for j in order]
+        tabs += f'<button type="button" role="tab" data-spin="{k}" aria-selected="{str(i == 0).lower()}" style="--sw:{c}"><i></i>{t}</button>'
+        panels += f'<div data-spin-panel="{k}"{" hidden" if i else ""}><div class="grid sgrid" data-ring="paint">{"".join(paint_card(x) for x in xs)}</div></div>'
+    return f'''<section class="sec spin" id="spin"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Spin the shelf</span><h2>Turn the wheel, <span class="gold">find your finish</span></h2>
+<p class="lede">Pick a job, then spin through the best paints from all three houses. Swipe, drag or use the arrows – tap the front bucket to see everything about it.</p></div>
+<div class="spin-tabs rv" role="tablist" aria-label="Paint type" data-spin-tabs>{tabs}</div>
+{panels}
+</div></section>
+'''
 
 
 def page_paints():
@@ -658,17 +694,18 @@ def page_paints():
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Paints', path)]))
     t += '<body data-page="paints">\n' + header('paints')
     t += f'''<main>
-<section class="phero has-bg">{ph_bg("bedroom-accent")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Paints</div>
-<span class="eyebrow">Collection I</span><h1><span class="gold">The Paint Atelier</span></h1>
+<section class="phero has-bg paintfx-host">{ph_bg("bedroom-accent")}{PAINTFX}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Paints</div>
+<span class="eyebrow">Collection I</span><h1><span class="paintgrad">The Paint Atelier</span></h1>
 <p class="lede">Three great paint houses under one roof – Asian Paints, Shalimar and British Paints. Choose a house to explore its full range, or let us find the right paint from each.</p>
 <div class="row-btns" style="justify-content:center;margin-top:30px"><a class="btn solid" href="#finder">Find my paint</a><a class="btn" href="#calculator">Paint calculator</a></div></div></section>
+{spin_section()}
 <section class="sec"><div class="wrap">{paint_tiles('h2')}</div></section>
 {finder_html(list(ranges.values()), 'Tell us what you are painting and what matters most – we’ll show the product we would recommend from each paint house.')}
 {calc_html("each brand’s")}
 {shade_cta('any')}</div></section>
 </main>
 {TRAY}{embed(data)}'''
-    t += DIALOG + footer() + BRAND_JS + '</body>\n</html>\n'
+    t += DIALOG + footer() + BRAND_JS + RING_JS + PAINTFX_JS + '</body>\n</html>\n'
     write('products/paints/index.html', t)
 
 
@@ -747,7 +784,7 @@ def page_bath():
         florex = S['key'] == 'florex'
         n = sum(x.get('types', 1) for x in S['items'])
         sub = ''.join(f'<a href="#{k}">{e(t)}</a>' for k, t, _ in S['ranges'])
-        shelves = ''.join(f'<div class="shelf" id="{k}"><h3 class="sh">{e(t)}</h3><p class="sl">{e(l)}</p><div class="sgrid tight">'
+        shelves = ''.join(f'<div class="shelf" id="{k}"><h3 class="sh">{e(t)}</h3><p class="sl">{e(l)}</p><div class="sgrid tight" data-ring="bath">'
                           f'{"".join(gcard(x, tag=False, brandtag=False) for x in S["items"] if x["range"] == k)}</div></div>' for k, t, l in S['ranges'])
         segs += (f'<section class="seg" id="{S["key"]}"><div class="wrap"><div class="seg-h rv"><div><span class="eyebrow">{"Pictures only · " if florex else ""}Bath &amp; Sanitary</span>'
                  f'<h2><span class="gold">{e(S["brand"])}</span></h2><p>{e(S["lede"])}</p></div><b class="n gold">{n}<small>items shown</small></b></div>'
@@ -775,7 +812,7 @@ def page_bath():
 <p class="wnote" style="max-width:52em;margin:40px auto 0">{e(NOTE_BATH)} Arygold, Aexolla and Florex are trademarks of their owners.</p></div></section>
 </main>
 {embed(data)}'''
-    t += DIALOG + footer() + BRAND_JS + '</body>\n</html>\n'
+    t += DIALOG + footer() + BRAND_JS + RING_JS + '</body>\n</html>\n'
     write('products/sanitary/index.html', t)
 
 
@@ -832,36 +869,66 @@ JI = {'hot': _ico('M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1 2
       'quick': _ico('M13 3L5 13h6l-1 8 8-10h-6z')}
 
 
-PIPE_JOBS = [
-    ('hot', 'Hot water', 'Geyser &amp; solar heater lines', 'For hot water, use <b>CPVC</b> (or <b>PPR</b>) pipes and fittings. They are made for hot and cold water, so many homes use CPVC for the whole house.',
-     ['Join CPVC only with CPVC solvent cement – not uPVC cement.', 'Use brass-threaded adaptors where the pipe meets a geyser, tap or mixer.', 'Tell us how many bathrooms and the kitchen points – we will list the pipes and fittings.'],
-     ['pp-hot', 'pp-join'], ['ast-cpvc-pro', 'fin-cpvc', 'ast-hytherm-ppr', 'fin-cpvc-cement']),
-    ('cold', 'Cold water &amp; tank', 'Overhead tank to taps', 'For cold water from the tank to the taps, <b>lead-free uPVC</b> pipes are the usual choice. CPVC also works if you want one system for hot and cold.',
-     ['Join uPVC with uPVC solvent cement.', 'Pipes running on a roof or outside should be the brand’s UV-protected range – ask us.', 'Fit a ball valve near the tank so you can shut off water for repairs.'],
-     ['pp-cold', 'pp-join'], ['ast-aquarius', 'fin-astm', 'ast-ball-valve', 'fin-pvcu-cement']),
-    ('drain', 'Drainage', 'Toilet, bath &amp; kitchen waste', 'For toilets, bathrooms, kitchen waste and rain-water, use <b>SWR</b> (soil, waste and rain-water) pipes with their bends, tees and traps.',
-     ['Choose a low-noise range (like Astral Silencio) where drain pipes pass near bedrooms.', 'Drainage pipes are not for pressure water lines – keep the two separate.', 'Tell us the number of toilets and floors – we will suggest sizes and fittings.'],
-     ['pp-drain'], ['ast-drainmaster', 'ast-drain-pro', 'ast-silencio', 'fin-swr']),
-    ('bore', 'Borewell', 'Submersible pump &amp; casing', 'A borewell needs <b>casing pipes</b> to line the bore and <b>column pipes</b> to hang the submersible pump and bring water up.',
-     ['Share the bore depth, pump make and pump size – column pipes are chosen to match.', 'Screen (slotted) casing lets water in while keeping soil out.', 'Ask us about the right column-pipe grade before buying.'],
-     ['pp-bore'], ['ast-borewell', 'fin-column', 'ast-casewell', 'fin-casing']),
-    ('farm', 'Farm &amp; garden', 'Irrigation &amp; field lines', 'For pump-to-field lines and irrigation, use <b>agriculture pressure pipes</b> with their fittings.',
-     ['Tell us the pump size and the length of the line.', 'Ask us for garden pipes too.'],
-     ['pp-agri'], ['ast-aquasafe', 'fin-agri']),
-    ('tank', 'Water tank', 'Roof-top storage', 'For roof-top storage, choose a <b>multi-layer</b> water tank. Astral’s Cleo has 4 layers with an Anti-Viral Copper Shield, Vito has 3 layers and Sylo has 2.',
-     ['Tell us how many people live in the house – we will suggest the right capacity.', 'Add a ball valve and a float valve for the inlet.'],
-     ['pp-tank'], ['ast-cleo', 'ast-vito', 'ast-sylo']),
+# Pipes & Plumbing (Dec 2026): no brand products – the shop shows the three fitting systems it deals in
+# (CPVC, UPVC, SWR) and names the companies it works with only in text.
+FIT = [
+    dict(key='cpvc', name='CPVC', full='CPVC pipes &amp; fittings', tag='Hot &amp; cold water', col='#E7D9AE', flow='hot',
+         use='Made for both hot and cold water – geyser and solar-heater lines, bathrooms and kitchens. Many homes use CPVC for the whole house.',
+         sizes='Common home sizes: ½″ to 2″',
+         fits=['Elbow 90°', 'Elbow 45°', 'Tee', 'Coupler', 'Reducer', 'End cap', 'Union', 'Brass threaded adaptor (MTA / FTA)', 'Brass elbow &amp; tee', 'Ball valve', 'Tank connector', 'CPVC solvent cement'],
+         tips=['Join CPVC only with CPVC solvent cement – not UPVC cement.', 'Use brass-threaded fittings where the pipe meets a geyser, tap or mixer.']),
+    dict(key='upvc', name='UPVC', full='UPVC pipes &amp; fittings', tag='Cold water &amp; tank lines', col='#E3E7EB', flow='cold',
+         use='The usual choice for cold water – from the overhead tank to the taps, outdoor lines and drinking-water supply. Lead-free and rust-free.',
+         sizes='Common home sizes: ½″ to 4″',
+         fits=['Elbow', 'Tee', 'Coupler', 'Reducer', 'End cap', 'Union', 'Threaded adaptor (MTA / FTA)', 'Brass threaded elbow &amp; tee', 'Ball valve', 'Tank connector', 'Bend', 'UPVC solvent cement'],
+         tips=['Join UPVC with UPVC solvent cement.', 'Lines on the roof or outside should be a UV-protected range – ask us.']),
+    dict(key='swr', name='SWR', full='SWR pipes &amp; fittings', tag='Drainage – soil, waste &amp; rain-water', col='#A3ABB4', flow='swr',
+         use='Rigid pipes and fittings for toilets, bathroom and kitchen waste, and rain-water from the roof. Ring-fit and self-fit types.',
+         sizes='Common home sizes: 75 mm and 110 mm',
+         fits=['Bend 87.5°', 'Bend 45°', 'Single Y', 'Double Y', 'Single tee', 'Door bend', 'Door tee', 'Coupler', 'Reducer', 'P-trap &amp; Nahani trap', 'Multi-floor trap', 'Vent cowl', 'Pipe clip', 'Rubber ring &amp; lubricant'],
+         tips=['Drainage pipes are not for pressure water lines – keep the two separate.', 'Tell us the number of toilets and floors – we will suggest sizes.']),
 ]
+PIPE_BRANDS = ['Astral', 'Finolex', 'Florex', 'Infra.Market']
+PIPE_JOBS = [('Geyser &amp; hot water line', 'cpvc'), ('Bathroom &amp; kitchen taps', 'cpvc'), ('Overhead tank line', 'upvc'), ('Garden &amp; outdoor tap', 'upvc'),
+             ('Toilet &amp; bathroom drain', 'swr'), ('Kitchen waste', 'swr'), ('Rain-water from the roof', 'swr')]
 
-PIPES = json.load(open(P('data/pipes.json')))
-for x in PIPES['items']:
-    x['page'] = '/products/pipes/'
+# one fitting drawn per system, with liquid moving inside it
+FIT_SVG = {
+    'cpvc': '<path class="pb" d="M24 112H96Q132 112 132 76V20"/><path class="fl" d="M24 112H96Q132 112 132 76V20"/><path class="sk" d="M24 98v28M118 34h28M84 98v28"/>',
+    'upvc': '<path class="pb" d="M12 104H188M100 104V22"/><path class="fl" d="M12 104H188"/><path class="fl" d="M100 104V22"/><path class="sk" d="M28 90v28M172 90v28M86 38h28"/>',
+    'swr': '<path class="pb" d="M14 108H186M66 108L128 46"/><path class="fl slow" d="M128 46L66 108H186"/><path class="sk ring" d="M28 94v28M172 94v28M118 36l20 20"/>',
+}
 
+HOUSE_SVG = '''<svg class="hs" viewBox="0 0 900 560" role="img" aria-labelledby="hs-t"><title id="hs-t">How pipes run through a home: UPVC cold water from the tank, CPVC hot water from the geyser, SWR drainage and rain-water to the sewer</title>
+<defs><linearGradient id="hs-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BB6E6"/><stop offset="1" stop-color="#2C7FB8"/></linearGradient>
+<pattern id="hs-earth" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v10" stroke="rgba(212,174,99,.16)" stroke-width="2"/></pattern></defs>
+<rect x="0" y="470" width="900" height="90" fill="url(#hs-earth)"/><path class="hs-l" d="M0 470H900"/>
+<path class="hs-l" d="M150 470V140H750V470M150 310H750M140 140H760M140 128V140M760 128V140"/>
+<g class="hs-fix"><rect x="572" y="72" width="76" height="68" rx="10"/><rect class="hs-water" x="576" y="92" width="68" height="44" rx="6" fill="url(#hs-w)"/>
+<path class="hs-wave" d="M576 94q8.5-6 17 0t17 0t17 0t17 0t17 0V104H576z" fill="#7CC6EE"/>
+<rect x="280" y="175" width="40" height="60" rx="12"/><circle cx="300" cy="190" r="4"/>
+<path d="M345 196h14l10 8h-24z"/><path d="M410 282h40v8c0 10-8 16-20 16s-20-6-20-16z M404 272h52v10h-52z"/>
+<path d="M625 250h50v6c0 6-6 10-12 10h-26c-6 0-12-4-12-10z"/><path d="M540 420h140v8H540z M575 405h50v15h-50z"/></g>
+<g class="hs-spray"><path d="M352 212v14M360 214v18M368 212v14M356 236v10M364 238v12"/></g>
+<path class="hs-p upvc" data-sys="upvc" d="M610 140V165M700 165H300V175M700 165V385H600V397M650 165V240"/>
+<path class="hs-p cpvc" data-sys="cpvc" d="M300 235V250H345V200M300 250H250V372H585V397"/>
+<path class="hs-p swr" data-sys="swr" d="M430 306V318H470M360 306V318H470M650 266V290H470M600 428V450H470M470 290V510H880"/>
+<path class="hs-p rain" data-sys="swr" d="M772 140V500Q772 510 782 510H880"/>
+<path class="hs-f upvc" data-sys="upvc" d="M610 140V165H300V175M610 165H700V385H600V397M650 165V240"/>
+<path class="hs-f cpvc" data-sys="cpvc" d="M300 235V250H345V200M300 250H250V372H585V397"/>
+<path class="hs-f swr" data-sys="swr" d="M430 306V318H470M360 306V318H470M650 266V290H470M600 428V450H470M470 290V510H880"/>
+<path class="hs-f rain" data-sys="swr" d="M772 128V500Q772 510 782 510H880"/>
+<g class="hs-drop"><path d="M600 401q-4 6 0 9q4-3 0-9z"/></g>
+<g class="hs-tx"><text x="610" y="64">Tank</text><text x="268" y="210" style="text-anchor:end">Geyser</text><text x="390" y="190">Shower</text><text x="430" y="264">WC</text>
+<text x="650" y="282">Basin</text><text x="610" y="446">Kitchen sink</text><text x="840" y="498">Sewer</text><text x="786" y="300" class="side">Rain-water</text></g>
+</svg>'''
 
-def pipe_items():
-    xs = list(PIPES['items'])
-    order = [r[0] for r in PIPES['ranges']]
-    return sorted(xs, key=lambda x: (order.index(x['range']), {'Astral': 0, 'Finolex': 1}.get(x['brand'], 2)))
+HERO_PIPES = '''<svg class="pipefx" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g class="pf-b"><path class="h" d="M-20 150H250Q300 150 300 200V470Q300 520 350 520H560"/><path class="c" d="M1460 120H1180Q1130 120 1130 170V400Q1130 450 1080 450H900"/><path class="s" d="M-20 600H1460"/><path class="c" d="M1460 300H1290"/><path class="h" d="M-20 300H120"/></g>
+<g class="pf-f"><path class="h" d="M-20 150H250Q300 150 300 200V470Q300 520 350 520H560"/><path class="c" d="M1460 120H1180Q1130 120 1130 170V400Q1130 450 1080 450H900"/><path class="s" d="M-20 600H1460"/><path class="c" d="M1460 300H1290"/><path class="h" d="M-20 300H120"/></g>
+<g class="pf-j"><rect x="290" y="300" width="20" height="34" rx="4"/><rect x="1120" y="260" width="20" height="34" rx="4"/><rect x="180" y="140" width="34" height="20" rx="4"/><rect x="1230" y="110" width="34" height="20" rx="4"/><rect x="700" y="590" width="40" height="20" rx="4"/>
+<circle cx="1290" cy="300" r="22"/><path class="nd" d="M1290 300l12-10"/><path d="M560 508v24M900 438v24"/></g>
+<g class="pf-d"><path d="M566 524q-5 8 0 12q5-4 0-12z"/><path d="M894 454q-5 8 0 12q5-4 0-12z"/></g></svg>'''
 
 
 def jg_pick(x):
@@ -870,68 +937,74 @@ def jg_pick(x):
 
 
 def page_pipes():
-    items = pipe_items(); by = {x['id']: x for x in items}
-    ranges = PIPES['ranges']
-    tabs = ''.join(f'<a href="#{k}">{e(t)}</a>' for k, t, _ in ranges)
-    shelves = ''.join(f'<section class="group" id="{k}"><div class="wrap"><div class="group-h rv"><h2>{e(t)}</h2><p>{e(l)}</p></div><div class="sgrid tight">'
-                      f'{"".join(gcard(x) for x in items if x["range"] == k)}</div></div></section>' for k, t, l in ranges)
-    jt = ''.join(f'<button class="jg-t" type="button" role="tab" data-j="{k}" aria-selected="false">{JI[k]}{t}<small>{s}</small></button>' for k, t, s, *_ in PIPE_JOBS)
-    jp = ''
-    for k, t, s, use, tips, rs, picks in PIPE_JOBS:
-        see = ''.join(f'<a class="btn" href="#{r}">See {e(dict((a, b) for a, b, _ in ranges)[r].lower())}</a>' for r in rs)
-        jp += (f'<div class="jg-p" data-j="{k}" role="tabpanel"><span class="eyebrow">{s}</span><h3>{t}</h3><p class="use">{use}</p>'
-               f'<div class="jg-picks">{"".join(jg_pick(by[i]) for i in picks if i in by)}</div>'
-               f'<ul class="tips">{"".join(f"<li>{e(x)}</li>" for x in tips)}</ul>'
-               f'<div class="row-btns"><button class="btn solid" type="button" data-ask="{re.sub("<.*?>|&amp;", "", t).replace("  ", " ")}">Ask for this</button>{see}</div></div>')
-    jobs = ''.join(f'<option>{re.sub("&amp;", "&", t)}</option>' for k, t, *_ in PIPE_JOBS) + '<option>Other / not sure</option>'
-    sizes = ''.join(f'<button class="opt" type="button" aria-pressed="false">{s}</button>' for s in ['½"', '¾"', '1"', '1¼"', '1½"', '2"', '2½"', '3"', '4"', '6"', 'Not sure – advise me'])
-    fits = ''.join(f'<button class="opt" type="button" aria-pressed="false">{s}</button>' for s in ['Elbows', 'Tees', 'Sockets / couplers', 'Reducers', 'End caps', 'Threaded adaptors', 'Ball valves', 'Solvent cement', 'Clamps'])
-    brands = ''.join(f'<button class="opt" type="button" aria-pressed="{str(b == "Any").lower()}">{b}</button>' for b in ['Any', 'Astral', 'Finolex', 'Florex', 'Infra.Market'])
+    cards = ''
+    for F in FIT:
+        q = quote(f'Hi Manoj Hardware, I need {re.sub("&amp;", "&", F["full"])}. Please share details.')
+        cards += (f'<article class="fit rv" id="{F["key"]}" data-sys="{F["key"]}" style="--pc:{F["col"]}"><div class="fit-art {F["flow"]}"><svg viewBox="0 0 200 140" aria-hidden="true">{FIT_SVG[F["key"]]}</svg>'
+                  f'<b class="fit-n">{F["name"]}</b></div><div class="fit-b"><span class="eyebrow">{F["tag"]}</span><h3>{F["full"]}</h3><p>{F["use"]}</p>'
+                  f'<p class="fit-sz">{F["sizes"]} – ask us for others.</p>'
+                  f'<h4>Fittings we keep</h4><ul class="fit-l">{"".join(f"<li>{x}</li>" for x in F["fits"])}</ul>'
+                  f'<ul class="fit-t">{"".join(f"<li>{x}</li>" for x in F["tips"])}</ul>'
+                  f'<div class="row-btns"><a class="btn solid wa" href="https://wa.me/{WA}?text={q}" target="_blank" rel="noopener">{ICON_WA}Ask for {F["name"]} fittings</a></div></div></article>')
+    jobs = ''.join(f'<button class="opt" type="button" data-job="{k}" aria-pressed="false">{t}</button>' for t, k in PIPE_JOBS)
+    legend = ''.join(f'<button type="button" class="hs-k {c}" data-hl="{c}" aria-pressed="false"><i></i>{t}</button>' for c, t in
+                     [('cpvc', 'CPVC – hot &amp; cold water'), ('upvc', 'UPVC – cold water from the tank'), ('swr', 'SWR – toilet, bath &amp; kitchen drains'), ('rain', 'SWR – rain-water')])
+    sizes = ''.join(f'<button class="opt" type="button" aria-pressed="false">{s}</button>' for s in ['½"', '¾"', '1"', '1¼"', '1½"', '2"', '75 mm', '110 mm', 'Not sure – advise me'])
+    fits = ''.join(f'<button class="opt" type="button" aria-pressed="false">{s}</button>' for s in ['Elbows / bends', 'Tees', 'Couplers', 'Reducers', 'End caps', 'Unions', 'Threaded adaptors', 'Y fittings', 'Traps', 'Ball valves', 'Solvent cement', 'Clamps'])
+    types = ''.join(f'<button class="opt" type="button" aria-pressed="false">{x}</button>' for x in ['CPVC', 'UPVC', 'SWR'])
+    brands = ''.join(f'<button class="opt" type="button" aria-pressed="{str(b == "Any").lower()}">{b}</button>' for b in ['Any'] + PIPE_BRANDS)
     dl = ''.join(f'<button class="opt" type="button" aria-pressed="false">{b}</button>' for b in ['I will pick up', 'Deliver to my site'])
-    data = dict(ranges=ranges, items=items, notes={'Astral': PIPES['notes']['Astral'], 'Finolex': PIPES['notes']['Finolex']})
     path = '/products/pipes/'
-    t = head('Pipes & Plumbing – Astral, Finolex, Florex | Manoj Hardware, Ujjain',
-             'Pipes and plumbing at Manoj Hardware, Ujjain: Astral and Finolex CPVC, uPVC, SWR drainage, borewell column and casing pipes, water tanks, valves and solvent cement, plus Florex and Infra.Market. Find the right pipe for hot water, cold water, drainage or borewell.',
-             path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Pipes & Plumbing', path)]), og_img=by['ast-cpvc-pro']['image'])
+    t = head('Pipes & Plumbing – CPVC, UPVC & SWR fittings | Manoj Hardware, Ujjain',
+             'Pipes and fittings at Manoj Hardware, Ujjain: CPVC for hot and cold water, UPVC for cold water and tank lines, SWR for drainage and rain-water – elbows, tees, couplers, traps, valves and solvent cement. We deal in Astral, Finolex, Florex and Infra.Market.',
+             path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Pipes & Plumbing', path)]))
     t += '<body data-page="pipes">\n' + header('pipes')
     t += f'''<main>
-<section class="phero has-bg">{ph_bg("pipes")}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Pipes &amp; Plumbing</div>
-<span class="eyebrow">Astral · Finolex · Florex · Infra.Market</span><h1><span class="gold">Pipes &amp; Plumbing</span></h1>
-<p class="lede">CPVC and uPVC water lines, SWR drainage, borewell column and casing pipes, water tanks, valves and solvent cement – from the brands plumbers trust. Not sure which pipe? Start with the guide below.</p>
-<div class="row-btns" style="margin-top:22px;justify-content:center"><a class="btn solid" href="#guide">Which pipe do I need?</a><a class="btn" href="#enquiry">Send a pipe list</a></div></div></section>
-<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#guide">Pipe guide</a>{tabs}<a href="#enquiry">Enquiry</a></div></nav>
-<section class="sec" id="guide"><div class="wrap">
-<div class="sec-h rv"><span class="eyebrow">Pipe guide</span><h2>Which pipe <span class="gold">do I need?</span></h2>
-<p class="lede">Pick the job. We’ll show the right type of pipe, the products to look at and what to tell us so you get the right sizes.</p></div>
-<div class="jg" data-jg><div class="jg-tabs" role="tablist" aria-label="Pipe jobs">{jt}</div>{jp}</div>
+<section class="phero pipes-hero">{HERO_PIPES}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Pipes &amp; Plumbing</div>
+<span class="eyebrow">CPVC · UPVC · SWR</span><h1><span class="gold">Pipes &amp; Plumbing</span></h1>
+<p class="lede">Three plumbing systems, every fitting your plumber needs – CPVC for hot and cold water, UPVC for cold water and tank lines, SWR for drainage and rain-water.</p>
+<div class="row-btns" style="margin-top:22px;justify-content:center"><a class="btn solid" href="#fittings">See the three systems</a><a class="btn" href="#enquiry">Send a fitting list</a></div></div></section>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#home-flow">How it flows</a><a href="#cpvc">CPVC</a><a href="#upvc">UPVC</a><a href="#swr">SWR</a><a href="#guide">Which one?</a><a href="#enquiry">Enquiry</a></div></nav>
+<section class="sec dk hflow" id="home-flow"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Inside your home</span><h2>Follow the <span class="gold">water</span></h2>
+<p class="lede">Cold water comes down from the tank, the geyser sends hot water to the shower and kitchen, and every drain runs out to the sewer. Tap a line to see which pipe does the job.</p></div>
+<div class="hs-wrap rv">{HOUSE_SVG}<div class="hs-keys" role="group" aria-label="Highlight a pipe line">{legend}</div></div>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="brandrow">
-<div class="bc rv"><b>Astral</b><p>CPVC Pro, Aquarius, Drainmaster, Silencio, bore-well pipes and Cleo, Vito &amp; Sylo tanks.</p><a href="#pp-hot">See Astral pipes →</a></div>
-<div class="bc rv"><b>Finolex</b><p>CPVC, ASTM, SWR, column and casing pipes, agriculture pipes and solvent cements.</p><a href="#pp-bore">See Finolex pipes →</a></div>
-<div class="bc rv"><b>Florex</b><p>We also deal with Florex – one of the best companies in this industry – for CPVC, uPVC, SWR and agriculture pipes and fittings.</p><a href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, please share details of Florex pipes and fittings.')}" target="_blank" rel="noopener">Ask about Florex →</a></div>
-<div class="bc rv"><b>Infra.Market</b><p>We also stock Infra.Market pipes and fittings. Ask us for the range and sizes.</p><a href="https://wa.me/{WA}?text={quote('Hi Manoj Hardware, please share details of Infra.Market pipes and fittings.')}" target="_blank" rel="noopener">Ask on WhatsApp →</a></div>
-</div></div></section>
-{shelves}
-<section class="sec" id="enquiry" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
-<div class="sec-h rv"><span class="eyebrow">Enquiry helper</span><h2>Send us your <span class="gold">pipe list</span></h2>
-<p class="lede">Tap what you need – sizes, quantity, fittings – and send it on WhatsApp. We’ll reply with what’s in stock and keep it ready.</p></div>
-<form class="enq rv" data-enq data-title="pipe enquiry">
-<div class="two"><label>What is it for?<select data-l="Job">{jobs}</select></label>
-<div class="fl">Brand<div class="chips" data-l="Brand">{brands}</div></div></div>
-<div class="fl">Pipe size (tap all you need)<div class="chips" data-l="Sizes" data-multi>{sizes}</div></div>
-<div class="two"><label>How much?<input data-l="Quantity" placeholder="e.g. 10 lengths of 1&quot;, 40 ft of ¾&quot;"></label>
-<div class="fl">Delivery<div class="chips" data-l="Delivery">{dl}</div></div></div>
+<section class="sec" id="fittings"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">What we deal in</span><h2>Three systems. <span class="gold">Every fitting.</span></h2>
+<p class="lede">Pipes, fittings and solvent cement for CPVC, UPVC and SWR – in the sizes homes and sites in Ujjain need.</p></div>
+<div class="fits">{cards}</div>
+</div></section>
+<section class="sec" id="guide" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Which one do I need?</span><h2>Pick the job, <span class="gold">we’ll point the pipe</span></h2>
+<p class="lede">Tap what you are fitting and we’ll show the right system.</p></div>
+<div class="pjob rv" data-pjob><div class="opts">{jobs}</div><p class="pjob-a" aria-live="polite"></p></div>
+</div></section>
+<section class="sec brands-we" style="padding-bottom:0"><div class="wrap" style="text-align:center">
+<span class="eyebrow rv">Companies we work with</span>
+<p class="bw rv">{" <i>·</i> ".join(PIPE_BRANDS)}</p>
+<p class="lede rv" style="margin:12px auto 0">We deal in pipes and fittings from these companies – tell us if you prefer one, or we’ll suggest what suits your job.</p>
+</div></section>
+<section class="sec" id="enquiry"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Enquiry helper</span><h2>Send us your <span class="gold">fitting list</span></h2>
+<p class="lede">Tap what you need – type, sizes, fittings – and send it on WhatsApp. We’ll reply with what’s in stock and keep it ready.</p></div>
+<form class="enq rv" data-enq data-title="pipe &amp; fitting enquiry">
+<div class="two"><div class="fl">Type<div class="chips" data-l="Type" data-multi>{types}</div></div>
+<div class="fl">Company<div class="chips" data-l="Company">{brands}</div></div></div>
+<div class="fl">Size (tap all you need)<div class="chips" data-l="Sizes" data-multi>{sizes}</div></div>
 <div class="fl">Fittings<div class="chips" data-l="Fittings" data-multi>{fits}</div></div>
-<div class="two"><label>Anything else?<textarea data-l="Notes" placeholder="Number of bathrooms, bore depth, pump size…"></textarea></label>
+<div class="two"><label>How much?<input data-l="Quantity" placeholder="e.g. 10 lengths of 1&quot;, 20 elbows"></label>
+<div class="fl">Delivery<div class="chips" data-l="Delivery">{dl}</div></div></div>
+<div class="two"><label>Anything else?<textarea data-l="Notes" placeholder="Number of bathrooms, floors, kitchen points…"></textarea></label>
 <label>Your area / colony<input data-l="Area" placeholder="e.g. Freeganj, Ujjain"></label></div>
 <div class="fl">Your message<p class="enq-pv" aria-live="polite"></p></div>
 <div class="send"><button class="btn solid wa" type="submit">{ICON_WA}Send on WhatsApp</button><a class="btn" href="tel:{TEL}">Or call the shop</a></div>
 </form>
-<p class="wnote" style="max-width:52em;margin:40px auto 0;text-align:center">{e(PIPES["notes"]["Astral"])} {e(PIPES["notes"]["Finolex"])} The guide is general advice – your plumber and we will confirm sizes for your site. Astral, Finolex, Florex and Infra.Market are trademarks of their owners; Manoj Hardware is a retailer.</p>
+<p class="wnote" style="max-width:52em;margin:40px auto 0;text-align:center">Sizes and uses are general guidance – your plumber and we will confirm what your site needs. Astral, Finolex, Florex and Infra.Market are trademarks of their owners; Manoj Hardware is a retailer.</p>
 </div></section>
 </main>
-{embed(data)}'''
-    t += DIALOG + footer() + BRAND_JS + GUIDE_JS + '</body>\n</html>\n'
+'''
+    t += footer() + GUIDE_JS + '<script type="module" src="/assets/pipes.js"></script>\n</body>\n</html>\n'
     write('products/pipes/index.html', t)
 
 
@@ -1085,7 +1158,7 @@ HOURS = 'Open every day · 9 AM – 9 PM'
 SERVICES = [
     ('drop', 'Shades tinted while you wait', 'Pick any shade – our Shalimar tinting machine mixes it in the shop in minutes.'),
     ('truck', 'Home &amp; site delivery', 'Paint, pipes and bulky orders delivered to your home or site in Ujjain.'),
-    ('people', 'Painter &amp; plumber referral', 'Need someone for the job? We can put you in touch with painters and plumbers we know.'),
+    ('people', 'Painter &amp; plumber referral', 'Need someone for the job? We can put you in touch with painters and plumbers we know. <a href="/pros/">Find a Pro</a>'),
     ('box', 'Bulk &amp; project orders', 'Building or renovating? Send your list – we’ll keep the full order ready.'),
 ]
 SV_ICON = {'drop': _ico('M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z'),
@@ -1101,6 +1174,56 @@ def services_band(h='h2'):
 
 
 OPEN_JS = '''<script>{const o=document.querySelectorAll('[data-open-now]');if(o.length){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),h=d.getHours(),on=h>=9&&h<21;o.forEach(x=>{x.textContent=on?'Open now · closes 9 PM':'Closed now · opens 9 AM';x.classList.add(on?'on':'off')})}}</script>\n'''
+
+
+# ------------------------------------------------------------------ find a pro (contacts to be added by the shop)
+PROS = [
+    ('painter', 'Painters', 'Wall painting, texture, waterproof coats, wood polish and enamel on doors and grills.',
+     '<svg viewBox="0 0 120 120" aria-hidden="true"><rect class="pr-wall" x="14" y="70" width="92" height="12" rx="3"/><rect class="pr-stripe" x="14" y="70" width="92" height="12" rx="3"/>'
+     '<g class="pr-roller"><rect x="26" y="40" width="44" height="18" rx="6"/><path d="M70 49h10v20H48v12"/><rect x="43" y="80" width="10" height="26" rx="3"/></g></svg>'),
+    ('plumber', 'Plumbers', 'New fittings, leaking taps and pipes, bathroom and kitchen plumbing, tank and motor lines.',
+     '<svg viewBox="0 0 120 120" aria-hidden="true"><path class="pr-pipe" d="M12 86H62Q76 86 76 72V30"/><g class="pr-wrench"><path d="M78 52l22-22a10 10 0 0 0-12-14l-4 8 6 6-8 4-6-6-8 4a10 10 0 0 0 14 12L66 66"/></g>'
+     '<path class="pr-drip" d="M76 92q-5 8 0 12q5-4 0-12z"/></svg>'),
+    ('carpenter', 'Carpenters', 'Doors, windows, cupboards and furniture – fitting hinges, handles, locks and channels.',
+     '<svg viewBox="0 0 120 120" aria-hidden="true"><rect class="pr-plank" x="12" y="74" width="96" height="16" rx="2"/><g class="pr-saw"><path d="M34 74l50-40h18v14L60 74z"/><path d="M40 74l3 5 3-5 3 5 3-5 3 5 3-5 3 5 3-5"/></g></svg>'),
+    ('electrician', 'Electricians', 'Wiring, switches and sockets, lights and fans, MCB boards and earthing.',
+     '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="pr-glow" cx="60" cy="50" r="30"/><path class="pr-bulb" d="M60 22a24 24 0 0 0-14 43v9h28v-9a24 24 0 0 0-14-43zM48 82h24M51 90h18"/>'
+     '<path class="pr-bolt" d="M63 34l-10 18h10l-6 14 14-20H61z"/></svg>'),
+]
+
+
+def page_pros():
+    path = '/pros/'
+    cards = ''
+    for k, t, d, svg in PROS:
+        q = quote(f'Hi Manoj Hardware, I need a {t[:-1].lower()} for this job: ')
+        cards += (f'<article class="pro rv" data-pro="{k}"><div class="pro-art">{svg}</div><span class="soonb">Coming soon</span><h2>{t}</h2><p>{d}</p>'
+                  f'<p class="pro-note">Names and numbers coming soon. Until then, ask us – we’ll connect you with someone we trust.</p>'
+                  f'<a class="btn solid wa" href="https://wa.me/{WA}?text={q}" target="_blank" rel="noopener">{ICON_WA}Ask on WhatsApp</a></article>')
+    join = quote('Hi Manoj Hardware, I am a tradesperson and would like to be listed on your website.\nName:\nTrade (painter / plumber / carpenter / electrician):\nArea:\nPhone:')
+    t = head('Find a Pro – painters, plumbers, carpenters & electricians | Manoj Hardware, Ujjain',
+             'Need a painter, plumber, carpenter or electrician in Ujjain? Manoj Hardware connects you with tradespeople we know and trust. Contact list coming soon – ask us on WhatsApp today.',
+             path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Find a Pro', path)]))
+    t += '<body data-page="pros">\n' + header('pros')
+    t += f'''<main>
+<section class="phero pros-hero"><div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span>Find a Pro</div>
+<span class="eyebrow">Coming soon · Ujjain</span><h1><span class="gold">Find a Pro</span></h1>
+<p class="lede">Painters, plumbers, carpenters and electricians we have known for years – with their numbers, right here. We are putting the list together now.</p>
+<div class="pros-orbit" aria-hidden="true">{"".join(f'<i style="--i:{i}">{svg}</i>' for i, (_, _, _, svg) in enumerate(PROS))}</div></div></section>
+<section class="sec"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Who do you need?</span><h2>The right hands <span class="gold">for the job</span></h2>
+<p class="lede">The contacts will appear on each card soon. Today, just ask us on WhatsApp – we’ll put you in touch.</p></div>
+<div class="pros">{cards}</div>
+</div></section>
+<section class="sec" style="background:var(--bg2);border-top:1px solid var(--line);text-align:center"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Are you a tradesperson?</span><h2>Get listed <span class="gold">here</span></h2>
+<p class="lede">If you work in Ujjain and buy from us, send your name, trade and area – we’ll add you to the list.</p></div>
+<div class="row-btns rv" style="justify-content:center"><a class="btn solid wa" href="https://wa.me/{WA}?text={join}" target="_blank" rel="noopener">{ICON_WA}Send my details</a><a class="btn" href="tel:{TEL}">Call the shop</a></div>
+</div></section>
+</main>
+'''
+    t += footer() + '</body>\n</html>\n'
+    write('pros/index.html', t)
 
 
 def page_visit():
@@ -1179,11 +1302,10 @@ GUIDES = [
       'Clear the rain-water outlets so water doesn’t stand on the roof.'],
      [('/products/fix-waterproof/#fw-roof', 'Roof coatings'), ('/products/fix-waterproof/#fix-calc', 'How much do I need?')]),
     ('pipes', 'Which pipe do I need?', 'pipes', 'Pipes &amp; Plumbing',
-     'Hot water, cold water, drainage and borewells each need a different pipe.',
-     ['Hot and cold water: CPVC (or PPR).', 'Cold water from the tank: lead-free uPVC.',
-      'Toilets, bathrooms and kitchen waste: SWR drainage pipes.', 'Borewells: casing pipes for the bore and column pipes for the submersible pump.',
-      'Always use the solvent cement made for your pipe.'],
-     [('/products/pipes/#guide', 'Open the pipe guide'), ('/products/pipes/#enquiry', 'Send a pipe list')]),
+     'Hot water, cold water and drainage each need a different pipe.',
+     ['Hot and cold water: CPVC pipes and fittings.', 'Cold water from the tank: UPVC pipes and fittings.',
+      'Toilets, bathrooms, kitchen waste and rain-water: SWR pipes and fittings.', 'Always use the solvent cement made for your pipe.'],
+     [('/products/pipes/#guide', 'Open the pipe guide'), ('/products/pipes/#enquiry', 'Send a fitting list')]),
     ('bathroom', 'Bathroom fitting checklist', 'bathroom', 'Bath &amp; Sanitary',
      'Plan everything before the tiles go on.',
      ['Concealed valves and diverters are fixed before tiling – choose them first.',
@@ -1281,17 +1403,16 @@ def page_ideas():
 # ------------------------------------------------------------------ collections hub, helper index, redirects
 COLLS = [('/products/paints/', 'paints', 'Paints', 'Asian Paints, Shalimar and British Paints – find your paint in two taps.', 'bedroom-accent'),
          ('/products/sanitary/', 'sanitary', 'Bath &amp; Sanitary', 'Arygold, Aexolla and Florex – showers, taps, basins and closets.', 'bathroom-white'),
-         ('/products/pipes/', 'pipes', 'Pipes &amp; Plumbing', 'Astral and Finolex – CPVC, uPVC, drainage, borewell pipes and tanks.', 'pipes'),
+         ('/products/pipes/', 'pipes', 'Pipes &amp; Plumbing', 'CPVC, UPVC and SWR pipes with every fitting – hot water, cold water and drainage.', 'pipes'),
          ('/products/fix-waterproof/', 'fix', 'Fix &amp; Waterproof', 'Stop leaks and damp, fix tiles, glue wood – Dr. Fixit, K2, M-Seal, Fevicol, Zero Damp.', 'repair'),
          ('/products/hardware/', 'hardware', 'Tools &amp; Hardware', 'Builder 2026 tools and abrasives, plus everyday hardware.', 'carpenter'),
          ('/colour/', 'colour', 'Colour Studio', 'Try wall colours on a room or your own photo – then get it tinted in the shop.', 'living')]
 
 
 def collection_tiles(h='h3'):
-    pp = {x['id']: x for x in PIPES['items']}
     imgs = {'paints': ''.join(pimg({x['id']: x for x in PD[k]['items']}[i], extra=' loading="lazy"') for k, i in [('asian-paints', 'royale-glitz'), ('shalimar', 'hero-titan-x16'), ('british-paints', 'splendor-neo')]),
             'sanitary': tile_imgs(BATH[1]['items'], BATH_TILE['aexolla']),
-            'pipes': tile_imgs(PIPES['items'], ['ast-cpvc-pro', 'fin-column', 'ast-cleo']),
+            'pipes': '',
             'fix': tile_imgs(PID['items'], ['pid-drfixit-lw-plus', 'pid-mseal-phataphat', 'pid-fevicol-sh']),
             'hardware': tile_imgs(HW['items'], ['b-flap-disc', 'b-hole-saw-11pc', 'b-magnetic-spirit-level']),
             'colour': ''}
@@ -1369,9 +1490,6 @@ def helper_index():
     R = dict((r[0], r[1]) for r in FIX_RANGES)
     for x in K2['items']:
         add(x, 'Fix & Waterproof', '/products/fix-waterproof/', R[x['range']])
-    R = dict((r[0], r[1]) for r in PIPES['ranges'])
-    for x in PIPES['items']:
-        add(x, 'Pipes & Plumbing', '/products/pipes/', R[x['range']] + ' pipe')
     json.dump(out, open(P('data/index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     return out
 
@@ -1448,11 +1566,13 @@ def main():
         shutil.rmtree(pd)
     for B in PAINTS:
         page_paint_brand(B)
-    page_paints(); page_bath(); page_hardware(); page_pipes(); page_fix(); page_visit(); page_ideas(); page_hub(); page_home(); page_404(); page_colour()
+    page_paints(); page_bath(); page_hardware(); page_pipes(); page_fix(); page_visit(); page_ideas(); page_pros(); page_hub(); page_home(); page_404(); page_colour()
     n_old = old_redirects()
     idx = helper_index()
     share_pages(idx)
-    urls = ['/', '/products/', '/products/paints/'] + [f'/products/paints/{B["key"]}/' for B in PAINTS] + ['/products/sanitary/', '/products/hardware/', '/products/fix-waterproof/', '/products/pipes/', '/colour/', '/ideas/', '/visit/']
+    for x in json.load(open(P('data/pipes.json')))['items']:   # old pipe product links now open the Pipes page
+        page_redirect(f'p/{x["id"]}/index.html', '/products/pipes/')
+    urls = ['/', '/products/', '/products/paints/'] + [f'/products/paints/{B["key"]}/' for B in PAINTS] + ['/products/sanitary/', '/products/hardware/', '/products/fix-waterproof/', '/products/pipes/', '/colour/', '/ideas/', '/pros/', '/visit/']
     open(P('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                      ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     open(P('robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')

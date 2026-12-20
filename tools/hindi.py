@@ -101,6 +101,24 @@ HI.update({
     'Tell us what you are painting and what matters most – we’ll show the product we would recommend from each paint house.':
         'बताइए क्या पेंट करना है और आपके लिए क्या ज़रूरी है – हम हर ब्रांड से सही प्रोडक्ट सुझाएँगे।',
 })
+HI.update({
+    # Dec 2026: paints spin, pipes systems, find a pro
+    'Find a Pro': 'कारीगर खोजें', 'Coming soon': 'जल्द आ रहा है', 'Ask on WhatsApp': 'WhatsApp पर पूछें',
+    'Turn the wheel, ' + G + 'find your finish</span>': 'घुमाइए और ' + G + 'अपना पेंट चुनिए</span>',
+    'Interior': 'इंटीरियर', 'Exterior': 'एक्सटीरियर', 'Waterproofing': 'वॉटरप्रूफिंग', 'Enamel &amp; Metal': 'इनेमल और मेटल', 'Wood': 'लकड़ी',
+    'Follow the ' + G + 'water</span>': 'पानी का ' + G + 'रास्ता देखिए</span>',
+    'Three systems. ' + G + 'Every fitting.</span>': 'तीन सिस्टम। ' + G + 'हर फिटिंग।</span>',
+    'Pick the job, ' + G + 'we’ll point the pipe</span>': 'काम चुनिए, ' + G + 'हम सही पाइप बताएँगे</span>',
+    'Send us your ' + G + 'fitting list</span>': 'अपनी ' + G + 'फिटिंग लिस्ट भेजें</span>',
+    'CPVC pipes &amp; fittings': 'CPVC पाइप और फिटिंग', 'UPVC pipes &amp; fittings': 'UPVC पाइप और फिटिंग', 'SWR pipes &amp; fittings': 'SWR पाइप और फिटिंग',
+    'Hot &amp; cold water': 'गरम और ठंडा पानी', 'Cold water &amp; tank lines': 'ठंडा पानी और टंकी लाइन', 'Drainage – soil, waste &amp; rain-water': 'ड्रेनेज – शौचालय, गंदा पानी और बारिश का पानी',
+    'Fittings we keep': 'हमारे पास फिटिंग', 'See the three systems': 'तीनों सिस्टम देखें', 'Send a fitting list': 'फिटिंग लिस्ट भेजें',
+    'Companies we work with': 'जिन कंपनियों का माल हम रखते हैं',
+    'The right hands ' + G + 'for the job</span>': 'हर काम के लिए ' + G + 'सही कारीगर</span>',
+    'Get listed ' + G + 'here</span>': 'यहाँ ' + G + 'अपना नाम जुड़वाएँ</span>',
+    'Painters': 'पेंटर', 'Plumbers': 'प्लंबर', 'Carpenters': 'कारपेंटर', 'Electricians': 'इलेक्ट्रीशियन',
+    'Send my details': 'मेरी जानकारी भेजें',
+})
 TAGS = 'h1|h2|h3|a|button|p|span|small|b|li'
 _RX = [(re.compile(r'(<(' + TAGS + r')\b(?![^>]*data-hi)[^>]*)>(' + re.escape(k) + r')(</\2>)'), html.escape(v, quote=True)) for k, v in HI.items()]
 

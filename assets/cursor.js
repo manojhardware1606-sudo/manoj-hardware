@@ -63,6 +63,23 @@ if (fine && !calm) {
   addEventListener('blur', () => { ring.classList.remove('on'); seen = false; });
   addEventListener('scroll', unmag, { passive: true });
 
+  // paint pages: the cursor leaves a short trail of colour drops
+  const paint = ['paints', 'brand'].includes(document.body.dataset.page);
+  const PAL = ['#C8463F', '#E07A2E', '#E8B53A', '#6FA63A', '#1E8C7E', '#2F6DB0', '#5B4BA8', '#B0457E'];
+  let lastDrop = 0, hue = 0;
+  if (paint) {
+    ring.classList.add('paint');
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || e.target.closest?.(HIDE)) return;
+      const t = performance.now(); if (t - lastDrop < 45) return; lastDrop = t;
+      const d = document.createElement('i');
+      d.className = 'cur-drop'; d.setAttribute('aria-hidden', 'true');
+      d.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:${PAL[hue++ % PAL.length]}`;
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 900);
+    }, { passive: true });
+  }
+
   const loop = () => {
     rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
     ring.style.transform = `translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`;
