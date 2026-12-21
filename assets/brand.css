@@ -521,7 +521,7 @@ html.gd-lock{overflow:hidden}
 [data-theme=dark] .tierchip{background:rgba(8,20,40,.85);color:var(--gold-hi)}
 /* paint motion host + multicolour title */
 .paintfx-host{position:relative;isolation:isolate}
-.paintfx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.92}
+.paintfx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:1}
 .paintfx-host>.wrap{position:relative;z-index:2}
 .paintgrad{background:linear-gradient(100deg,#F0D38D 0%,#E8B53A 14%,#E07A2E 26%,#D96A7E 38%,#8E7BD1 50%,#3BA6C9 62%,#6FC08A 74%,#F2D16B 86%,#F0D38D 100%) 0 0/250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:paintgrad 9s linear infinite}
@@ -854,3 +854,16 @@ html.gd-lock{overflow:hidden}
 .fxhost{position:relative;isolation:isolate}
 .fxc{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .fxhost>.wrap{position:relative;z-index:2}
+.paintfx-host h1,.paintfx-host .eyebrow,.paintfx-host .lede,.paintfx-host .crumbs{text-shadow:0 2px 14px rgba(6,14,32,.85),0 0 2px rgba(6,14,32,.6)}
+
+/* pipe system pages */
+a.fit-art{display:block;text-decoration:none;color:inherit;cursor:pointer;transition:transform .35s,box-shadow .35s}
+a.fit-art:hover{transform:translateY(-4px);box-shadow:var(--shadow-hi)}
+.fit-go{position:absolute;right:14px;bottom:12px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:rgba(255,255,255,.85);padding:8px 12px;border-radius:999px}
+.sysh .sysn{margin-top:14px;color:rgba(255,255,255,.8);font-size:16px}.sysh .sysn b{color:var(--gold-hi)}
+.syss{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.sysl{display:grid;gap:2px;min-width:180px;padding:12px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;background:rgba(255,255,255,.06);text-align:left;transition:background .3s,border-color .3s}
+.sysl b{font:600 18px/1.1 var(--display);letter-spacing:.06em;color:var(--gold-hi)}.sysl span{font-size:13px;opacity:.8}
+.sysl:hover,.sysl.on{border-color:var(--gold);background:rgba(212,174,99,.16)}
+.spin-tabs button small{opacity:.6;margin-left:4px;font-size:.85em}
+@media (max-width:640px){.spin-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:6px;-webkit-overflow-scrolling:touch}.spin-tabs::-webkit-scrollbar{display:none}.spin-tabs button{flex:none}}

@@ -184,3 +184,19 @@ document.addEventListener('keydown', ev => {
 });
 // warm the index when the user shows intent
 document.addEventListener('pointerover', ev => { if (ev.target.closest && ev.target.closest('[data-search],form[data-searchform]')) load(); }, { passive: true });
+
+// ------------------------------------------------------------------ phone menu closes itself
+{ const nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  if (nav && burger) {
+    let y0 = 0;
+    const shut = () => { if (!nav.classList.contains('open')) return; nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+    burger.addEventListener('click', () => { y0 = scrollY; });
+    addEventListener('scroll', () => { if (nav.classList.contains('open') && Math.abs(scrollY - y0) > 24) shut(); }, { passive: true });
+    addEventListener('touchmove', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) shut(); }, { passive: true });
+    document.addEventListener('click', e => {
+      if (!nav.classList.contains('open')) return;
+      if (e.target.closest('[data-theme-toggle]') && nav.contains(e.target)) { setTimeout(shut, 350); return; }
+      if (!nav.contains(e.target) && !burger.contains(e.target)) shut();
+    });
+    addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+  } }

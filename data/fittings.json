@@ -1,0 +1,932 @@
+{
+ "cpvc": [
+  {
+   "id": "cpvc-cpvc-pipe",
+   "name": "CPVC Pipe",
+   "cat": "pipes",
+   "use": "Hot and cold water pipe for bathrooms, kitchens and geyser lines.",
+   "image": "/img/fittings/cpvc-cpvc-pipe.webp"
+  },
+  {
+   "id": "cpvc-coupler",
+   "name": "Coupler",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/cpvc-coupler.webp"
+  },
+  {
+   "id": "cpvc-elbow-90",
+   "name": "Elbow 90°",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/cpvc-elbow-90.webp"
+  },
+  {
+   "id": "cpvc-elbow-90-brass-insert",
+   "name": "Elbow 90° – Brass Insert",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/cpvc-elbow-90-brass-insert.webp"
+  },
+  {
+   "id": "cpvc-elbow-45",
+   "name": "Elbow 45°",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/cpvc-elbow-45.webp"
+  },
+  {
+   "id": "cpvc-tee",
+   "name": "Tee",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/cpvc-tee.webp"
+  },
+  {
+   "id": "cpvc-cross-tee",
+   "name": "Cross Tee",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/cpvc-cross-tee.webp"
+  },
+  {
+   "id": "cpvc-tee-brass-insert",
+   "name": "Tee – Brass Insert",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/cpvc-tee-brass-insert.webp"
+  },
+  {
+   "id": "cpvc-end-cap",
+   "name": "End Cap",
+   "cat": "fix",
+   "use": "Closes, holds or finishes the line.",
+   "image": "/img/fittings/cpvc-end-cap.webp"
+  },
+  {
+   "id": "cpvc-male-threaded-adapter-m-t-a-brass-insert",
+   "name": "Male Threaded Adapter (M.T.A.) – Brass Insert",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/cpvc-male-threaded-adapter-m-t-a-brass-insert.webp"
+  },
+  {
+   "id": "cpvc-union",
+   "name": "Union",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/cpvc-union.webp"
+  },
+  {
+   "id": "cpvc-step-over-bend",
+   "name": "Step Over Bend",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/cpvc-step-over-bend.webp"
+  },
+  {
+   "id": "cpvc-tank-nipple",
+   "name": "Tank Nipple",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/cpvc-tank-nipple.webp"
+  },
+  {
+   "id": "cpvc-tank-nipple-socket",
+   "name": "Tank Nipple Socket",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/cpvc-tank-nipple-socket.webp"
+  },
+  {
+   "id": "cpvc-transition-bush",
+   "name": "Transition Bush",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/cpvc-transition-bush.webp"
+  },
+  {
+   "id": "cpvc-sweep-bend",
+   "name": "Sweep Bend",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/cpvc-sweep-bend.webp"
+  },
+  {
+   "id": "cpvc-pipe-clip",
+   "name": "Pipe Clip",
+   "cat": "fix",
+   "use": "Closes, holds or finishes the line.",
+   "image": "/img/fittings/cpvc-pipe-clip.webp"
+  },
+  {
+   "id": "cpvc-powder-coated-metal-clamp",
+   "name": "Powder Coated Metal Clamp",
+   "cat": "fix",
+   "use": "Closes, holds or finishes the line.",
+   "image": "/img/fittings/cpvc-powder-coated-metal-clamp.webp"
+  },
+  {
+   "id": "cpvc-cpvc-ball-valve",
+   "name": "CPVC Ball Valve",
+   "cat": "valves",
+   "use": "Controls or shuts off the water.",
+   "image": "/img/fittings/cpvc-cpvc-ball-valve.webp"
+  },
+  {
+   "id": "cpvc-reducer",
+   "name": "Reducer",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/cpvc-reducer.webp"
+  },
+  {
+   "id": "cpvc-reducing-bush",
+   "name": "Reducing Bush",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/cpvc-reducing-bush.webp"
+  },
+  {
+   "id": "cpvc-reducing-elbow-90",
+   "name": "Reducing Elbow 90°",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/cpvc-reducing-elbow-90.webp"
+  },
+  {
+   "id": "cpvc-reducing-elbow-90-brass-insert",
+   "name": "Reducing Elbow 90° – Brass Insert",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/cpvc-reducing-elbow-90-brass-insert.webp"
+  },
+  {
+   "id": "cpvc-reducing-tee",
+   "name": "Reducing Tee",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/cpvc-reducing-tee.webp"
+  },
+  {
+   "id": "cpvc-reducing-male-threaded-adapter-m-t-a",
+   "name": "Reducing Male Threaded Adapter (M.T.A.)",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/cpvc-reducing-male-threaded-adapter-m-t-a.webp"
+  },
+  {
+   "id": "cpvc-reducing-male-threaded-adapter-m-t-a-brass-inser",
+   "name": "Reducing Male Threaded Adapter (M.T.A.) – Brass Insert",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/cpvc-reducing-male-threaded-adapter-m-t-a-brass-inser.webp"
+  },
+  {
+   "id": "cpvc-reducing-female-threaded-adapter-f-t-a-brass-ins",
+   "name": "Reducing Female Threaded Adapter (F.T.A.) – Brass Insert",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/cpvc-reducing-female-threaded-adapter-f-t-a-brass-ins.webp"
+  },
+  {
+   "id": "cpvc-tee-holder",
+   "name": "Tee Holder",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/cpvc-tee-holder.webp"
+  },
+  {
+   "id": "cpvc-all-top-6-7-mixer",
+   "name": "All Top 6″ & 7″ Mixer",
+   "cat": "valves",
+   "use": "Controls or shuts off the water.",
+   "image": "/img/fittings/cpvc-all-top-6-7-mixer.webp"
+  },
+  {
+   "id": "cpvc-hot-up-cold-down-6-7-mixer",
+   "name": "Hot Up Cold Down 6″ & 7″ Mixer",
+   "cat": "valves",
+   "use": "Controls or shuts off the water.",
+   "image": "/img/fittings/cpvc-hot-up-cold-down-6-7-mixer.webp"
+  },
+  {
+   "id": "cpvc-hot-side-cold-down-6-7-mixer",
+   "name": "Hot Side Cold Down 6″ & 7″ Mixer",
+   "cat": "valves",
+   "use": "Controls or shuts off the water.",
+   "image": "/img/fittings/cpvc-hot-side-cold-down-6-7-mixer.webp"
+  },
+  {
+   "id": "cpvc-long-concealed-valve",
+   "name": "Long Concealed Valve",
+   "cat": "valves",
+   "use": "Controls or shuts off the water.",
+   "image": "/img/fittings/cpvc-long-concealed-valve.webp"
+  },
+  {
+   "id": "cpvc-short-concealed-valve",
+   "name": "Short Concealed Valve",
+   "cat": "valves",
+   "use": "Controls or shuts off the water.",
+   "image": "/img/fittings/cpvc-short-concealed-valve.webp"
+  },
+  {
+   "id": "cpvc-cpvc-top-bottom-6-7-wall-mixer-adapter",
+   "name": "CPVC Top Bottom 6″ & 7″ – Wall Mixer Adapter",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/cpvc-cpvc-top-bottom-6-7-wall-mixer-adapter.webp"
+  },
+  {
+   "id": "cpvc-3-way-elbow",
+   "name": "3 Way Elbow",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/cpvc-3-way-elbow.webp"
+  },
+  {
+   "id": "cpvc-top-side-6-7-mixer",
+   "name": "Top Side 6″ & 7″ Mixer",
+   "cat": "valves",
+   "use": "Controls or shuts off the water.",
+   "image": "/img/fittings/cpvc-top-side-6-7-mixer.webp"
+  }
+ ],
+ "upvc": [
+  {
+   "id": "upvc-upvc-pipe-schedule-40-amp-80",
+   "name": "uPVC Pipe – Schedule 40 & 80",
+   "cat": "pipes",
+   "use": "Lead-free cold water pipe for tank lines, taps and drinking water.",
+   "image": "/img/fittings/upvc-upvc-pipe-schedule-40-amp-80.webp"
+  },
+  {
+   "id": "upvc-upvc-heavy-pressure-pipe",
+   "name": "uPVC Heavy Pressure Pipe",
+   "cat": "pipes",
+   "use": "Thicker pressure pipe for main lines and pump outlets.",
+   "image": "/img/fittings/upvc-upvc-heavy-pressure-pipe.webp"
+  },
+  {
+   "id": "upvc-coupler",
+   "name": "Coupler",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/upvc-coupler.webp"
+  },
+  {
+   "id": "upvc-tee-plain-threaded",
+   "name": "Tee (plain / threaded)",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/upvc-tee-plain-threaded.webp"
+  },
+  {
+   "id": "upvc-elbow-90-plain-threaded",
+   "name": "Elbow 90° (plain / threaded)",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/upvc-elbow-90-plain-threaded.webp"
+  },
+  {
+   "id": "upvc-elbow-90-brass-insert",
+   "name": "Elbow 90° – Brass Insert",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/upvc-elbow-90-brass-insert.webp"
+  },
+  {
+   "id": "upvc-elbow-45",
+   "name": "Elbow 45°",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/upvc-elbow-45.webp"
+  },
+  {
+   "id": "upvc-cross-tee",
+   "name": "Cross Tee",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/upvc-cross-tee.webp"
+  },
+  {
+   "id": "upvc-end-cap",
+   "name": "End Cap",
+   "cat": "fix",
+   "use": "Closes, holds or finishes the line.",
+   "image": "/img/fittings/upvc-end-cap.webp"
+  },
+  {
+   "id": "upvc-threaded-end-plug",
+   "name": "Threaded End Plug",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/upvc-threaded-end-plug.webp"
+  },
+  {
+   "id": "upvc-male-threaded-adapter-m-t-a-brass-insert",
+   "name": "Male Threaded Adapter (M.T.A.) – Brass Insert",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/upvc-male-threaded-adapter-m-t-a-brass-insert.webp"
+  },
+  {
+   "id": "upvc-female-threaded-adapter-f-t-a",
+   "name": "Female Threaded Adapter (F.T.A.)",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/upvc-female-threaded-adapter-f-t-a.webp"
+  },
+  {
+   "id": "upvc-union",
+   "name": "Union",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/upvc-union.webp"
+  },
+  {
+   "id": "upvc-step-over-bend",
+   "name": "Step Over Bend",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/upvc-step-over-bend.webp"
+  },
+  {
+   "id": "upvc-tank-nipple",
+   "name": "Tank Nipple",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/upvc-tank-nipple.webp"
+  },
+  {
+   "id": "upvc-tank-nipple-socket-end",
+   "name": "Tank Nipple – Socket End",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/upvc-tank-nipple-socket-end.webp"
+  },
+  {
+   "id": "upvc-pipe-clip",
+   "name": "Pipe Clip",
+   "cat": "fix",
+   "use": "Closes, holds or finishes the line.",
+   "image": "/img/fittings/upvc-pipe-clip.webp"
+  },
+  {
+   "id": "upvc-upvc-ball-valve",
+   "name": "uPVC Ball Valve",
+   "cat": "valves",
+   "use": "Controls or shuts off the water.",
+   "image": "/img/fittings/upvc-upvc-ball-valve.webp"
+  },
+  {
+   "id": "upvc-reducer",
+   "name": "Reducer",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/upvc-reducer.webp"
+  },
+  {
+   "id": "upvc-reducing-bush",
+   "name": "Reducing Bush",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/upvc-reducing-bush.webp"
+  },
+  {
+   "id": "upvc-reducing-elbow-90",
+   "name": "Reducing Elbow 90°",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/upvc-reducing-elbow-90.webp"
+  },
+  {
+   "id": "upvc-reducing-tee",
+   "name": "Reducing Tee",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/upvc-reducing-tee.webp"
+  },
+  {
+   "id": "upvc-reducing-elbow-90-brass-insert",
+   "name": "Reducing Elbow 90° – Brass Insert",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/upvc-reducing-elbow-90-brass-insert.webp"
+  },
+  {
+   "id": "upvc-reducing-male-threaded-adapter-m-t-a",
+   "name": "Reducing Male Threaded Adapter (M.T.A.)",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/upvc-reducing-male-threaded-adapter-m-t-a.webp"
+  },
+  {
+   "id": "upvc-reducing-female-threaded-adapter-f-t-a-brass-ins",
+   "name": "Reducing Female Threaded Adapter (F.T.A.) – Brass Insert",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/upvc-reducing-female-threaded-adapter-f-t-a-brass-ins.webp"
+  },
+  {
+   "id": "upvc-faucet-valve",
+   "name": "Faucet Valve",
+   "cat": "valves",
+   "use": "Controls or shuts off the water.",
+   "image": "/img/fittings/upvc-faucet-valve.webp"
+  },
+  {
+   "id": "upvc-hex-nipple",
+   "name": "Hex Nipple",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/upvc-hex-nipple.webp"
+  },
+  {
+   "id": "upvc-non-return-valve",
+   "name": "Non Return Valve",
+   "cat": "valves",
+   "use": "Controls or shuts off the water.",
+   "image": "/img/fittings/upvc-non-return-valve.webp"
+  },
+  {
+   "id": "upvc-converter-coupler-upvc-cpvc",
+   "name": "Converter Coupler uPVC – CPVC",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/upvc-converter-coupler-upvc-cpvc.webp"
+  },
+  {
+   "id": "upvc-sweep-bend",
+   "name": "Sweep Bend",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/upvc-sweep-bend.webp"
+  },
+  {
+   "id": "upvc-brass-fta",
+   "name": "Female Threaded Adapter (F.T.A.) – Brass",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/upvc-brass-fta.webp"
+  },
+  {
+   "id": "upvc-brass-mta",
+   "name": "Reducing Male Threaded Adapter (M.T.A.) – Brass",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/upvc-brass-mta.webp"
+  },
+  {
+   "id": "upvc-male-threaded-adapter-m-t-a",
+   "name": "Male Threaded Adapter (M.T.A.)",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/upvc-male-threaded-adapter-m-t-a.webp"
+  }
+ ],
+ "swr": [
+  {
+   "id": "swr-swr-pipe-selfit-solvent-joint",
+   "name": "SWR Pipe – Selfit (solvent joint)",
+   "cat": "pipes",
+   "use": "Drainage pipe joined with solvent cement – for soil, waste and rain water.",
+   "image": "/img/fittings/swr-swr-pipe-selfit-solvent-joint.webp"
+  },
+  {
+   "id": "swr-swr-pipe-ring-fit-rubber-ring-joint",
+   "name": "SWR Pipe – Ring Fit (rubber ring joint)",
+   "cat": "pipes",
+   "use": "Drainage pipe with a rubber-ring joint – quick to fit, allows for movement.",
+   "image": "/img/fittings/swr-swr-pipe-ring-fit-rubber-ring-joint.webp"
+  },
+  {
+   "id": "swr-coupler",
+   "name": "Coupler",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/swr-coupler.webp"
+  },
+  {
+   "id": "swr-bend-87-5-plain",
+   "name": "Bend 87.5° – Plain",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/swr-bend-87-5-plain.webp"
+  },
+  {
+   "id": "swr-bend-45-plain",
+   "name": "Bend 45° – Plain",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/swr-bend-45-plain.webp"
+  },
+  {
+   "id": "swr-bend-45-double-socket",
+   "name": "Bend 45° – Double Socket",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/swr-bend-45-double-socket.webp"
+  },
+  {
+   "id": "swr-bend-double-socket-plain",
+   "name": "Bend – Double Socket Plain",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/swr-bend-double-socket-plain.webp"
+  },
+  {
+   "id": "swr-bend-double-socket-door",
+   "name": "Bend – Double Socket Door",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/swr-bend-double-socket-door.webp"
+  },
+  {
+   "id": "swr-tee-plain",
+   "name": "Tee – Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-tee-plain.webp"
+  },
+  {
+   "id": "swr-tee-door",
+   "name": "Tee – Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-tee-door.webp"
+  },
+  {
+   "id": "swr-tee-double-socket-plain",
+   "name": "Tee – Double Socket Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-tee-double-socket-plain.webp"
+  },
+  {
+   "id": "swr-tee-double-socket-door",
+   "name": "Tee – Double Socket Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-tee-double-socket-door.webp"
+  },
+  {
+   "id": "swr-cross-tee-plain",
+   "name": "Cross Tee – Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-cross-tee-plain.webp"
+  },
+  {
+   "id": "swr-cleaning-pipe",
+   "name": "Cleaning Pipe",
+   "cat": "fix",
+   "use": "Closes, holds or finishes the line.",
+   "image": "/img/fittings/swr-cleaning-pipe.webp"
+  },
+  {
+   "id": "swr-reducing-bush",
+   "name": "Reducing Bush",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/swr-reducing-bush.webp"
+  },
+  {
+   "id": "swr-reducing-tee-door",
+   "name": "Reducing Tee – Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reducing-tee-door.webp"
+  },
+  {
+   "id": "swr-swept-tee-door",
+   "name": "Swept Tee – Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-swept-tee-door.webp"
+  },
+  {
+   "id": "swr-single-y-plain",
+   "name": "Single Y – Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-single-y-plain.webp"
+  },
+  {
+   "id": "swr-single-y-door",
+   "name": "Single Y – Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-single-y-door.webp"
+  },
+  {
+   "id": "swr-equal-y-plain",
+   "name": "Equal Y – Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-equal-y-plain.webp"
+  },
+  {
+   "id": "swr-equal-y-door",
+   "name": "Equal Y – Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-equal-y-door.webp"
+  },
+  {
+   "id": "swr-double-y-plain",
+   "name": "Double Y – Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-double-y-plain.webp"
+  },
+  {
+   "id": "swr-double-y-door",
+   "name": "Double Y – Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-double-y-door.webp"
+  },
+  {
+   "id": "swr-reducing-y-plain",
+   "name": "Reducing Y – Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reducing-y-plain.webp"
+  },
+  {
+   "id": "swr-reducing-y-door",
+   "name": "Reducing Y – Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reducing-y-door.webp"
+  },
+  {
+   "id": "swr-reverse-y-plain",
+   "name": "Reverse Y – Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reverse-y-plain.webp"
+  },
+  {
+   "id": "swr-reverse-y-door",
+   "name": "Reverse Y – Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reverse-y-door.webp"
+  },
+  {
+   "id": "swr-gully-trap-single",
+   "name": "Gully Trap – Single",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-gully-trap-single.webp"
+  },
+  {
+   "id": "swr-sq-gully-trap-with-w-o-jali",
+   "name": "Square Gully Trap – with / w/o Jali",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-sq-gully-trap-with-w-o-jali.webp"
+  },
+  {
+   "id": "swr-height-riser-6",
+   "name": "Height Riser (6″)",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-height-riser-6.webp"
+  },
+  {
+   "id": "swr-multi-floor-trap-square-jali",
+   "name": "Multi Floor Trap – Square Jali",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-multi-floor-trap-square-jali.webp"
+  },
+  {
+   "id": "swr-nahani-trap-w-o-jali-short",
+   "name": "Nahani Trap – w/o Jali Short",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-nahani-trap-w-o-jali-short.webp"
+  },
+  {
+   "id": "swr-q-trap",
+   "name": "Q – Trap",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-q-trap.webp"
+  },
+  {
+   "id": "swr-pipe-clip",
+   "name": "Pipe Clip",
+   "cat": "fix",
+   "use": "Closes, holds or finishes the line.",
+   "image": "/img/fittings/swr-pipe-clip.webp"
+  },
+  {
+   "id": "swr-vent-cowl",
+   "name": "Vent Cowl",
+   "cat": "fix",
+   "use": "Closes, holds or finishes the line.",
+   "image": "/img/fittings/swr-vent-cowl.webp"
+  },
+  {
+   "id": "swr-wc-connector",
+   "name": "WC Connector",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/swr-wc-connector.webp"
+  },
+  {
+   "id": "swr-wc-connector-bend",
+   "name": "WC Connector – Bend",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/swr-wc-connector-bend.webp"
+  },
+  {
+   "id": "swr-floor-trap",
+   "name": "Floor Trap",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-floor-trap.webp"
+  },
+  {
+   "id": "swr-socket-plug",
+   "name": "Socket Plug",
+   "cat": "threads",
+   "use": "Connects the pipe to taps, valves and threaded fittings.",
+   "image": "/img/fittings/swr-socket-plug.webp"
+  },
+  {
+   "id": "swr-door-cap",
+   "name": "Door Cap",
+   "cat": "fix",
+   "use": "Closes, holds or finishes the line.",
+   "image": "/img/fittings/swr-door-cap.webp"
+  },
+  {
+   "id": "swr-lip-seal-for-wc-connector-trap",
+   "name": "Lip Seal (for WC Connector / Trap)",
+   "cat": "fix",
+   "use": "Closes, holds or finishes the line.",
+   "image": "/img/fittings/swr-lip-seal-for-wc-connector-trap.webp"
+  },
+  {
+   "id": "swr-p-trap",
+   "name": "P Trap",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-p-trap.webp"
+  },
+  {
+   "id": "swr-straight-connector",
+   "name": "Straight Connector",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/swr-straight-connector.webp"
+  },
+  {
+   "id": "swr-nahani-trap-w-o-jali-single-piece",
+   "name": "Nahani Trap – w/o Jali Single Piece",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-nahani-trap-w-o-jali-single-piece.webp"
+  },
+  {
+   "id": "swr-multi-floor-trap-7-height",
+   "name": "Multi Floor Trap – 7″ Height",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-multi-floor-trap-7-height.webp"
+  },
+  {
+   "id": "swr-multi-floor-trap-with-jali",
+   "name": "Multi Floor Trap – With Jali",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-multi-floor-trap-with-jali.webp"
+  },
+  {
+   "id": "swr-bend-87-5-door",
+   "name": "Bend 87.5° – Door",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/swr-bend-87-5-door.webp"
+  },
+  {
+   "id": "swr-s-trap",
+   "name": "S-Trap",
+   "cat": "traps",
+   "use": "Keeps drain smells out and collects floor water.",
+   "image": "/img/fittings/swr-s-trap.webp"
+  },
+  {
+   "id": "swr-reducer",
+   "name": "Reducer",
+   "cat": "joints",
+   "use": "Joins two pipes, or a bigger pipe to a smaller one.",
+   "image": "/img/fittings/swr-reducer.webp"
+  },
+  {
+   "id": "swr-reducing-tee",
+   "name": "Reducing Tee",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reducing-tee.webp"
+  },
+  {
+   "id": "swr-swept-tee-plain",
+   "name": "Swept Tee – Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-swept-tee-plain.webp"
+  },
+  {
+   "id": "swr-bend-side-door-left-hand",
+   "name": "Bend – Side Door Left Hand",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/swr-bend-side-door-left-hand.webp"
+  },
+  {
+   "id": "swr-bend-side-door-right-hand",
+   "name": "Bend – Side Door Right Hand",
+   "cat": "elbows",
+   "use": "Turns the line round a corner.",
+   "image": "/img/fittings/swr-bend-side-door-right-hand.webp"
+  },
+  {
+   "id": "swr-tee-side-door-left-hand",
+   "name": "Tee – Side Door Left Hand",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-tee-side-door-left-hand.webp"
+  },
+  {
+   "id": "swr-tee-side-door-right-hand",
+   "name": "Tee – Side Door Right Hand",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-tee-side-door-right-hand.webp"
+  },
+  {
+   "id": "swr-cross-tee-door",
+   "name": "Cross Tee – Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-cross-tee-door.webp"
+  },
+  {
+   "id": "swr-reducing-tee-plain",
+   "name": "Reducing Tee – Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reducing-tee-plain.webp"
+  },
+  {
+   "id": "swr-reducing-tee-side-door-left-hand",
+   "name": "Reducing Tee – Side Door Left Hand",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reducing-tee-side-door-left-hand.webp"
+  },
+  {
+   "id": "swr-reducing-tee-side-door-right-hand",
+   "name": "Reducing Tee – Side Door Right Hand",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reducing-tee-side-door-right-hand.webp"
+  },
+  {
+   "id": "swr-reducing-swept-tee-plain",
+   "name": "Reducing Swept Tee – Plain",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reducing-swept-tee-plain.webp"
+  },
+  {
+   "id": "swr-reducing-swept-tee-door",
+   "name": "Reducing Swept Tee – Door",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-reducing-swept-tee-door.webp"
+  },
+  {
+   "id": "swr-single-y-side-door-left-hand",
+   "name": "Single Y – Side Door Left Hand",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-single-y-side-door-left-hand.webp"
+  },
+  {
+   "id": "swr-single-y-side-door-right-hand",
+   "name": "Single Y – Side Door Right Hand",
+   "cat": "tees",
+   "use": "Splits one line into two or joins two lines into one.",
+   "image": "/img/fittings/swr-single-y-side-door-right-hand.webp"
+  }
+ ]
+}

@@ -1154,17 +1154,85 @@ def jg_pick(x):
     return (f'<button class="jg-pick" type="button" data-open="{x["id"]}"><img{srcset(x["image"], x["w"])} alt="" width="58" height="58" loading="lazy">'
             f'<span>{e(x["name"])}<small>{e(x["brand"])} · tap for details</small></span></button>')
 
+# ---------------------------------------------------------------- CPVC / UPVC / SWR: every pipe and fitting, by type
+FITCATS = [('pipes', 'Pipes', '#0E7C86'), ('elbows', 'Elbows &amp; bends', '#C49A3A'), ('tees', 'Tees &amp; Y joints', '#5B4BA8'),
+           ('traps', 'Traps &amp; floor drains', '#8A5A35'), ('joints', 'Couplers, reducers &amp; unions', '#2E7C78'),
+           ('threads', 'Threaded adapters', '#B5523B'), ('valves', 'Valves &amp; mixers', '#3BA6C9'), ('fix', 'Caps, clips &amp; accessories', '#6B7280')]
+FITNOTE = 'Pictures show the type of fitting; sizes and makes vary – tell us the pipe size and we will give you the right piece.'
+
+
+def fit_items(F):
+    raw = json.load(open(P('data/fittings.json'))).get(F['key'], [])
+    sysname = F['name']
+    out = []
+    for x in raw:
+        nm = x['name']
+        full = nm if re.search(sysname, nm, re.I) else f'{sysname} {nm}'
+        out.append(dict(id=x['id'], name=nm, brand=sysname, brandShort=f'{sysname} pipes &amp; fittings'.replace('&amp;', '&'), range=f'{F["key"]}-{x["cat"]}',
+                        tagline=x['use'], features=[F['tag'].replace('&amp;', '&'), 'Tell us the pipe size – we keep the matching piece'], best=[re.sub('<[^>]+>', '', F['use'])],
+                        packs=[], image=x['image'], w=900, h=900, gallery=[], stage='studio', page=f'/products/pipes/{F["key"]}/', full=full))
+    return out
+
+
+def page_fit_system(F):
+    items = fit_items(F)
+    if not items:
+        return
+    key, sysname = F['key'], F['name']
+    cats = [(k, t, c) for k, t, c in FITCATS if any(x['range'] == f'{key}-{k}' for x in items)]
+    tabs, panels = '', ''
+    for n, (k, t, c) in enumerate(cats):
+        xs = [x for x in items if x['range'] == f'{key}-{k}']
+        tabs += f'<button type="button" role="tab" data-spin="{k}" aria-selected="{str(n == 0).lower()}" style="--sw:{c}"><i></i>{t} <small>{len(xs)}</small></button>'
+        panels += f'<div data-spin-panel="{k}"{" hidden" if n else ""}><div class="grid sgrid" data-ring="bath">{"".join(gcard(x, tag=False, brandtag=False) for x in xs)}</div></div>'
+    shelves = ''.join(f'<div class="shelf" id="all-{k}"><h3 class="sh">{t}</h3><div class="sgrid tight">'
+                      f'{"".join(gcard(x, tag=False, brandtag=False) for x in items if x["range"] == f"{key}-{k}")}</div></div>' for k, t, c in cats)
+    others = ''.join(f'<a class="sysl{" on" if G["key"] == key else ""}" href="/products/pipes/{G["key"]}/" style="--pc:{G["col"]}"{" aria-current=page" if G["key"] == key else ""}><b>{G["name"]}</b><span>{G["tag"]}</span></a>' for G in FIT)
+    q = quote(f'Hi Manoj Hardware, I need {sysname} pipes and fittings. Here is my list:')
+    data = dict(ranges=[[f'{key}-{k}', t.replace('&amp;', '&'), ''] for k, t, c in cats], items=items, notes={sysname: FITNOTE})
+    path = f'/products/pipes/{key}/'
+    title = re.sub('&amp;', '&', F['full'])
+    t = head(f'{title} – every pipe and fitting | Manoj Hardware, Ujjain',
+             f'{title} at Manoj Hardware, Ujjain: {re.sub("<[^>]+>|&amp;", "", F["use"])} See every pipe, elbow, tee, coupler, adapter and valve, then enquire on WhatsApp.',
+             path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Pipes & Plumbing', '/products/pipes/'), (sysname, path)]))
+    t += f'<body data-page="pipes-{key}">\n' + header('pipes')
+    t += f"""<main>
+<section class="phero pipes-hero sysh" style="--pc:{F['col']}">{HERO_PIPES}<div class="wrap"><div class="crumbs"><a href="/">Home</a><span>/</span><a href="/products/pipes/">Pipes &amp; Plumbing</a><span>/</span>{sysname}</div>
+<span class="eyebrow">{F['tag']}</span><h1><span class="gold">{F['full']}</span></h1>
+<p class="lede">{F['use']}</p>
+<p class="sysn"><b>{len(items)}</b> pipes and fittings · <b>{len(cats)}</b> types · {F['sizes']}</p>
+<nav class="syss" aria-label="Pipe systems">{others}</nav></div></section>
+<section class="sec spin" id="spin"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">Spin the {sysname} range</span><h2>Pick a type, <span class="gold">spin to your fitting</span></h2>
+<p class="lede">Choose pipes, elbows, tees or any other type, then spin through every piece. Tap the front one to enquire about it or add it to your list.</p></div>
+<div class="spin-tabs rv" role="tablist" aria-label="Fitting type" data-spin-tabs>{tabs}</div>
+{panels}
+</div></section>
+<section class="sec" id="all" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-h rv"><span class="eyebrow">At a glance</span><h2>Every {sysname} piece, <span class="gold">by type</span></h2></div>
+{shelves}
+<ul class="fit-t" style="max-width:52em;margin:34px auto 0">{"".join(f"<li>{x}</li>" for x in F["tips"])}</ul>
+<div class="row-btns rv" style="justify-content:center;margin-top:26px"><a class="btn solid wa" href="https://wa.me/{WA}?text={q}" target="_blank" rel="noopener">{ICON_WA}Send my {sysname} list</a><button class="btn" type="button" data-quote>Speak your list</button><a class="btn" href="/products/pipes/#enquiry">Fitting list form</a></div>
+<p class="wnote" style="max-width:52em;margin:34px auto 0;text-align:center">{FITNOTE} We deal in Astral, Finolex, Florex and Infra.Market.</p>
+</div></section>
+</main>
+{embed(data)}"""
+    t += DIALOG + footer() + BRAND_JS + RING_JS + '</body>\n</html>\n'
+    write(f'products/pipes/{key}/index.html', t)
+
 
 def page_pipes():
     cards = ''
     for F in FIT:
+        page_fit_system(F)
+        nfit = len(json.load(open(P('data/fittings.json'))).get(F['key'], []))
         q = quote(f'Hi Manoj Hardware, I need {re.sub("&amp;", "&", F["full"])}. Please share details.')
-        cards += (f'<article class="fit rv" id="{F["key"]}" data-sys="{F["key"]}" style="--pc:{F["col"]}"><div class="fit-art {F["flow"]}"><svg viewBox="0 0 200 140" aria-hidden="true">{FIT_SVG[F["key"]]}</svg>'
-                  f'<b class="fit-n">{F["name"]}</b></div><div class="fit-b"><span class="eyebrow">{F["tag"]}</span><h3>{F["full"]}</h3><p>{F["use"]}</p>'
+        cards += (f'<article class="fit rv" id="{F["key"]}" data-sys="{F["key"]}" style="--pc:{F["col"]}"><a class="fit-art {F["flow"]}" href="/products/pipes/{F["key"]}/" aria-label="See every {F["name"]} pipe and fitting"><svg viewBox="0 0 200 140" aria-hidden="true">{FIT_SVG[F["key"]]}</svg>'
+                  f'<b class="fit-n">{F["name"]}</b><span class="fit-go">See all {nfit} pieces →</span></a><div class="fit-b"><span class="eyebrow">{F["tag"]}</span><h3>{F["full"]}</h3><p>{F["use"]}</p>'
                   f'<p class="fit-sz">{F["sizes"]} – ask us for others.</p>'
                   f'<h4>Fittings we keep</h4><ul class="fit-l">{"".join(f"<li>{x}</li>" for x in F["fits"])}</ul>'
                   f'<ul class="fit-t">{"".join(f"<li>{x}</li>" for x in F["tips"])}</ul>'
-                  f'<div class="row-btns"><a class="btn solid wa" href="https://wa.me/{WA}?text={q}" target="_blank" rel="noopener">{ICON_WA}Ask for {F["name"]} fittings</a></div></div></article>')
+                  f'<div class="row-btns"><a class="btn solid" href="/products/pipes/{F["key"]}/">See all {F["name"]} pipes &amp; fittings</a><a class="btn wa" href="https://wa.me/{WA}?text={q}" target="_blank" rel="noopener">{ICON_WA}Ask on WhatsApp</a></div></div></article>')
     jobs = ''.join(f'<button class="opt" type="button" data-job="{k}" aria-pressed="false">{t}</button>' for t, k in PIPE_JOBS)
     legend = ''.join(f'<button type="button" class="hs-k {c}" data-hl="{c}" aria-pressed="false"><i></i>{t}</button>' for c, t in
                      [('cpvc', 'CPVC – hot &amp; cold water'), ('upvc', 'UPVC – cold water from the tank'), ('swr', 'SWR – toilet, bath &amp; kitchen drains'), ('rain', 'SWR – rain-water')])
@@ -1818,7 +1886,7 @@ def main():
     share_pages(idx)
     for x in json.load(open(P('data/pipes.json')))['items']:   # old pipe product links now open the Pipes page
         page_redirect(f'p/{x["id"]}/index.html', '/products/pipes/')
-    urls = ['/', '/products/', '/products/paints/'] + [f'/products/paints/{B["key"]}/' for B in PAINTS] + ['/products/sanitary/', '/products/hardware/', '/products/fix-waterproof/', '/products/pipes/', '/colour/', '/ideas/', '/pros/', '/visit/']
+    urls = ['/', '/products/', '/products/paints/'] + [f'/products/paints/{B["key"]}/' for B in PAINTS] + ['/products/sanitary/', '/products/hardware/', '/products/fix-waterproof/', '/products/pipes/'] + [f'/products/pipes/{F["key"]}/' for F in FIT] + ['/colour/', '/ideas/', '/pros/', '/visit/']
     open(P('sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                      ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     open(P('robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
