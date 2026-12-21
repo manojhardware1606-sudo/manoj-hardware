@@ -1155,14 +1155,38 @@ def jg_pick(x):
             f'<span>{e(x["name"])}<small>{e(x["brand"])} · tap for details</small></span></button>')
 
 # ---------------------------------------------------------------- CPVC / UPVC / SWR: every pipe and fitting, by type
-FITCATS = [('pipes', 'Pipes', '#0E7C86'), ('elbows', 'Elbows &amp; bends', '#C49A3A'), ('tees', 'Tees &amp; Y joints', '#5B4BA8'),
+FITCATS = [('pipes', 'Pipes &amp; solvent cement', '#0E7C86'), ('elbows', 'Elbows &amp; bends', '#C49A3A'), ('tees', 'Tees &amp; Y joints', '#5B4BA8'),
            ('traps', 'Traps &amp; floor drains', '#8A5A35'), ('joints', 'Couplers, reducers &amp; unions', '#2E7C78'),
-           ('threads', 'Threaded adapters', '#B5523B'), ('valves', 'Valves &amp; mixers', '#3BA6C9'), ('fix', 'Caps, clips &amp; accessories', '#6B7280')]
+           ('threads', 'Threaded adapters', '#B5523B'), ('valves', 'Valves &amp; mixers', '#3BA6C9'), ('fix', 'Caps, plugs, clips &amp; more', '#6B7280')]
 FITNOTE = 'Pictures show the type of fitting; sizes and makes vary – tell us the pipe size and we will give you the right piece.'
+
+
+PIPE_MORE = {   # pipe-range and solvent-cement photos already on the site (img/pipes); labelled by system, no company named
+    'cpvc': [('cpvc-pipe-lengths', 'CPVC Pipe Lengths', 'fin-cpvc', 'Straight CPVC pipe lengths for hot and cold water lines.'),
+             ('cpvc-pipe-system', 'CPVC Pipes with Brass Fittings', 'ast-cpvc-pro', 'CPVC pipes with matching fittings and brass-threaded adapters.'),
+             ('cpvc-solvent-cement', 'CPVC Solvent Cement', 'fin-cpvc-cement', 'Joins CPVC pipes and fittings – use only CPVC cement on CPVC.')],
+    'upvc': [('upvc-plumbing-pipes', 'uPVC Plumbing Pipes', 'ast-aquarius', 'Cold water pipes for tank lines, taps and drinking water.'),
+             ('upvc-pipe-system', 'uPVC Pipes &amp; Fittings Range', 'fin-astm', 'Pipes with their full set of fittings, valves and solvent cement.'),
+             ('upvc-solvent-cement', 'uPVC Solvent Cement', 'fin-pvcu-cement', 'Joins uPVC pipes and fittings.')],
+    'swr': [('swr-pipe-range', 'SWR Pipes &amp; Fittings Range', 'fin-swr', 'Drainage pipes with bends, tees, Y joints and traps.'),
+            ('swr-drain-grey', 'Grey SWR Drainage Pipes', 'ast-drainmaster', 'Rigid drainage pipes for soil, waste and rain water.'),
+            ('swr-drain-blue', 'Blue SWR Drainage Pipes', 'ast-drain-pro', 'Rigid drainage pipes and fittings for homes and buildings.'),
+            ('swr-low-noise', 'Low-Noise SWR Drainage Pipes', 'ast-silencio', 'Drainage pipes made to keep flowing water quiet – good for bedrooms and flats.')],
+}
 
 
 def fit_items(F):
     raw = json.load(open(P('data/fittings.json'))).get(F['key'], [])
+    npipe = sum(1 for x in raw if x['cat'] == 'pipes')
+    raw = raw[:npipe] + [dict(id=f'{F["key"]}x-{i}', name=n, cat='pipes', use=u, image=f'/img/pipes/{im}.webp') for i, n, im, u in PIPE_MORE.get(F['key'], [])] + raw[npipe:]
+    # every tab must have at least 3 pieces so it spins: fold small groups into "caps & accessories", then into "couplers"
+    cnt = lambda c: sum(1 for x in raw if x['cat'] == c)
+    for x in raw:
+        if x['cat'] not in ('pipes', 'fix') and cnt(x['cat']) < 3: x['cat'] = 'fix'
+    if 0 < cnt('fix') < 3:
+        for x in raw:
+            if x['cat'] == 'fix': x['cat'] = 'joints'
+    raw = [dict(x) for x in raw]
     sysname = F['name']
     out = []
     for x in raw:
@@ -1225,7 +1249,7 @@ def page_pipes():
     cards = ''
     for F in FIT:
         page_fit_system(F)
-        nfit = len(json.load(open(P('data/fittings.json'))).get(F['key'], []))
+        nfit = len(fit_items(F))
         q = quote(f'Hi Manoj Hardware, I need {re.sub("&amp;", "&", F["full"])}. Please share details.')
         cards += (f'<article class="fit rv" id="{F["key"]}" data-sys="{F["key"]}" style="--pc:{F["col"]}"><a class="fit-art {F["flow"]}" href="/products/pipes/{F["key"]}/" aria-label="See every {F["name"]} pipe and fitting"><svg viewBox="0 0 200 140" aria-hidden="true">{FIT_SVG[F["key"]]}</svg>'
                   f'<b class="fit-n">{F["name"]}</b><span class="fit-go">See all {nfit} pieces →</span></a><div class="fit-b"><span class="eyebrow">{F["tag"]}</span><h3>{F["full"]}</h3><p>{F["use"]}</p>'
