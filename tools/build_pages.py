@@ -351,7 +351,7 @@ def page_home():
     gal_sec = ('<section class="sec" id="photos"><div class="wrap">\n<div class="sec-h rv"><span class="eyebrow">Inside the store</span><h2>A glimpse of <span class="gold">the shop</span></h2><p class="lede">Our counter, shelves and Shalimar tinting machine.</p></div>\n'
                f'<div class="gallery" tabindex="0" aria-label="Shop photos">{gal}</div>\n</div></section>') if gal else ''
     bw = ''.join(f'<div><h3>{g}</h3><ul>{"".join(f"<li>{b}</li>" for b in bs)}</ul></div>' for g, bs in brands)
-    t = head('Manoj Hardware, Ujjain – Fine Paints, Bath Fittings & Hardware',
+    t = head('Paint & Hardware Shop in Ujjain | Manoj Hardware, Since 1997',
              'Manoj Hardware, Desai Nagar, Ujjain, since 1997: Shalimar, Asian Paints and British Paints; Arygold, Aexolla and Florex bath fittings, sanitaryware and pipes; Builder tools and everyday hardware. Call or WhatsApp +91 92294 35381.',
              '/', ld(STORE) + BRAND_CSS + HOME_CSS)
     t += '<body data-page="home">\n' + header('')
@@ -803,7 +803,7 @@ def page_paint_brand(B):
     ldj = ld({"@context": "https://schema.org", "@type": "ItemList", "name": f'{B["title"]} at Manoj Hardware',
               "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Product", "name": x['name'], "brand": {"@type": "Brand", "name": B['brand']},
                                                                                   "image": SITE + x['image'], "description": x['tagline']}} for i, x in enumerate(items)]})
-    t = head(f'{B["title"]} – {B["brand"]} | Manoj Hardware, Ujjain', desc, path,
+    t = head(f'{B["brand"]}{"" if "Paints" in B["brand"] else " Paints"} in Ujjain – Interior & Exterior | Manoj Hardware', desc, path,
              BRAND_CSS + crumbs_ld([('Home', '/'), ('Paints', '/products/paints/'), (B['brand'], path)]) + ldj, og_img=by[B['hero'][1]]['image'])
     t += '<body data-page="brand">\n' + header('paints')
     t += f'''<main>
@@ -883,7 +883,7 @@ def page_paints():
     data = dict(multi=True, brands=[[B['brand'], B['short']] for B in PAINTS], ranges=list(ranges.values()), items=items, notes=notes,
                 skip=sum((B.get('skip', []) for B in PAINTS), []), valueRank=2, calcDefault='hero-5-in-1')
     path = '/products/paints/'
-    t = head('The Paint Atelier – Shalimar, Asian Paints & British Paints | Manoj Hardware, Ujjain',
+    t = head('Paint Shop in Ujjain – Shalimar, Asian, British | Manoj Hardware',
              'Paints at Manoj Hardware, Ujjain: Shalimar Paints, Asian Paints and British Paints. Find the right paint from each house, compare warranties and work out how much you need.',
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Paints', path)]))
     t += '<body data-page="paints">\n' + header('paints')
@@ -1009,7 +1009,7 @@ def page_bath():
                  f'<nav class="subtabs" aria-label="{e(S["brand"])} sections">{sub}</nav>{shelves}</div></section>')
     data = dict(ranges=ranges, items=items, notes={S['brand']: NOTE_BATH for S in BATH})
     path = '/products/sanitary/'
-    t = head('The Bath Collection – Arygold & Aexolla, plus Florex | Manoj Hardware, Ujjain',
+    t = head('Bathroom Fittings & Sanitaryware in Ujjain | Manoj Hardware',
              'Bath fittings, sanitaryware and pipes at Manoj Hardware, Ujjain: Arygold showers, health faucets and jalis; Aexolla taps, basins and closets; we also deal in Florex. Tap any product to see where it is used.',
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Bath & Sanitary', path)]))
     t += '<body data-page="bath">\n' + header('sanitary')
@@ -1045,7 +1045,7 @@ def page_hardware():
     hero = ''.join(f'<img src="{by[i]["image"]}" alt="" width="{by[i]["w"]}" height="{by[i]["h"]}">' for i in ('b-flap-disc', 'b-magnetic-spirit-level', 'b-hole-saw-11pc') if i in by)
     data = dict(ranges=ranges, items=items, notes={'Builder': NOTE_HW, 'Hardware': NOTE_HW})
     path = '/products/hardware/'
-    t = head('The Builder’s Edit – Tools & Hardware | Manoj Hardware, Ujjain',
+    t = head('Hardware & Tools Shop in Ujjain | Manoj Hardware',
              'Tools and hardware at Manoj Hardware, Ujjain: Builder cutting wheels, diamond blades, drill bits, brushes, rollers, gloves and testers, plus everyday hardware – hinges, bolts, tapes, ropes and pipes. See where each is used.',
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Tools & Hardware', path)]))
     t += '<body data-page="hardware">\n' + header('hardware')
@@ -1216,7 +1216,7 @@ def page_fit_system(F):
     data = dict(ranges=[[f'{key}-{k}', t.replace('&amp;', '&'), ''] for k, t, c in cats], items=items, notes={sysname: FITNOTE})
     path = f'/products/pipes/{key}/'
     title = re.sub('&amp;', '&', F['full'])
-    t = head(f'{title} – every pipe and fitting | Manoj Hardware, Ujjain',
+    t = head(f'{title} in Ujjain | Manoj Hardware',
              f'{title} at Manoj Hardware, Ujjain: {re.sub("<[^>]+>|&amp;", "", F["use"])} See every pipe, elbow, tee, coupler, adapter and valve, then enquire on WhatsApp.',
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Pipes & Plumbing', '/products/pipes/'), (sysname, path)]))
     t += f'<body data-page="pipes-{key}">\n' + header('pipes')
@@ -1266,7 +1266,7 @@ def page_pipes():
     brands = ''.join(f'<button class="opt" type="button" aria-pressed="{str(b == "Any").lower()}">{b}</button>' for b in ['Any'] + PIPE_BRANDS)
     dl = ''.join(f'<button class="opt" type="button" aria-pressed="false">{b}</button>' for b in ['I will pick up', 'Deliver to my site'])
     path = '/products/pipes/'
-    t = head('Pipes & Plumbing – CPVC, UPVC & SWR fittings | Manoj Hardware, Ujjain',
+    t = head('CPVC, UPVC & SWR Pipes & Fittings in Ujjain | Manoj Hardware',
              'Pipes and fittings at Manoj Hardware, Ujjain: CPVC for hot and cold water, UPVC for cold water and tank lines, SWR for drainage and rain-water – elbows, tees, couplers, traps, valves and solvent cement. We deal in Astral, Finolex, Florex and Infra.Market.',
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Pipes & Plumbing', path)]))
     t += '<body data-page="pipes">\n' + header('pipes')
@@ -1447,7 +1447,7 @@ def page_fix():
     size = ''.join(f'<button class="opt" type="button" aria-pressed="false">{b}</button>' for b in ['Small patch', 'One room / wall', 'Whole roof', 'Whole house'])
     data = dict(ranges=ranges, items=items, cmpAll=True, cmpTitle='Compare products',
                 notes={b: NOTE_FIX for b in {x['brand'] for x in items}})
-    t = head('Fix & Waterproof – Dr. Fixit, K2, M-Seal, Fevicol, Roff, Zero Damp | Manoj Hardware, Ujjain',
+    t = head('Waterproofing Products in Ujjain – Dr. Fixit, K2 | Manoj Hardware',
              'Stop roof leakage and wall dampness, waterproof bathrooms and tanks, fix pipe leaks, glue wood and fix tiles. Dr. Fixit, K2, M-Seal, Fevicol, Roff, Araldite, Shalimar Zero Damp and British Paints Terrace Master at Manoj Hardware, Ujjain.',
              FIX, BRAND_CSS + crumbs_ld([('Home', '/'), ('Fix & Waterproof', FIX)]), og_img=by['pid-drfixit-lw-plus']['image'])
     t += '<body data-page="fix">\n' + header('fix')
@@ -1539,7 +1539,7 @@ def page_pros():
                   f'<p class="pro-note">Names and numbers coming soon. Until then, ask us – we’ll connect you with someone we trust.</p>'
                   f'<a class="btn solid wa" href="https://wa.me/{WA}?text={q}" target="_blank" rel="noopener">{ICON_WA}Ask on WhatsApp</a></article>')
     join = quote('Hi Manoj Hardware, I am a tradesperson and would like to be listed on your website.\nName:\nTrade (painter / plumber / carpenter / electrician):\nArea:\nPhone:')
-    t = head('Find a Pro – painters, plumbers, carpenters & electricians | Manoj Hardware, Ujjain',
+    t = head('Find a Painter, Plumber or Carpenter in Ujjain | Manoj Hardware',
              'Need a painter, plumber, carpenter or electrician in Ujjain? Manoj Hardware connects you with tradespeople we know and trust. Contact list coming soon – ask us on WhatsApp today.',
              path, BRAND_CSS + crumbs_ld([('Home', '/'), ('Find a Pro', path)]))
     t += '<body data-page="pros">\n' + header('pros')
@@ -1566,7 +1566,7 @@ def page_pros():
 
 def page_visit():
     path = '/visit/'
-    t = head('Visit Us – Manoj Hardware, Desai Nagar, Ujjain · Open 9 AM – 9 PM',
+    t = head('Manoj Hardware, Desai Nagar, Ujjain – Address & Timings',
              'Visit Manoj Hardware at 01 Desai Nagar, near Shreeji Hospital, opp. Bima Hospital, Ujjain. Open every day 9 AM – 9 PM. Shade tinting while you wait, home and site delivery, bulk orders.',
              path, ld(STORE) + crumbs_ld([('Home', '/'), ('Visit Us', path)]) + BRAND_CSS + HOME_CSS)
     t += '<body data-page="visit">\n' + header('visit')
@@ -1694,7 +1694,7 @@ def page_ideas():
     myths = ''.join(f'<button class="myth rv" type="button" aria-pressed="false" data-cur="Flip"><span class="mf"><small>Myth or fact?</small><b>“{q}”</b><i>Tap to find out</i></span>'
                     f'<span class="mb {v}"><small>{v.title()}</small><b>{a}</b></span></button>' for q, v, a in MYTHS)
     seas = ''.join(f'<div class="sz" data-m="{",".join(map(str, ms))}"><span class="szm">{m}</span><h3>{t}</h3><p>{d}</p><a href="{u}">{l} →</a></div>' for m, t, d, u, l, ms in SEASONS)
-    t = head('Ideas & Guides – painting, waterproofing, pipes & bathrooms | Manoj Hardware, Ujjain',
+    t = head('Painting, Waterproofing & Plumbing Guides | Manoj Hardware',
              'Simple guides from Manoj Hardware, Ujjain: how much paint you need, matt or gloss, stopping dampness, waterproofing a terrace, choosing pipes, a bathroom fitting checklist, a paint-finish quiz and a season planner.',
              path, crumbs_ld([('Home', '/'), ('Ideas & Guides', path)]) + BRAND_CSS)
     t += '<body data-page="ideas">\n' + header('ideas')
@@ -1787,7 +1787,7 @@ def page_hub():
             x = {y['id']: y for y in PD[src]['items']}.get(i); u = f'/products/paints/{src}/'
         if x:
             favs += fav_card(x, u)
-    t = head('The Collection – Paints, Bath, Pipes, Waterproofing & Tools | Manoj Hardware, Ujjain',
+    t = head('Paints, Bath Fittings, Pipes & Tools in Ujjain | Manoj Hardware',
              'Explore the collection at Manoj Hardware, Ujjain: Asian Paints, Shalimar and British Paints; Arygold, Aexolla and Florex bath fittings; Builder tools and everyday hardware.',
              '/products/', crumbs_ld([('Home', '/'), ('Collections', '/products/')]) + BRAND_CSS)
     t += '<body data-page="hub">\n' + header('')
@@ -1891,7 +1891,7 @@ def page_colour():
     src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'colour_app.html')).read()
     css, rest = src.split('<!--APP-->\n'); app, js = rest.split('<!--JS-->\n')
     app = app.replace('WHATSAPP_ICON', ICON_WA)
-    t = head('Colour Studio – try wall colours | Manoj Hardware, Ujjain',
+    t = head('Try Wall Paint Colours Online – Colour Studio | Manoj Hardware',
              'Try wall colours on a room or on a photo of your own home, then get the shade tinted on our Shalimar colour machine at Manoj Hardware, Ujjain.',
              '/colour/', ld(STORE) + crumbs_ld([('Home', '/'), ('Colour Studio', '/colour/')]) + css)
     t += '<body data-page="colour">\n' + header('colour') + app + '<script type="application/json" id="indiadata">' + json.dumps(INDIA, ensure_ascii=False, separators=(',', ':')) + '</script>\n' + footer() + SCRIPT + js + '</body>\n</html>\n'
